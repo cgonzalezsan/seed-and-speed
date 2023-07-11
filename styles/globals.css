@@ -3,7 +3,7 @@
 @import "tailwindcss/components";
 
 @import "../packages/hyam-core/styles/variables.css";
-@import "../packages/hyam-core/styles/typography.css";
+@import "../src/styles/typography.css";
 @import "../packages/hyam-core/styles/layout.css";
 @import "../packages/hyam-core/styles/grid.css";
 @import "../packages/hyam-core/styles/hyam-w-cols.css";
