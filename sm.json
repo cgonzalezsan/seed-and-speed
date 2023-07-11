@@ -1,5 +1,5 @@
 {
-  "apiEndpoint": "https://hyam-boilerplate.prismic.io/api/v2",
+  "apiEndpoint": "https://seedandspeed.prismic.io/api/v2",
   "libraries": [
     "@/slices"
   ],

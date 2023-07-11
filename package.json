@@ -16,6 +16,7 @@
     "start": "npm run fetch-global-data && next start",
     "lint": "tsc --noEmit && next lint",
     "slicemachine": "npm run fetch-global-data && start-slicemachine",
+    "slicemachine:first-time": "start-slicemachine",
     "e2e": "jest",
     "prepare": "husky install",
     "postbuild": "next-sitemap"

@@ -1,0 +1,28 @@
+[
+  {
+    "__TYPE__": "SharedSliceContent",
+    "variation": "default",
+    "primary": {
+      "video_url_large": {
+        "__TYPE__": "FieldContent",
+        "value": "group",
+        "type": "Text"
+      }
+    },
+    "items": [
+      {
+        "__TYPE__": "GroupItemContent",
+        "value": [
+          [
+            "keyword",
+            {
+              "__TYPE__": "FieldContent",
+              "value": "north",
+              "type": "Text"
+            }
+          ]
+        ]
+      }
+    ]
+  }
+]

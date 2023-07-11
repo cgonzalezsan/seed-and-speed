@@ -61,6 +61,9 @@
             },
             "blog_post_overview": {
               "type": "SharedSlice"
+            },
+            "animated_video_hero": {
+              "type": "SharedSlice"
             }
           }
         }

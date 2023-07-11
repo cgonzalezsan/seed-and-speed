@@ -184,6 +184,11 @@
       "default": {
         "primary": {}
       }
+    },
+    "AnimatedVideoHero": {
+      "default": {
+        "primary": {}
+      }
     }
   },
   "_cts": {
