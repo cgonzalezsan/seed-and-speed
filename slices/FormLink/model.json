@@ -1,0 +1,29 @@
+{
+  "id": "form_link",
+  "type": "SharedSlice",
+  "name": "FormLink",
+  "description": "FormLink",
+  "variations": [
+    {
+      "id": "default",
+      "name": "Default",
+      "docURL": "...",
+      "version": "sktwi1xtmkfgx8626",
+      "description": "FormLink",
+      "primary": {
+        "form_document": {
+          "type": "Link",
+          "config": {
+            "label": "Form Document",
+            "select": "document",
+            "customtypes": [
+              "form"
+            ]
+          }
+        }
+      },
+      "items": {},
+      "imageUrl": "https://images.prismic.io/slice-machine/621a5ec4-0387-4bc5-9860-2dd46cbc07cd_default_ss.png?auto=compress,format"
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "department": {
+    "__TYPE__": "FieldContent",
+    "value": "meat",
+    "type": "Text"
+  }
+}

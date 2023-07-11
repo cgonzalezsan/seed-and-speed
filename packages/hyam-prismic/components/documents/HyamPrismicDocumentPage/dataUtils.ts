@@ -1,0 +1,122 @@
+import _ from "lodash";
+import { GetStaticProps, GetStaticPaths } from "next";
+import { createClient } from "root/prismicio";
+import { getAllMultiLang, getPathsMultiLang } from "hyam-prismic/utils/prismicData";
+
+export const hyamPrismicDocumentPageGetStaticPaths: GetStaticPaths = async () => {
+  const pages = await getAllMultiLang("page");
+  const paths = getPathsMultiLang(pages);
+
+  return { paths, fallback: true };
+};
+
+export const hyamPrismicDocumentPageGetStaticProps: GetStaticProps = async ({
+  previewData,
+  locale,
+  params,
+}) => {
+  const client = createClient({ previewData });
+
+  const uid = params?.uid as any as string;
+
+  const page = await client.getByUID("page", uid, { lang: locale });
+
+  const pageWithLinkedData = await client.getByUID("page", uid, {
+    lang: locale,
+    graphQuery: `
+    {
+      page {
+        slices {
+          ...on form_link {
+            variation {
+              ...on default {
+                primary {
+                  form_document {
+                    ...on form {
+                      slices {
+                        ...on form_element {
+                          variation {
+                            ...on textInput {
+                              primary {
+                                ...primaryFields
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+          ...on blog_post_overview {
+            variation {
+              ...on default {
+                primary {
+                  ...primaryFields
+                }
+                items {
+                  blog_post {
+                    ...on blog_post {
+                      feature_image
+                      eyebrow_headline
+                      headline
+                      lead
+                      publication_date
+                      blog_category {
+                        ...on blog_category {
+                          ...blog_categoryFields
+                        }
+                      }
+                      author {
+                        ...on author {
+                          ...authorFields
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+          ...on jobs_overview {
+            variation {
+              ...on default {
+                primary {
+                  ...primaryFields
+                }
+                items {
+                  job_post {
+                    ...on job_post {
+                      ...job_postFields
+                      department {
+                        ...on department {
+                          ...departmentFields
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  `,
+  });
+
+  // merge pageWithLinkedData into page
+  _.each(page?.data?.slices, (slice, index) => {
+    const id = slice.id;
+    const linkedDataSlice = _.find(pageWithLinkedData?.data?.slices, (s) => s.id === id);
+    if (!linkedDataSlice) return;
+
+    page.data.slices[index] = linkedDataSlice;
+  });
+
+  return {
+    props: { page },
+  };
+};

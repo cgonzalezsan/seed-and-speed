@@ -1,0 +1,119 @@
+[
+  {
+    "__TYPE__": "SharedSliceContent",
+    "variation": "default",
+    "primary": {
+      "title": {
+        "__TYPE__": "StructuredTextContent",
+        "value": [
+          {
+            "type": "heading1",
+            "content": {
+              "text": "Heard"
+            }
+          }
+        ]
+      },
+      "description": {
+        "__TYPE__": "StructuredTextContent",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": {
+              "text": "Amet ullamco deserunt consequat dolore cupidatat est ut consequat ex aute. Consequat cillum ea et."
+            }
+          }
+        ]
+      },
+      "layout": {
+        "__TYPE__": "FieldContent",
+        "value": "Image",
+        "type": "Select"
+      },
+      "eyebrow_headline": {
+        "__TYPE__": "FieldContent",
+        "value": "unless",
+        "type": "Text"
+      }
+    },
+    "items": [
+      {
+        "__TYPE__": "GroupItemContent",
+        "value": []
+      }
+    ]
+  },
+  {
+    "__TYPE__": "SharedSliceContent",
+    "variation": "withImage",
+    "primary": {
+      "eyebrow_headline": {
+        "__TYPE__": "FieldContent",
+        "value": "surface",
+        "type": "Text"
+      },
+      "headline": {
+        "__TYPE__": "StructuredTextContent",
+        "value": [
+          {
+            "type": "heading2",
+            "content": {
+              "text": "Speed"
+            }
+          }
+        ]
+      },
+      "subheadline": {
+        "__TYPE__": "StructuredTextContent",
+        "value": [
+          {
+            "type": "heading5",
+            "content": {
+              "text": "Manner"
+            }
+          }
+        ]
+      },
+      "button_label": {
+        "__TYPE__": "FieldContent",
+        "value": "sides",
+        "type": "Text"
+      },
+      "button_link": {
+        "__TYPE__": "LinkContent",
+        "value": {
+          "__TYPE__": "ExternalLink",
+          "url": "https://slicemachine.dev"
+        }
+      },
+      "button_style": {
+        "__TYPE__": "FieldContent",
+        "value": "Outline Button",
+        "type": "Select"
+      }
+    },
+    "items": [
+      {
+        "__TYPE__": "GroupItemContent",
+        "value": [
+          [
+            "question",
+            {
+              "__TYPE__": "FieldContent",
+              "value": "figure",
+              "type": "Text"
+            }
+          ],
+          [
+            "answer",
+            {
+              "__TYPE__": "FieldContent",
+              "value": "becoming",
+              "type": "Text"
+            }
+          ]
+        ]
+      }
+    ]
+  }
+]

@@ -1,0 +1,145 @@
+[
+  {
+    "__TYPE__": "SharedSliceContent",
+    "variation": "default",
+    "primary": {
+      "eyebrow_headline": {
+        "__TYPE__": "FieldContent",
+        "value": "melted",
+        "type": "Text"
+      },
+      "headline": {
+        "__TYPE__": "StructuredTextContent",
+        "value": [
+          {
+            "type": "heading2",
+            "content": {
+              "text": "Palace"
+            }
+          }
+        ]
+      },
+      "subheadline": {
+        "__TYPE__": "StructuredTextContent",
+        "value": [
+          {
+            "type": "heading5",
+            "content": {
+              "text": "Spread"
+            }
+          }
+        ]
+      },
+      "button_label": {
+        "__TYPE__": "FieldContent",
+        "value": "milk",
+        "type": "Text"
+      },
+      "button_link": {
+        "__TYPE__": "LinkContent",
+        "value": {
+          "__TYPE__": "ExternalLink",
+          "url": "https://prismic.io"
+        }
+      },
+      "button_style": {
+        "__TYPE__": "FieldContent",
+        "value": "Outline Button",
+        "type": "Select"
+      }
+    },
+    "items": [
+      {
+        "__TYPE__": "GroupItemContent",
+        "value": [
+          [
+            "image",
+            {
+              "__TYPE__": "ImageContent",
+              "origin": {
+                "id": "main",
+                "url": "https://images.unsplash.com/photo-1607582278043-57198ac8da43",
+                "width": 4024,
+                "height": 4024
+              },
+              "url": "https://images.unsplash.com/photo-1607582278043-57198ac8da43",
+              "width": 4024,
+              "height": 4024,
+              "edit": {
+                "zoom": 1,
+                "crop": {
+                  "x": 0,
+                  "y": 0
+                },
+                "background": "transparent"
+              },
+              "thumbnails": {}
+            }
+          ],
+          [
+            "eyebrow_headline",
+            {
+              "__TYPE__": "FieldContent",
+              "value": "neck",
+              "type": "Text"
+            }
+          ],
+          [
+            "headline",
+            {
+              "__TYPE__": "StructuredTextContent",
+              "value": [
+                {
+                  "type": "heading4",
+                  "content": {
+                    "text": "Terrible"
+                  }
+                }
+              ]
+            }
+          ],
+          [
+            "subheadline",
+            {
+              "__TYPE__": "StructuredTextContent",
+              "value": [
+                {
+                  "type": "heading5",
+                  "content": {
+                    "text": "Could"
+                  }
+                }
+              ]
+            }
+          ],
+          [
+            "button_label",
+            {
+              "__TYPE__": "FieldContent",
+              "value": "among",
+              "type": "Text"
+            }
+          ],
+          [
+            "button_link",
+            {
+              "__TYPE__": "LinkContent",
+              "value": {
+                "__TYPE__": "ExternalLink",
+                "url": "http://google.com"
+              }
+            }
+          ],
+          [
+            "button_style",
+            {
+              "__TYPE__": "FieldContent",
+              "value": "Text Button",
+              "type": "Select"
+            }
+          ]
+        ]
+      }
+    ]
+  }
+]

@@ -1,0 +1,24 @@
+[
+  {
+    "__TYPE__": "SharedSliceContent",
+    "variation": "default",
+    "primary": {
+      "iframe_url": {
+        "__TYPE__": "FieldContent",
+        "value": "knowledge",
+        "type": "Text"
+      },
+      "iframe_title": {
+        "__TYPE__": "FieldContent",
+        "value": "title",
+        "type": "Text"
+      }
+    },
+    "items": [
+      {
+        "__TYPE__": "GroupItemContent",
+        "value": []
+      }
+    ]
+  }
+]

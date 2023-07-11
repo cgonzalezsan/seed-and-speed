@@ -1,0 +1,37 @@
+{
+  "uid": {
+    "__TYPE__": "UIDContent",
+    "value": "health"
+  },
+  "slices": {
+    "__TYPE__": "SliceContentType",
+    "value": [
+      {
+        "key": "form_element$ed640478-4ca2-4dfc-bf60-44206784de1d",
+        "name": "form_element",
+        "widget": {
+          "__TYPE__": "SharedSliceContent",
+          "variation": "textInput",
+          "primary": {
+            "element_label": {
+              "__TYPE__": "FieldContent",
+              "value": "particles",
+              "type": "Text"
+            },
+            "element_type": {
+              "__TYPE__": "FieldContent",
+              "value": "First Name",
+              "type": "Select"
+            }
+          },
+          "items": [
+            {
+              "__TYPE__": "GroupItemContent",
+              "value": []
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

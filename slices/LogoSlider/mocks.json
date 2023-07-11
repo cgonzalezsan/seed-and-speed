@@ -1,0 +1,77 @@
+[
+  {
+    "__TYPE__": "SharedSliceContent",
+    "variation": "default",
+    "primary": {
+      "eyebrow_headline": {
+        "__TYPE__": "FieldContent",
+        "type": "Text",
+        "value": "Eyebrow Headline"
+      },
+      "headline": {
+        "__TYPE__": "FieldContent",
+        "type": "Text",
+        "value": "Hello"
+      },
+      "subheadline": {
+        "__TYPE__": "StructuredTextContent",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": {
+              "text": "Consectetur adipisicing dolor quis et magna cillum ea laboris nostrud laboris ad. Eu qui labore est aliqua mollit consequat elit aute. Excepteur ut amet commodo aute esse magna mollit excepteur amet labore laborum ea."
+            }
+          }
+        ]
+      },
+      "layout": {
+        "__TYPE__": "FieldContent",
+        "value": "Full Grid",
+        "type": "Select"
+      }
+    },
+    "items": [
+      {
+        "__TYPE__": "GroupItemContent",
+        "value": [
+          [
+            "logo_link",
+            {
+              "__TYPE__": "LinkContent",
+              "value": {
+                "__TYPE__": "ExternalLink",
+                "url": "http://google.com"
+              }
+            }
+          ],
+          [
+            "logo",
+            {
+              "url": "https://images.unsplash.com/photo-1619350234724-6f885be05a7b?crop=entropy&cs=tinysrgb&fm=jpg&ixid=MnwzMzc0NjN8MHwxfHNlYXJjaHwyOHx8bG9nb3xlbnwwfHx8fDE2NzgxODQ0MzE&ixlib=rb-4.0.3&q=80&rect=1316%2C862%2C1291%2C881&w=3872&h=2643",
+              "origin": {
+                "id": "-WqFNA_8yMQ",
+                "url": "https://images.unsplash.com/photo-1619350234724-6f885be05a7b?crop=entropy&cs=tinysrgb&fm=jpg&ixid=MnwzMzc0NjN8MHwxfHNlYXJjaHwyOHx8bG9nb3xlbnwwfHx8fDE2NzgxODQ0MzE&ixlib=rb-4.0.3&q=80",
+                "width": 3872,
+                "height": 2643
+              },
+              "width": 3872,
+              "height": 2643,
+              "edit": {
+                "background": "transparent",
+                "zoom": 3,
+                "crop": {
+                  "x": 1316,
+                  "y": 862
+                }
+              },
+              "credits": null,
+              "alt": null,
+              "__TYPE__": "ImageContent",
+              "thumbnails": {}
+            }
+          ]
+        ]
+      }
+    ]
+  }
+]

@@ -1,0 +1,91 @@
+[
+  {
+    "__TYPE__": "SharedSliceContent",
+    "variation": "default",
+    "primary": {
+      "title": {
+        "__TYPE__": "StructuredTextContent",
+        "value": [
+          {
+            "type": "heading1",
+            "content": {
+              "text": "Difference"
+            }
+          }
+        ]
+      },
+      "description": {
+        "__TYPE__": "StructuredTextContent",
+        "value": [
+          {
+            "type": "paragraph",
+            "content": {
+              "text": "Do fugiat aliquip ut culpa proident dolore nulla ad incididunt. Qui laboris ullamco duis laboris eu fugiat eu Lorem. Ipsum fugiat laboris nulla eu do aliqua culpa cupidatat aute amet velit."
+            }
+          }
+        ]
+      }
+    },
+    "items": [
+      {
+        "__TYPE__": "GroupItemContent",
+        "value": [
+          [
+            "quote",
+            {
+              "__TYPE__": "StructuredTextContent",
+              "value": [
+                {
+                  "type": "paragraph",
+                  "content": {
+                    "text": "Aliqua sit proident aliquip adipisicing commodo velit in voluptate commodo eu quis ipsum dolore esse. Duis ad ut cupidatat excepteur culpa esse pariatur tempor dolor consectetur qui."
+                  }
+                }
+              ]
+            }
+          ],
+          [
+            "avatar",
+            {
+              "__TYPE__": "ImageContent",
+              "origin": {
+                "id": "main",
+                "url": "https://images.unsplash.com/photo-1499951360447-b19be8fe80f5",
+                "width": 5848,
+                "height": 3899
+              },
+              "url": "https://images.unsplash.com/photo-1499951360447-b19be8fe80f5",
+              "width": 5848,
+              "height": 3899,
+              "edit": {
+                "zoom": 1,
+                "crop": {
+                  "x": 0,
+                  "y": 0
+                },
+                "background": "transparent"
+              },
+              "thumbnails": {}
+            }
+          ],
+          [
+            "name",
+            {
+              "__TYPE__": "FieldContent",
+              "value": "afraid",
+              "type": "Text"
+            }
+          ],
+          [
+            "role",
+            {
+              "__TYPE__": "FieldContent",
+              "value": "terrible",
+              "type": "Text"
+            }
+          ]
+        ]
+      }
+    ]
+  }
+]

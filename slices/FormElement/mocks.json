@@ -1,0 +1,162 @@
+[
+  {
+    "__TYPE__": "SharedSliceContent",
+    "variation": "email",
+    "primary": {
+      "element_id": {
+        "__TYPE__": "FieldContent",
+        "value": "correct",
+        "type": "Text"
+      },
+      "element_label": {
+        "__TYPE__": "FieldContent",
+        "value": "experience",
+        "type": "Text"
+      },
+      "required": {
+        "__TYPE__": "BooleanContent",
+        "value": true
+      }
+    },
+    "items": [
+      {
+        "__TYPE__": "GroupItemContent",
+        "value": []
+      }
+    ]
+  },
+  {
+    "__TYPE__": "SharedSliceContent",
+    "variation": "textInput",
+    "primary": {
+      "element_label": {
+        "__TYPE__": "FieldContent",
+        "value": "sugar",
+        "type": "Text"
+      },
+      "element_type": {
+        "__TYPE__": "FieldContent",
+        "value": "Last Name",
+        "type": "Select"
+      },
+      "required": {
+        "__TYPE__": "BooleanContent",
+        "value": true
+      },
+      "element_id": {
+        "__TYPE__": "FieldContent",
+        "value": "consonant",
+        "type": "Text"
+      }
+    },
+    "items": [
+      {
+        "__TYPE__": "GroupItemContent",
+        "value": []
+      }
+    ]
+  },
+  {
+    "__TYPE__": "SharedSliceContent",
+    "variation": "textArea",
+    "primary": {
+      "element_label": {
+        "__TYPE__": "FieldContent",
+        "value": "bite",
+        "type": "Text"
+      }
+    },
+    "items": [
+      {
+        "__TYPE__": "GroupItemContent",
+        "value": []
+      }
+    ]
+  },
+  {
+    "__TYPE__": "SharedSliceContent",
+    "variation": "radioButtons",
+    "primary": {
+      "element_label": {
+        "__TYPE__": "FieldContent",
+        "value": "running",
+        "type": "Text"
+      }
+    },
+    "items": [
+      {
+        "__TYPE__": "GroupItemContent",
+        "value": [
+          [
+            "radio_button_id",
+            {
+              "__TYPE__": "FieldContent",
+              "value": "fence",
+              "type": "Text"
+            }
+          ],
+          [
+            "radio_button_label",
+            {
+              "__TYPE__": "FieldContent",
+              "value": "pitch",
+              "type": "Text"
+            }
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "__TYPE__": "SharedSliceContent",
+    "variation": "numericSlider",
+    "primary": {
+      "element_id": {
+        "__TYPE__": "FieldContent",
+        "value": "him",
+        "type": "Text"
+      },
+      "element_label": {
+        "__TYPE__": "FieldContent",
+        "value": "easier",
+        "type": "Text"
+      },
+      "required": {
+        "__TYPE__": "BooleanContent",
+        "value": true
+      }
+    },
+    "items": [
+      {
+        "__TYPE__": "GroupItemContent",
+        "value": []
+      }
+    ]
+  },
+  {
+    "__TYPE__": "SharedSliceContent",
+    "variation": "toggle",
+    "primary": {
+      "element_id": {
+        "__TYPE__": "FieldContent",
+        "value": "stepped",
+        "type": "Text"
+      },
+      "element_label": {
+        "__TYPE__": "FieldContent",
+        "value": "cook",
+        "type": "Text"
+      },
+      "required": {
+        "__TYPE__": "BooleanContent",
+        "value": false
+      }
+    },
+    "items": [
+      {
+        "__TYPE__": "GroupItemContent",
+        "value": []
+      }
+    ]
+  }
+]

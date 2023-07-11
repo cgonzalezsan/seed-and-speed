@@ -1,0 +1,72 @@
+{
+  "id": "footer",
+  "label": "Footer",
+  "repeatable": false,
+  "status": true,
+  "json": {
+    "Main": {
+      "logo": {
+        "type": "Image",
+        "config": {
+          "label": "Logo",
+          "constraint": {},
+          "thumbnails": []
+        }
+      },
+      "description": {
+        "type": "StructuredText",
+        "config": {
+          "label": "Description",
+          "placeholder": "",
+          "allowTargetBlank": true,
+          "single": "paragraph,preformatted,heading1,heading2,heading3,heading4,heading5,heading6,strong,em,hyperlink,image,embed,list-item,o-list-item,rtl"
+        }
+      },
+      "social_media_links": {
+        "type": "Group",
+        "config": {
+          "label": "Social Media Links",
+          "fields": {
+            "social_media_link": {
+              "type": "Link",
+              "config": {
+                "label": "Social Media Link",
+                "placeholder": "",
+                "allowTargetBlank": true,
+                "select": null
+              }
+            },
+            "social_media_icon": {
+              "type": "Image",
+              "config": {
+                "label": "Social Meda Icon",
+                "constraint": {},
+                "thumbnails": []
+              }
+            }
+          }
+        }
+      },
+      "copyright_information": {
+        "type": "StructuredText",
+        "config": {
+          "label": "Copyright Information",
+          "placeholder": "",
+          "allowTargetBlank": true,
+          "multi": "paragraph,strong,em,hyperlink"
+        }
+      },
+      "slices": {
+        "type": "Slices",
+        "fieldset": "Slice Zone",
+        "config": {
+          "choices": {
+            "footer_link_column": {
+              "type": "SharedSlice"
+            }
+          }
+        }
+      }
+    }
+  }
+}

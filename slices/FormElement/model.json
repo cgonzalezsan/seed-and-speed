@@ -1,0 +1,227 @@
+{
+  "id": "form_element",
+  "type": "SharedSlice",
+  "name": "FormElement",
+  "description": "FormElement",
+  "variations": [
+    {
+      "id": "email",
+      "name": "Email",
+      "docURL": "...",
+      "version": "sktwi1xtmkfgx8626",
+      "description": "FormElement",
+      "primary": {
+        "element_id": {
+          "type": "Text",
+          "config": {
+            "label": "Element ID",
+            "placeholder": ""
+          }
+        },
+        "element_label": {
+          "type": "Text",
+          "config": {
+            "label": "Element Label",
+            "placeholder": ""
+          }
+        },
+        "required": {
+          "type": "Boolean",
+          "config": {
+            "label": "Required",
+            "placeholder_false": "false",
+            "placeholder_true": "true",
+            "default_value": true
+          }
+        }
+      },
+      "items": {},
+      "imageUrl": "https://images.prismic.io/slice-machine/621a5ec4-0387-4bc5-9860-2dd46cbc07cd_default_ss.png?auto=compress,format"
+    },
+    {
+      "id": "textInput",
+      "name": "Text Input",
+      "docURL": "...",
+      "version": "sktwi1xtmkfgx8626",
+      "description": "FormElement",
+      "primary": {
+        "element_id": {
+          "type": "Text",
+          "config": {
+            "label": "Element ID",
+            "placeholder": ""
+          }
+        },
+        "element_label": {
+          "type": "Text",
+          "config": {
+            "label": "Element Label",
+            "placeholder": ""
+          }
+        },
+        "required": {
+          "type": "Boolean",
+          "config": {
+            "label": "Required",
+            "default_value": false,
+            "placeholder_true": "true",
+            "placeholder_false": "false"
+          }
+        }
+      },
+      "items": {},
+      "imageUrl": "https://images.prismic.io/slice-machine/621a5ec4-0387-4bc5-9860-2dd46cbc07cd_default_ss.png?auto=compress,format"
+    },
+    {
+      "id": "textArea",
+      "name": "Text Area",
+      "docURL": "...",
+      "version": "sktwi1xtmkfgx8626",
+      "description": "FormElement",
+      "primary": {
+        "element_id": {
+          "type": "Text",
+          "config": {
+            "label": "Element ID",
+            "placeholder": ""
+          }
+        },
+        "element_label": {
+          "type": "Text",
+          "config": {
+            "label": "Element Label",
+            "placeholder": ""
+          }
+        },
+        "required": {
+          "type": "Boolean",
+          "config": {
+            "label": "Required",
+            "default_value": false,
+            "placeholder_true": "true",
+            "placeholder_false": "false"
+          }
+        }
+      },
+      "items": {},
+      "imageUrl": "https://images.prismic.io/slice-machine/621a5ec4-0387-4bc5-9860-2dd46cbc07cd_default_ss.png?auto=compress,format"
+    },
+    {
+      "id": "radioButtons",
+      "name": "Radio Buttons",
+      "docURL": "...",
+      "version": "sktwi1xtmkfgx8626",
+      "description": "FormElement",
+      "primary": {
+        "element_id": {
+          "type": "Text",
+          "config": {
+            "label": "Element ID",
+            "placeholder": ""
+          }
+        },
+        "element_label": {
+          "type": "Text",
+          "config": {
+            "label": "Element Label",
+            "placeholder": ""
+          }
+        },
+        "required": {
+          "type": "Boolean",
+          "config": {
+            "label": "Required",
+            "default_value": false,
+            "placeholder_true": "true",
+            "placeholder_false": "false"
+          }
+        }
+      },
+      "items": {
+        "radio_button_id": {
+          "type": "Text",
+          "config": {
+            "label": "Radio Button Id",
+            "placeholder": ""
+          }
+        },
+        "radio_button_label": {
+          "type": "Text",
+          "config": {
+            "label": "Radio Button Label",
+            "placeholder": ""
+          }
+        }
+      },
+      "imageUrl": "https://images.prismic.io/slice-machine/621a5ec4-0387-4bc5-9860-2dd46cbc07cd_default_ss.png?auto=compress,format"
+    },
+    {
+      "id": "numericSlider",
+      "name": "Numeric Slider",
+      "docURL": "...",
+      "version": "sktwi1xtmkfgx8626",
+      "description": "FormElement",
+      "primary": {
+        "element_id": {
+          "type": "Text",
+          "config": {
+            "label": "Element ID",
+            "placeholder": ""
+          }
+        },
+        "element_label": {
+          "type": "Text",
+          "config": {
+            "label": "Element Label",
+            "placeholder": ""
+          }
+        },
+        "required": {
+          "type": "Boolean",
+          "config": {
+            "label": "Required",
+            "default_value": false,
+            "placeholder_true": "true",
+            "placeholder_false": "false"
+          }
+        }
+      },
+      "items": {},
+      "imageUrl": "https://images.prismic.io/slice-machine/621a5ec4-0387-4bc5-9860-2dd46cbc07cd_default_ss.png?auto=compress,format"
+    },
+    {
+      "id": "toggle",
+      "name": "Toggle",
+      "docURL": "...",
+      "version": "sktwi1xtmkfgx8626",
+      "description": "FormElement",
+      "primary": {
+        "element_id": {
+          "type": "Text",
+          "config": {
+            "label": "Element ID",
+            "placeholder": ""
+          }
+        },
+        "element_label": {
+          "type": "Text",
+          "config": {
+            "label": "Element Label",
+            "placeholder": ""
+          }
+        },
+        "required": {
+          "type": "Boolean",
+          "config": {
+            "label": "Required",
+            "placeholder_false": "false",
+            "placeholder_true": "true",
+            "default_value": true
+          }
+        }
+      },
+      "items": {},
+      "imageUrl": "https://images.prismic.io/slice-machine/621a5ec4-0387-4bc5-9860-2dd46cbc07cd_default_ss.png?auto=compress,format"
+    }
+  ]
+}

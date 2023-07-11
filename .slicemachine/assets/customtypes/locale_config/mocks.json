@@ -1,0 +1,22 @@
+{
+  "language_switch_headline": {
+    "__TYPE__": "FieldContent",
+    "value": "eight",
+    "type": "Text"
+  },
+  "language_switch_subheadline": {
+    "__TYPE__": "FieldContent",
+    "value": "house",
+    "type": "Text"
+  },
+  "button_save_label": {
+    "__TYPE__": "FieldContent",
+    "value": "gift",
+    "type": "Text"
+  },
+  "button_cancel_label": {
+    "__TYPE__": "FieldContent",
+    "value": "stared",
+    "type": "Text"
+  }
+}

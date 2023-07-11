@@ -1,0 +1,38 @@
+{
+  "id": "site_config",
+  "label": "Site Config",
+  "repeatable": false,
+  "status": true,
+  "json": {
+    "Main": {
+      "company_name": {
+        "type": "Text",
+        "config": {
+          "label": "Company Name",
+          "placeholder": ""
+        }
+      },
+      "company_address": {
+        "type": "Text",
+        "config": {
+          "label": "Company Address",
+          "placeholder": ""
+        }
+      },
+      "company_phone_number": {
+        "type": "Text",
+        "config": {
+          "label": "Company Phone Number",
+          "placeholder": ""
+        }
+      },
+      "iubenda_cookie_policy_id": {
+        "type": "Text",
+        "config": {
+          "label": "Iubenda Cookie Policy Id",
+          "placeholder": ""
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,154 @@
+{
+  "id": "blog_post",
+  "label": "Blog Post",
+  "repeatable": true,
+  "status": true,
+  "json": {
+    "Main": {
+      "eyebrow_headline": {
+        "type": "Text",
+        "config": {
+          "label": "Eyebrow Headline",
+          "placeholder": ""
+        }
+      },
+      "headline": {
+        "type": "StructuredText",
+        "config": {
+          "label": "Headline",
+          "placeholder": "",
+          "allowTargetBlank": true,
+          "multi": "hyperlink,heading2,heading3,strong,em"
+        }
+      },
+      "lead": {
+        "type": "StructuredText",
+        "config": {
+          "label": "Lead",
+          "placeholder": "",
+          "allowTargetBlank": true,
+          "multi": "strong,em,hyperlink,heading5"
+        }
+      },
+      "feature_image": {
+        "type": "Image",
+        "config": {
+          "label": "Feature Image",
+          "constraint": {},
+          "thumbnails": []
+        }
+      },
+      "blog_category": {
+        "type": "Link",
+        "config": {
+          "label": "Blog Category",
+          "select": "document",
+          "customtypes": [
+            "blog_category"
+          ]
+        }
+      },
+      "author": {
+        "type": "Link",
+        "config": {
+          "label": "Author",
+          "select": "document",
+          "customtypes": [
+            "author"
+          ]
+        }
+      },
+      "publication_date": {
+        "type": "Timestamp",
+        "config": {
+          "label": "Publication Date",
+          "placeholder": ""
+        }
+      },
+      "slices": {
+        "type": "Slices",
+        "fieldset": "Slice Zone",
+        "config": {
+          "choices": {
+            "rich_text": {
+              "type": "SharedSlice"
+            },
+            "blog_post_overview": {
+              "type": "SharedSlice"
+            },
+            "call_to_action": {
+              "type": "SharedSlice"
+            },
+            "features": {
+              "type": "SharedSlice"
+            },
+            "faqs": {
+              "type": "SharedSlice"
+            },
+            "content": {
+              "type": "SharedSlice"
+            },
+            "hero_background_media": {
+              "type": "SharedSlice"
+            },
+            "hero_simple": {
+              "type": "SharedSlice"
+            },
+            "jobs_overview": {
+              "type": "SharedSlice"
+            },
+            "hero_split": {
+              "type": "SharedSlice"
+            },
+            "logo_slider": {
+              "type": "SharedSlice"
+            },
+            "showcase": {
+              "type": "SharedSlice"
+            },
+            "testimonials": {
+              "type": "SharedSlice"
+            },
+            "success_stories": {
+              "type": "SharedSlice"
+            },
+            "social_proof": {
+              "type": "SharedSlice"
+            }
+          }
+        }
+      }
+    },
+    "SEO": {
+      "uid": {
+        "type": "UID",
+        "config": {
+          "label": "Slug",
+          "placeholder": ""
+        }
+      },
+      "meta_title": {
+        "type": "Text",
+        "config": {
+          "label": "Meta Title",
+          "placeholder": ""
+        }
+      },
+      "meta_description": {
+        "type": "Text",
+        "config": {
+          "label": "Meta Description",
+          "placeholder": ""
+        }
+      },
+      "meta_image": {
+        "type": "Image",
+        "config": {
+          "label": "Meta Image",
+          "constraint": {},
+          "thumbnails": []
+        }
+      }
+    }
+  }
+}

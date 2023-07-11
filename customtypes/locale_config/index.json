@@ -1,0 +1,38 @@
+{
+  "id": "locale_config",
+  "label": "Locale Config",
+  "repeatable": false,
+  "status": true,
+  "json": {
+    "Main": {
+      "language_switch_headline": {
+        "type": "Text",
+        "config": {
+          "label": "Language Switch Headline",
+          "placeholder": ""
+        }
+      },
+      "language_switch_subheadline": {
+        "type": "Text",
+        "config": {
+          "label": "Language Switch Subheadline",
+          "placeholder": ""
+        }
+      },
+      "button_save_label": {
+        "type": "Text",
+        "config": {
+          "label": "Button Save Label",
+          "placeholder": ""
+        }
+      },
+      "button_cancel_label": {
+        "type": "Text",
+        "config": {
+          "label": "Button Cancel Label",
+          "placeholder": ""
+        }
+      }
+    }
+  }
+}

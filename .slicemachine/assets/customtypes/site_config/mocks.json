@@ -1,0 +1,22 @@
+{
+  "company_name": {
+    "__TYPE__": "FieldContent",
+    "value": "pond",
+    "type": "Text"
+  },
+  "company_address": {
+    "__TYPE__": "FieldContent",
+    "value": "radio",
+    "type": "Text"
+  },
+  "company_phone_number": {
+    "__TYPE__": "FieldContent",
+    "value": "guess",
+    "type": "Text"
+  },
+  "iubenda_cookie_policy_id": {
+    "__TYPE__": "FieldContent",
+    "value": "row",
+    "type": "Text"
+  }
+}

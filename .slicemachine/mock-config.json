@@ -1,0 +1,212 @@
+{
+  "slices": {
+    "Card": {
+      "default": {
+        "items": {}
+      }
+    },
+    "Footer": {},
+    "FooterColumn": {
+      "default": {
+        "primary": {},
+        "items": {}
+      }
+    },
+    "HeaderLink": {
+      "default": {
+        "primary": {}
+      },
+      "dropdown": {
+        "primary": {}
+      },
+      "logo": {
+        "primary": {}
+      },
+      "button": {
+        "primary": {}
+      }
+    },
+    "LogoSlider": {
+      "default": {
+        "primary": {},
+        "items": {}
+      }
+    },
+    "RichText": {
+      "default": {
+        "primary": {}
+      }
+    },
+    "NavLink": {
+      "default": {
+        "primary": {}
+      },
+      "dropdown": {
+        "primary": {}
+      },
+      "cta": {
+        "primary": {}
+      }
+    },
+    "Image": {
+      "default": {
+        "primary": {}
+      }
+    },
+    "HeroBackgroundMedia": {
+      "default": {
+        "primary": {}
+      },
+      "video_full_screen": {
+        "primary": {}
+      },
+      "fullscreen_image_background": {
+        "primary": {}
+      },
+      "cropped_image_background": {
+        "primary": {}
+      }
+    },
+    "Features": {
+      "default": {
+        "items": {},
+        "primary": {}
+      }
+    },
+    "CallToAction": {
+      "default": {
+        "primary": {}
+      }
+    },
+    "Testimonials": {
+      "default": {
+        "items": {}
+      }
+    },
+    "HeroSplit": {
+      "default": {
+        "primary": {}
+      },
+      "split_with_image": {
+        "primary": {}
+      }
+    },
+    "Contact": {
+      "default": {
+        "primary": {},
+        "items": {}
+      }
+    },
+    "HeroSimple": {},
+    "SocialProof": {
+      "default": {
+        "primary": {}
+      }
+    },
+    "Content": {
+      "split_with_image": {
+        "primary": {}
+      },
+      "croppedImageBackground": {
+        "primary": {}
+      },
+      "cropped_image_background": {
+        "primary": {}
+      }
+    },
+    "SuccessStories": {
+      "default": {
+        "primary": {},
+        "items": {}
+      }
+    },
+    "Showcase": {
+      "default": {
+        "items": {},
+        "primary": {}
+      }
+    },
+    "FooterLinksColumn": {
+      "default": {
+        "primary": {}
+      }
+    },
+    "FooterLinkColumn": {
+      "default": {
+        "primary": {},
+        "items": {}
+      }
+    },
+    "BlogPostOverview": {
+      "default": {
+        "primary": {}
+      }
+    },
+    "JobsOverview": {
+      "default": {
+        "items": {}
+      }
+    },
+    "Faqs": {},
+    "IFrame": {
+      "default": {
+        "primary": {}
+      }
+    },
+    "Embed": {
+      "default": {
+        "primary": {}
+      }
+    },
+    "FormElement": {
+      "default": {
+        "primary": {}
+      },
+      "textArea": {
+        "primary": {}
+      },
+      "radioButtons": {
+        "items": {}
+      },
+      "textInput": {
+        "primary": {}
+      },
+      "email": {
+        "primary": {}
+      }
+    },
+    "FormLink": {
+      "default": {
+        "primary": {}
+      }
+    },
+    "IubendaDocument": {
+      "default": {
+        "primary": {}
+      }
+    }
+  },
+  "_cts": {
+    "home_page": {},
+    "footer": {
+      "social_media_icons": {}
+    },
+    "header": {},
+    "test_custom_type_ollie": {},
+    "page": {},
+    "nav_bar": {
+      "buttons": {}
+    },
+    "page2": {},
+    "footer_simple": {},
+    "blog_category": {},
+    "author": {},
+    "blog_post": {},
+    "department": {},
+    "job_post": {},
+    "case_study": {},
+    "locale_config": {},
+    "site_config": {},
+    "form": {}
+  }
+}

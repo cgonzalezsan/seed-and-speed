@@ -1,0 +1,83 @@
+{
+  "id": "nav_bar",
+  "label": "Nav Bar",
+  "repeatable": false,
+  "status": true,
+  "json": {
+    "Main": {
+      "logo": {
+        "type": "Image",
+        "config": {
+          "label": "Logo",
+          "constraint": {},
+          "thumbnails": []
+        }
+      },
+      "nav_links": {
+        "type": "Group",
+        "config": {
+          "label": "Nav Links",
+          "fields": {
+            "link_label": {
+              "type": "Text",
+              "config": {
+                "label": "Link Label",
+                "placeholder": ""
+              }
+            },
+            "link": {
+              "type": "Link",
+              "config": {
+                "label": "Link",
+                "placeholder": "",
+                "select": null
+              }
+            }
+          }
+        }
+      },
+      "buttons": {
+        "type": "Group",
+        "config": {
+          "label": "Buttons",
+          "fields": {
+            "button_label": {
+              "type": "Text",
+              "config": {
+                "label": "Button Label",
+                "placeholder": ""
+              }
+            },
+            "button_link": {
+              "type": "Link",
+              "config": {
+                "label": "Button Link",
+                "placeholder": "",
+                "select": null
+              }
+            },
+            "button_style": {
+              "type": "Select",
+              "config": {
+                "label": "Button Style",
+                "placeholder": "",
+                "options": [
+                  "Contained Button",
+                  "Outline Button",
+                  "Text Button"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "slices": {
+        "type": "Slices",
+        "fieldset": "Slice Zone",
+        "config": {
+          "choices": {}
+        }
+      }
+    }
+  }
+}

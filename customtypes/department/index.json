@@ -1,0 +1,17 @@
+{
+  "id": "department",
+  "label": "Department",
+  "repeatable": true,
+  "status": true,
+  "json": {
+    "Main": {
+      "department": {
+        "type": "Text",
+        "config": {
+          "label": "Department",
+          "placeholder": ""
+        }
+      }
+    }
+  }
+}

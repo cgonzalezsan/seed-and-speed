@@ -1,0 +1,9 @@
+.grecaptcha-badge {
+  visibility: hidden;
+}
+
+.recaptcha_disclaimer {
+  & a {
+    text-decoration: underline;
+  }
+}

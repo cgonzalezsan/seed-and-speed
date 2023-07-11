@@ -1,0 +1,12 @@
+{
+  "printWidth": 90,
+  "trailingComma": "all",
+  "overrides": [
+    {
+      "files": "**/styles.ts",
+      "options": {
+        "printWidth":48 
+      }
+    }
+  ]
+}
