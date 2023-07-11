@@ -43,19 +43,6 @@ const configure = (props: Partial<HyamPrismicNextJsAppProps>) => {
   config = props;
 };
 
-/**
- * Check that essential env vars are defined
- */
-const validateEnvVars = () => {
-  if (
-    !process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY ||
-    !process.env.NEXT_PUBLIC_DOMAIN_URL
-  ) {
-    throw new Error("Envariable variables are missing");
-  }
-};
-validateEnvVars();
-
 export function HyamPrismicNextJsApp({
   Component,
   pageProps,
