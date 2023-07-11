@@ -1,8 +1,6 @@
 import _ from "lodash";
 import { SliceZone, SliceZoneLike } from "@prismicio/react";
 import { components } from "root/slices";
-import { slicesConfig as globalSlicesConfig } from "config/slices";
-import { mergeStyles } from "hyam-core/utils";
 
 export type SliceTypeKey = keyof typeof components;
 
@@ -14,8 +12,6 @@ export type SlicesConfig = {
 
 type CustomizedComponents = Record<SliceTypeKey, any>;
 
-const globalSlicesStyles = globalSlicesConfig.styles;
-
 /**
  * Solution for customizing slices. As of the writing of this, Prismic doesn't
  * support defining custom props for SliceZone slices.
@@ -25,10 +21,7 @@ const getCustomizedComponents = (propsSlicesStyles: SlicesStyles) => {
     if (!Component) return null;
 
     const customProps = {
-      styles: mergeStyles(
-        propsSlicesStyles?.[key] || {},
-        globalSlicesStyles?.[key] || {},
-      ),
+      styles: propsSlicesStyles?.[key] || {},
     };
 
     return (props: any) => <Component {...props} {...customProps} />;
