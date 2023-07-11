@@ -36,7 +36,12 @@ const configure = ({
   stylesReplace = {},
   defaults = {},
 }: ConfigureProps) => {
-  config.styles = mergeStyles(moduleStyles, styles, stylesReplace);
+  config.styles = mergeStyles(
+    moduleStyles,
+    styles,
+    stylesReplace,
+    "HyamPrismicSliceContent",
+  );
   config.defaults = { ...config.defaults, ...defaults };
 };
 
@@ -147,7 +152,12 @@ export const HyamPrismicSliceContent = ({
   stylesReplace: propsStylesReplace = {},
   ...props
 }: HyamPrismicSliceContentProps) => {
-  const styles = mergeStyles(config.styles, propsStyles, propsStylesReplace);
+  const styles = mergeStyles(
+    config.styles,
+    propsStyles,
+    propsStylesReplace,
+    "HyamPrismicSliceContent",
+  );
 
   if (slice.variation === "split_with_image") {
     return (
