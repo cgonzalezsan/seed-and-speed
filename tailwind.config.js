@@ -19,7 +19,7 @@ module.exports = {
     extend: {
       colors: {
         "hyam-black": "#111",
-        "hyam-white": "##FFFFFF",
+        "hyam-white": colors.white,
         "hyam-primary": {
           100: "#F2F3F2",
           200: "#F3F4F6",
@@ -33,7 +33,7 @@ module.exports = {
         },
         "hyam-gray": {
           100: "#F6F8FF",
-          200: "rgba(232, 235, 244, 0.73",
+          200: "rgba(232, 235, 244, 0.73)",
           300: "#E2E4EB",
           400: "#C7C8CF",
           500: "#AAABB0",
@@ -42,7 +42,7 @@ module.exports = {
           800: "#414142",
           900: "#111827",
         },
-        "hyam-beige":"##EFEFE9",
+        "hyam-beige":"#EFEFE9",
         "hyam-light-grey": "#A6A6A2",
         "hyam-grey": "#80807D",
         "hyam-alert-red": "#EF4444",

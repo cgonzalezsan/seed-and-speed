@@ -1,3 +1,105 @@
-const Theme = () => <div>Theme</div>;
+import { entries } from "lodash";
+import cn from "classnames";
+
+const colors = {
+  "hyam-black": "#111",
+  "hyam-white": "#FFFFFF",
+  "hyam-primary": {
+    // 100: "#F2F3F2",
+    // 200: "#F3F4F6",
+    // 300: "#D5D8D5",
+    // 400: "#A2A9A2",
+    // 500: "#717A71",
+    600: "#C6FE20",
+    // 700: "#424842",
+    // 800: "#2A2D2A",
+    // 900: "#1B1D1B",
+  },
+  "hyam-gray": {
+    100: "#F6F8FF",
+    200: "rgba(232, 235, 244, 0.73)",
+    300: "#E2E4EB",
+    400: "#C7C8CF",
+    500: "#AAABB0",
+    600: "#79797D",
+    700: "#48484A",
+    800: "#414142",
+    900: "#111827",
+  },
+  "hyam-beige": "#EFEFE9",
+  "hyam-light-grey": "#A6A6A2",
+  "hyam-grey": "#80807D",
+  "hyam-alert-red": "#EF4444",
+  "hyam-check-green": "#10B981",
+};
+
+const color = Object.entries(colors).map(([name, value]) => {
+  console.log(value, name);
+  if (typeof value != "object") {
+    // console.log("___ this is the value " + name);
+    return (
+      <>
+        <div className="shadow-xl col-span-2 hyam-cols-4 bg-hyam-white  rounded-3xl overflow-hidden">
+          <div className={`h-32 bg-${name}`}></div>
+          <div className="p-4">
+            <h4 className="hyam-text-h4 col-span-full">{name}</h4>
+            <p className="hyam-text-body-medium mt-2">{value}</p>
+          </div>
+        </div>
+      </>
+    );
+  }
+});
+
+const gradient = Object.entries(colors).map(([name, value]) => {
+  console.log(value, name);
+  if (typeof value == "object") {
+    // console.log("___ this is the value " + name);
+    return (
+      <>
+        <h3 className="hyam-text-h3 col-span-full">{name}</h3>
+        {Object.entries(value).map(([gradient, value]) => {
+          console.log("___ this is the value" + value);
+          return (
+            <>
+              <div className="shadow-xl col-span-2 hyam-cols-4 bg-hyam-white  rounded-3xl overflow-hidden">
+                <div className={`h-32 bg-${name}-${gradient}`}></div>
+                <div className="p-4">
+                  <h4 className="hyam-text-h4 col-span-full">
+                    {name}-{gradient}
+                  </h4>
+                  <p className="hyam-text-body-medium mt-2">{value}</p>
+                </div>
+              </div>
+            </>
+          );
+        })}
+      </>
+    );
+  }
+});
+
+const Theme = () => {
+  return (
+    <>
+      <h1 className="hyam-text-h1">Theme</h1>
+      <h2 className="hyam-text-h2 mt-8">Colors</h2>
+      <div className="hyam-cols mt-8 gap-y-16">
+        {color}
+        {gradient}
+      </div>
+
+      {/* based on this tailwind config, generate all the colors, example: bg-hyam-gray-400  */}
+      <p className="hidden">
+        bg-hyam-black bg-hyam-white bg-hyam-primary-100 bg-hyam-primary-200
+        bg-hyam-primary-300 bg-hyam-primary-400 bg-hyam-primary-500 bg-hyam-primary-600
+        bg-hyam-primary-700 bg-hyam-primary-800 bg-hyam-primary-900 bg-hyam-gray-100
+        bg-hyam-gray-200 bg-hyam-gray-300 bg-hyam-gray-400 bg-hyam-gray-500
+        bg-hyam-gray-600 bg-hyam-gray-700 bg-hyam-gray-800 bg-hyam-gray-900 bg-hyam-beige
+        bg-hyam-light-grey bg-hyam-grey bg-hyam-alert-red bg-hyam-check-green
+      </p>
+    </>
+  );
+};
 
 export default Theme;
