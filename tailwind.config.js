@@ -14,7 +14,7 @@ module.exports = {
   theme: {
     fontFamily: {
       display: ["FHOscar-SemiBold", "sans-serif"],
-      serif: ["Merriweather", "serif"],
+      sans: ["Rubik", "serif"],
     },
     extend: {
       colors: {
