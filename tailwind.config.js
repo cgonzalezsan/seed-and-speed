@@ -13,7 +13,7 @@ module.exports = {
   ],
   theme: {
     fontFamily: {
-      sans: ["FHOscar-SemiBold", "sans-serif"],
+      display: ["FHOscar-SemiBold", "sans-serif"],
       serif: ["Merriweather", "serif"],
     },
     extend: {
