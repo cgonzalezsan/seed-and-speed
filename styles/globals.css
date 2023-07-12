@@ -12,3 +12,5 @@
 @import "../packages/hyam-core/styles/global.css";
 
 @import "tailwindcss/utilities";
+
+@import "./fonts.css";
