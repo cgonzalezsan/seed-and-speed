@@ -84,7 +84,20 @@ const Theme = () => {
   return (
     <>
       <h1 className="hyam-text-h1">Theme</h1>
-      <h2 className="hyam-text-h2 mt-8">Colors</h2>
+      <h2 className="hyam-text-h2 mt-8">Typography</h2>
+      <p>FH Oscar</p>
+      <div className="col-start-2 ">
+        <p className="hyam-text-h1">[h1] text-5xl</p>
+        <p className="hyam-text-h2">[h2] text-4xl</p>
+        <p className="hyam-text-h3">[h3] text-3xl</p>
+
+        <p>FH Oscar</p>
+        <p className="hyam-text-h4">[h4] text-2xl</p>
+        <p className="hyam-text-h5">[h5] text-xl</p>
+        <p className="hyam-text-normal">[body] text-base</p>
+        <p className="hyam-text-caption">[caption] text-sm</p>
+        <p className="hyam-text-xs">[disclaimer] text-xs</p>
+      </div>
 
       <h2 className="hyam-text-h2 mt-8">Colors</h2>
       <div className="hyam-cols mt-8 gap-y-8">

@@ -15,8 +15,28 @@ module.exports = {
     fontFamily: {
       display: ["FHOscar-SemiBold", "sans-serif"],
       sans: ["Rubik", "serif"],
+    },  fontSize: {
+      xs: ['0.75rem', '1rem'],
+      sm: ['0.875rem', '1.375rem'],
+      base: ['1rem', '1.5rem'],
+      xl: ['1.375rem', '1.875rem'],
+      "2xl": ['2.75rem', '3.5rem'],
+      "3xl": ['3.5rem', '4rem'],
+      "4xl": ['5rem', '5rem'],
+      "5xl": ['6rem', '6rem'],
     },
     extend: {
+
+      fontSize: {
+        "m-xs": ['0.625rem', '0.875rem'],
+        "m-sm": ['0.75rem', '1rem'],
+        "m-base": ['0.875rem', '1.125rem'],
+        "m-xl": ['1.25rem', '1.56rem'],
+        "m-2xl": ['1.5rem', '1.875rem'],
+        "m-3xl": ['1.75rem', '1.75rem'],
+        "m-4xl": ['2.5rem', '2.5rem'],
+        "m-5xl": ['3.5rem', '3.5rem'],
+      },
       colors: {
         "hyam-black": "#111",
         "hyam-white": colors.white,
