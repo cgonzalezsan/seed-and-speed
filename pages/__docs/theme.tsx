@@ -57,7 +57,7 @@ const gradient = Object.entries(colors).map(([name, value]) => {
     // console.log("___ this is the value " + name);
     return (
       <>
-        <h3 className="hyam-text-h3 col-span-full">{name}</h3>
+        <h3 className="hyam-text-h3 col-span-full mt-16">{name}</h3>
         {Object.entries(value).map(([gradient, value]) => {
           console.log("___ this is the value" + value);
           return (
@@ -84,7 +84,7 @@ const Theme = () => {
     <>
       <h1 className="hyam-text-h1">Theme</h1>
       <h2 className="hyam-text-h2 mt-8">Colors</h2>
-      <div className="hyam-cols mt-8 gap-y-16">
+      <div className="hyam-cols mt-8 gap-y-8">
         {color}
         {gradient}
       </div>
