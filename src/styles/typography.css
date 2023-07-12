@@ -4,16 +4,16 @@
     @apply md:text-5xl font-display text-m-5xl font-semibold ;
   }
   .hyam-text-h2 {
-    @apply md:text-4xl font-display text-m-4xl font-semibold  text-hyam-gray-900;
+    @apply md:text-4xl font-display text-m-4xl font-semibold ;
   }
   .hyam-text-h3 {
-    @apply md:text-3xl font-display text-m-3xl font-semibold  text-hyam-gray-900;
+    @apply md:text-3xl font-display text-m-3xl font-semibold;
   }
   .hyam-text-h4 {
-    @apply md:text-2xl font-sans  text-m-2xl font-medium  text-hyam-gray-900;
+    @apply md:text-2xl font-sans  text-m-2xl font-medium;
   }
   .hyam-text-h5 {
-    @apply md:text-xl font-sans  text-m-xl font-medium  text-hyam-gray-500;
+    @apply md:text-xl font-sans  text-m-xl font-medium ;
   }
   /* .hyam-text-h6 {
     @apply md:text-lg font-sans  text-base font-medium  text-hyam-gray-900;
@@ -30,7 +30,7 @@
   }
 
   .hyam-text-caption {
-    @apply text-sm font-normal  text-hyam-gray-500;
+    @apply text-sm font-normal;
   }
   .hyam-text-xs {
     @apply text-xs font-normal ;

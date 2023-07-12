@@ -39,11 +39,11 @@ const color = Object.entries(colors).map(([name, value]) => {
     // console.log("___ this is the value " + name);
     return (
       <>
-        <div className="shadow-xl col-span-3 hyam-cols-4 bg-hyam-white  rounded-3xl overflow-hidden">
+        <div className="shadow-xl col-span-3 hyam-cols-4 bg-hyam-white rounded-3xl overflow-hidden mb-16">
           <div className={`h-32 bg-${name}`}></div>
           <div className="p-4">
-            <h4 className="hyam-text-h4 col-span-full">{name}</h4>
-            <p className="hyam-text-body-normal mt-2">{value}</p>
+            <h4 className="hyam-text-h5 col-span-full mb-2">{name}</h4>
+            <p className="hyam-text-body-normal">{value}</p>
           </div>
         </div>
       </>
@@ -57,19 +57,19 @@ const gradient = Object.entries(colors).map(([name, value]) => {
     // console.log("___ this is the value " + name);
     return (
       <>
-        <h3 className="hyam-text-h3 col-span-full mt-16">{name}</h3>
+        <h3 className="hyam-text-h3 col-span-full mb-4">{name}</h3>
         {Object.entries(value).map(([gradient, value]) => {
           console.log("___ this is the value" + value);
           return (
             <>
-              <div className="shadow-xl col-span-3 hyam-cols-4 bg-hyam-white  rounded-3xl overflow-hidden">
+              <div className="shadow-xl col-span-3 hyam-cols-4 bg-hyam-white  rounded-3xl overflow-hidden mb-16">
                 {" "}
                 <div className={`h-32 bg-${name}-${gradient}`}></div>
                 <div className="p-4">
-                  <h4 className="hyam-text-h4 col-span-full">
+                  <h4 className="hyam-text-h5 col-span-full mb-2">
                     {name}-{gradient}
                   </h4>
-                  <p className="hyam-text-body-normal mt-2">{value}</p>
+                  <p className="hyam-text-body-normal">{value}</p>
                 </div>
               </div>
             </>
@@ -83,24 +83,28 @@ const gradient = Object.entries(colors).map(([name, value]) => {
 const Theme = () => {
   return (
     <>
-      <h1 className="hyam-text-h1">Theme</h1>
-      <h2 className="hyam-text-h2 mt-8">Typography</h2>
-      <p>FH Oscar</p>
-      <div className="col-start-2 ">
-        <p className="hyam-text-h1">[h1] text-5xl</p>
-        <p className="hyam-text-h2">[h2] text-4xl</p>
-        <p className="hyam-text-h3">[h3] text-3xl</p>
-
-        <p>FH Oscar</p>
-        <p className="hyam-text-h4">[h4] text-2xl</p>
-        <p className="hyam-text-h5">[h5] text-xl</p>
-        <p className="hyam-text-normal">[body] text-base</p>
-        <p className="hyam-text-caption">[caption] text-sm</p>
-        <p className="hyam-text-xs">[disclaimer] text-xs</p>
+      <h1 className="hyam-text-h1 underline decoration-hyam-primary-600 mt-16 mb-40">
+        Style Guide
+      </h1>
+      <div className="hyam-cols">
+        <p className="font-display text-5xl  col-start-1 col-span-full mb-20">FH Oscar</p>
+        <div className="md:col-start-2 col-span-full mb-32">
+          <p className="hyam-text-h1 mb-12">[h1] text-5xl</p>
+          <p className="hyam-text-h2 mb-12">[h2] text-4xl</p>
+          <p className="hyam-text-h3 mb-12">[h3] text-3xl</p>
+        </div>
+        <p className="font-sans text-5xl col-start-1 col-span-full mb-20">Rubik</p>
+        <div className="md:col-start-2 col-span-full mb-32">
+          <p className="hyam-text-h4 mb-12">[h4] text-2xl</p>
+          <p className="hyam-text-h5 mb-12">[h5] text-xl</p>
+          <p className="hyam-text-normal mb-12">[body] text-base</p>
+          <p className="hyam-text-caption mb-12">[caption] text-sm</p>
+          <p className="hyam-text-xs mb-12">[disclaimer] text-xs</p>
+        </div>
       </div>
 
-      <h2 className="hyam-text-h2 mt-8">Colors</h2>
-      <div className="hyam-cols mt-8 gap-y-8">
+      <h2 className="hyam-text-h2 mb-20">Colors</h2>
+      <div className="hyam-cols gap-y-8">
         {color}
         {gradient}
       </div>
