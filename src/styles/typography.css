@@ -1,16 +1,16 @@
 /* Typography */
 @layer components {
   .hyam-text-h1 {
-    @apply md:text-5xl font-display text-4xl font-extrabold leading-normal md:leading-normal;
+    @apply md:text-5xl font-display text-4xl font-semibold leading-normal md:leading-normal;
   }
   .hyam-text-h2 {
-    @apply md:text-4xl font-display text-3xl font-extrabold leading-normal md:leading-normal text-hyam-gray-900;
+    @apply md:text-4xl font-display text-3xl font-semibold leading-normal md:leading-normal text-hyam-gray-900;
   }
   .hyam-text-h3 {
-    @apply md:text-3xl font-display text-2xl font-extrabold leading-normal md:leading-normal text-hyam-gray-900;
+    @apply md:text-3xl font-display text-2xl font-semibold leading-normal md:leading-normal text-hyam-gray-900;
   }
   .hyam-text-h4 {
-    @apply md:text-2xl font-sans  text-xl font-bold leading-normal md:leading-normal text-hyam-gray-900;
+    @apply md:text-2xl font-sans  text-xl font-medium leading-normal md:leading-normal text-hyam-gray-900;
   }
   .hyam-text-h5 {
     @apply md:text-xl font-sans  text-lg font-medium leading-normal md:leading-normal text-hyam-gray-500;
