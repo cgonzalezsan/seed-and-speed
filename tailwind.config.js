@@ -84,6 +84,7 @@ module.exports = {
       aspectRatio: {
         "hyam-169": "16 / 9",
         "hyam-34": "3 / 4",
+        "hyam-43": "4 / 3",
         "hyam-11": "1 / 1",
       },
 
