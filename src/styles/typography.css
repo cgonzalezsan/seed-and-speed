@@ -1,5 +1,6 @@
 /* Typography */
 @layer components {
+  
   .hyam-text-h1 {
     @apply md:text-5xl font-display text-m-5xl font-semibold ;
   }

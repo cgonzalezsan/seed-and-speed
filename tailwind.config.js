@@ -24,6 +24,7 @@ module.exports = {
       "3xl": ['3.5rem', '4rem'],
       "4xl": ['5rem', '5rem'],
       "5xl": ['6rem', '6rem'],
+      "6xl": ['13.75rem', '13.75rem'],
     },
     extend: {
 
@@ -36,6 +37,7 @@ module.exports = {
         "m-3xl": ['1.75rem', '1.75rem'],
         "m-4xl": ['2.5rem', '2.5rem'],
         "m-5xl": ['3.5rem', '3.5rem'],
+        "m-6xl": ['6.41rem', '6.41rem'],
       },
       colors: {
         "hyam-black": "#111",

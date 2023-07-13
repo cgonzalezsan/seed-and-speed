@@ -13,16 +13,31 @@ export type ClientPrismicSliceAnimatedVideoHeroProps = {
 };
 
 const _ClientPrismicSliceAnimatedVideoHero = (
-  props: ClientPrismicSliceAnimatedVideoHeroProps
+  props: ClientPrismicSliceAnimatedVideoHeroProps,
 ) => {
   const { slice } = props;
   const styles = props.styles as ClientPrismicSliceAnimatedVideoHeroStyles;
 
   console.log("___ ClientPrismicSliceAnimatedVideoHero", slice);
-
+  // console.log("___ This are items" + slice.items[0].keyword);
   return (
     <div className={styles.container}>
-      AnimatedVideoHero
+      <div className="flex justify-center mb-36 md:mb-28 mt-24">
+        <div className="flex flex-row w-fit items-start [&>*:nth-child(odd)]:text-hyam-black/25">
+          {slice.items.map(({ keyword }, i) => {
+            return (
+              <>
+                <div className="flex w-[25rem] md:w-[44rem] justify-center">
+                  <h1 className="hyam-text-h1 w-fit md:text-6xl text-m-6xl">{keyword}</h1>
+                </div>
+              </>
+            );
+          })}
+        </div>
+      </div>
+      <button className="w-fit px-4 py-2 rounded-full bg-hyam-black text-hyam-primary-600 hyam-text-caption  mx-auto block uppercase">
+        Submit pitch deck +
+      </button>
     </div>
   );
 };
