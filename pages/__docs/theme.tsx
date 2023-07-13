@@ -57,7 +57,7 @@ const gradient = Object.entries(colors).map(([name, value]) => {
     // console.log("___ this is the value " + name);
     return (
       <>
-        <h3 className="hyam-text-h3 col-span-full mb-4">{name}</h3>
+        <h3 className="hyam-text-h3 col-span-full mb-4">{name}</h3>{" "}
         {Object.entries(value).map(([gradient, value]) => {
           console.log("___ this is the value" + value);
           return (
@@ -104,9 +104,21 @@ const Theme = () => {
       </div>
 
       <h2 className="hyam-text-h2 mb-20">Colors</h2>
-      <div className="hyam-cols gap-y-8">
+      <div className="hyam-cols gap-y-8 mb-40">
         {color}
         {gradient}
+      </div>
+      <h2 className="hyam-text-h2 mb-20">Asperct ratios</h2>
+      <div className="hyam-cols gap-y-8 mb-40">
+        <div className="aspect-hyam-169 col-span-4 bg-hyam-gray-200 border-2 border-hyam-gray-700  text-center flex justify-center items-center">
+          <p className="hyam-text-h3">16:9</p>
+        </div>
+        <div className="aspect-hyam-34 col-span-4 bg-hyam-gray-200 border-2  border-hyam-gray-700 text-center flex justify-center items-center">
+          <p className="hyam-text-h3">3:4</p>
+        </div>
+        <div className="aspect-hyam-11 col-span-4 bg-hyam-gray-200 border-2  border-hyam-gray-700 text-center flex justify-center items-center">
+          <p className="hyam-text-h3">1:1</p>
+        </div>
       </div>
 
       {/* based on this tailwind config, generate all the colors, example: bg-hyam-gray-400  */}
