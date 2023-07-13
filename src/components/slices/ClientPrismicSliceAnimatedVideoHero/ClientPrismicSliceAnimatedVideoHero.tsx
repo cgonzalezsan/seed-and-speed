@@ -27,7 +27,7 @@ const _ClientPrismicSliceAnimatedVideoHero = (
           {slice.items.map(({ keyword }, i) => {
             return (
               <>
-                <div className="flex w-[25rem] md:w-[44rem] justify-center">
+                <div className="flex w-[25rem] md:w-[44rem] justify-center relative">
                   <h1 className="hyam-text-h1 w-fit md:text-6xl text-m-6xl">{keyword}</h1>
                 </div>
               </>
