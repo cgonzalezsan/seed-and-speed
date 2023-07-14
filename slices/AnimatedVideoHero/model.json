@@ -17,6 +17,35 @@
             "label": "Video URL Large",
             "placeholder": ""
           }
+        },
+        "video_url_medium": {
+          "type": "Text",
+          "config": {
+            "label": "Video URL Medium",
+            "placeholder": ""
+          }
+        },
+        "video_url_small": {
+          "type": "Text",
+          "config": {
+            "label": "Video URL Small",
+            "placeholder": ""
+          }
+        },
+        "button_label": {
+          "type": "Text",
+          "config": {
+            "label": "Button Label",
+            "placeholder": ""
+          }
+        },
+        "button_label_link": {
+          "type": "Link",
+          "config": {
+            "label": "Button Label Link",
+            "placeholder": "",
+            "select": null
+          }
         }
       },
       "items": {

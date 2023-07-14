@@ -5,5 +5,5 @@ export default {
 }
 
 
-export const _Default = () => <MyComponent slice={{"variation":"default","version":"sktwi1xtmkfgx8626","items":[{"keyword":"north"}],"primary":{"video_url_large":"group"},"id":"_Default","slice_type":"animated_video_hero"}} />
+export const _Default = () => <MyComponent slice={{"variation":"default","version":"sktwi1xtmkfgx8626","items":[{"keyword":"north"}],"primary":{"video_url_large":"group","video_url_medium":"alphabet","video_url_small":"cold","button_label":"band","button_label_link":{"link_type":"Web","url":"https://prismic.io"}},"id":"_Default","slice_type":"animated_video_hero"}} />
 _Default.storyName = ''

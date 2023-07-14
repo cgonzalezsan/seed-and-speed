@@ -17,17 +17,28 @@ const _ClientPrismicSliceAnimatedVideoHero = (
 ) => {
   const { slice } = props;
   const styles = props.styles as ClientPrismicSliceAnimatedVideoHeroStyles;
-
+  const { video_url_large } = slice.primary;
   console.log("___ ClientPrismicSliceAnimatedVideoHero", slice);
   // console.log("___ This are items" + slice.items[0].keyword);
   return (
     <div className={styles.container}>
+      <video
+        className="h-screen w-screen absolute inset-0 opacity-10 object-cover"
+        muted
+        autoPlay
+        loop
+        src={video_url_large as string}
+      ></video>
+
       <div className="flex justify-center mb-36 md:mb-28 mt-24">
         <div className="flex flex-row w-fit items-start [&>*:nth-child(odd)]:text-hyam-black/25">
           {slice.items.map(({ keyword }, i) => {
             return (
               <>
-                <div className="flex w-[25rem] md:w-[44rem] justify-center relative">
+                <div
+                  key={i}
+                  className="flex w-[25rem] md:w-[44rem] justify-center relative"
+                >
                   <h1 className="hyam-text-h1 w-fit md:text-6xl text-m-6xl">{keyword}</h1>
                 </div>
               </>

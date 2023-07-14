@@ -7,6 +7,28 @@
         "__TYPE__": "FieldContent",
         "value": "group",
         "type": "Text"
+      },
+      "video_url_medium": {
+        "__TYPE__": "FieldContent",
+        "value": "alphabet",
+        "type": "Text"
+      },
+      "video_url_small": {
+        "__TYPE__": "FieldContent",
+        "value": "cold",
+        "type": "Text"
+      },
+      "button_label": {
+        "__TYPE__": "FieldContent",
+        "value": "band",
+        "type": "Text"
+      },
+      "button_label_link": {
+        "__TYPE__": "LinkContent",
+        "value": {
+          "__TYPE__": "ExternalLink",
+          "url": "https://prismic.io"
+        }
       }
     },
     "items": [

@@ -1051,6 +1051,46 @@ interface AnimatedVideoHeroSliceDefaultPrimary {
      *
      */
     video_url_large: prismicT.KeyTextField;
+    /**
+     * Video URL Medium field in *AnimatedVideoHero → Primary*
+     *
+     * - **Field Type**: Text
+     * - **Placeholder**: *None*
+     * - **API ID Path**: animated_video_hero.primary.video_url_medium
+     * - **Documentation**: https://prismic.io/docs/core-concepts/key-text
+     *
+     */
+    video_url_medium: prismicT.KeyTextField;
+    /**
+     * Video URL Small field in *AnimatedVideoHero → Primary*
+     *
+     * - **Field Type**: Text
+     * - **Placeholder**: *None*
+     * - **API ID Path**: animated_video_hero.primary.video_url_small
+     * - **Documentation**: https://prismic.io/docs/core-concepts/key-text
+     *
+     */
+    video_url_small: prismicT.KeyTextField;
+    /**
+     * Button Label field in *AnimatedVideoHero → Primary*
+     *
+     * - **Field Type**: Text
+     * - **Placeholder**: *None*
+     * - **API ID Path**: animated_video_hero.primary.button_label
+     * - **Documentation**: https://prismic.io/docs/core-concepts/key-text
+     *
+     */
+    button_label: prismicT.KeyTextField;
+    /**
+     * Button Label Link field in *AnimatedVideoHero → Primary*
+     *
+     * - **Field Type**: Link
+     * - **Placeholder**: *None*
+     * - **API ID Path**: animated_video_hero.primary.button_label_link
+     * - **Documentation**: https://prismic.io/docs/core-concepts/link-content-relationship
+     *
+     */
+    button_label_link: prismicT.LinkField;
 }
 /**
  * Item in AnimatedVideoHero → Items
