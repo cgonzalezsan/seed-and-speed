@@ -34,9 +34,7 @@ const colors = {
 };
 
 const color = Object.entries(colors).map(([name, value]) => {
-  console.log(value, name);
   if (typeof value != "object") {
-    // console.log("___ this is the value " + name);
     return (
       <>
         <div className="shadow-xl col-span-3 hyam-cols-4 bg-hyam-white rounded-3xl overflow-hidden mb-16">
@@ -52,18 +50,14 @@ const color = Object.entries(colors).map(([name, value]) => {
 });
 
 const gradient = Object.entries(colors).map(([name, value]) => {
-  console.log(value, name);
   if (typeof value == "object") {
-    // console.log("___ this is the value " + name);
     return (
       <>
-        <h3 className="hyam-text-h3 col-span-full mb-4">{name}</h3>{" "}
+        <h3 className="hyam-text-h3 col-span-full mb-4">{name}</h3>
         {Object.entries(value).map(([gradient, value]) => {
-          console.log("___ this is the value" + value);
           return (
             <>
               <div className="shadow-xl col-span-3 hyam-cols-4 bg-hyam-white  rounded-3xl overflow-hidden mb-16">
-                {" "}
                 <div className={`h-32 bg-${name}-${gradient}`}></div>
                 <div className="p-4">
                   <h4 className="hyam-text-h5 col-span-full mb-2">
