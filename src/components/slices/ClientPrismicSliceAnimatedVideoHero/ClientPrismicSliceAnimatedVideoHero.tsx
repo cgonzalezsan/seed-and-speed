@@ -34,7 +34,7 @@ const _ClientPrismicSliceAnimatedVideoHero = (
 
       <div className="relative  mx-auto h-1/2  mb-8 md:mb-28 mt-24">
         <div className="absolute left-0 -translate-x-full lg:-translate-x-2/3">
-          <h1 className="hyam-text-h1 lg:text-6xl text-m-6xl text-hyam-black">
+          <h1 className="hyam-text-h1 lg:text-6xl text-m-6xl text-hyam-black/25">
             {keywords[0].keyword}
           </h1>
         </div>
@@ -84,7 +84,7 @@ const _ClientPrismicSliceAnimatedVideoHero = (
           </svg>
         </div>
         <div className="absolute  right-0 translate-x-full lg:translate-x-2/3">
-          <h1 className="hyam-text-h1 lg:text-6xl text-m-6xl text-hyam-black">
+          <h1 className="hyam-text-h1 lg:text-6xl text-m-6xl text-hyam-black/25">
             {keywords[2].keyword}
           </h1>
         </div>
