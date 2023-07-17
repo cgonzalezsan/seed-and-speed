@@ -97,6 +97,7 @@ const Theme = () => {
         <div className="md:col-start-2 col-span-full mb-32">
           <p className="hyam-text-h4 mb-12">[h4] text-2xl</p>
           <p className="hyam-text-h5 mb-12">[h5] text-xl</p>
+          {/* REVIEW_MARCOS Replace hyam-text-normal by hyam-text-body-normal */}
           <p className="hyam-text-normal mb-12">[body] text-base</p>
           <p className="hyam-text-caption mb-12">[caption] text-sm</p>
           <p className="hyam-text-xs mb-12">[disclaimer] text-xs</p>
