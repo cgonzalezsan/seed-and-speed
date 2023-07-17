@@ -5,44 +5,20 @@ import { useElementSize } from "usehooks-ts";
 import { LogoSliderSlice } from ".slicemachine/prismicio";
 import { styles as moduleStyles, HyamPrismicSliceLogoSliderStyles } from "./styles";
 import { PrismicNextImage } from "@prismicio/next";
-import { mergeStyles } from "hyam-core/utils";
 import {
   HyamPrismicLink,
   HyamPrismicHeadlines,
   HyamPrismicHeadlinesStyles,
 } from "hyam-prismic/components";
+import { withConfigure } from "hyam-core/utils/withConfigure";
 
-type Defaults = {
-  headlinesStyles?: Partial<HyamPrismicHeadlinesStyles>;
-};
-type ConfigureProps = {
-  styles?: Partial<HyamPrismicSliceLogoSliderStyles>;
-  stylesReplace?: Partial<HyamPrismicSliceLogoSliderStyles>;
-  defaults?: Defaults;
-};
-const config = {
-  styles: moduleStyles,
-  defaults: {} as Defaults,
-};
-const configure = ({
-  styles = {},
-  stylesReplace = {},
-  defaults = {},
-}: ConfigureProps) => {
-  config.styles = mergeStyles(
-    moduleStyles,
-    styles,
-    stylesReplace,
-    "HyamPrismicSliceLogoSlider",
-  );
-  config.defaults = { ...config.defaults, ...defaults };
-};
 
 export type HyamPrismicSliceLogoSliderProps = {
   slice: LogoSliderSlice;
   styles?: Partial<HyamPrismicSliceLogoSliderStyles>;
   stylesReplace?: Partial<HyamPrismicSliceLogoSliderStyles>;
   headlinesStyles?: Partial<HyamPrismicHeadlinesStyles>;
+  logoSeparator?: JSX.Element
 };
 
 const multiplyLogos = (logos: any[]) => {
@@ -57,7 +33,7 @@ const multiplyLogos = (logos: any[]) => {
   return multipliedLogos;
 };
 
-const LogosContainerFullGrid = ({ slice, ...props }: HyamPrismicSliceLogoSliderProps) => {
+const LogosContainerFullGrid = ({ slice, logoSeparator, ...props }: HyamPrismicSliceLogoSliderProps) => {
   const styles = props.styles as HyamPrismicSliceLogoSliderStyles;
   const numItems = slice?.items?.length || 0;
 
@@ -72,13 +48,15 @@ const LogosContainerFullGrid = ({ slice, ...props }: HyamPrismicSliceLogoSliderP
 
   return (
     <div className={styles_logos_container_full_grid}>
-      {_.map(slice.items, (item) => {
+      {_.map(slice.items, (item, i) => {
         return (
           <HyamPrismicLink
+            key={i}
             className={styles_logo_container_full_grid}
             field={item.logo_link}
           >
             <PrismicNextImage className={styles.logo_image} field={item.logo} />
+            {logoSeparator && logoSeparator}
           </HyamPrismicLink>
         );
       })}
@@ -89,6 +67,7 @@ const LogosContainerFullGrid = ({ slice, ...props }: HyamPrismicSliceLogoSliderP
 const LogosContainerSliding = ({
   styles = {},
   slice,
+  logoSeparator
 }: HyamPrismicSliceLogoSliderProps) => {
   const [itemRef, { width: itemWidth }] = useElementSize();
 
@@ -114,15 +93,16 @@ const LogosContainerSliding = ({
         width: `${multipledItemsWidth}px`,
       }}
     >
-      {_.map(multipliedItems, (item, index) => {
+      {_.map(multipliedItems, (item, i) => {
         return (
-          <div className={"_" + index} ref={index === 0 ? itemRef : undefined}>
+          <div key={i} className={styles.logo_container_sliding} ref={i === 0 ? itemRef : undefined}>
             <HyamPrismicLink
-              className={styles.logo_container_sliding}
+              className={styles.logo_link_sliding}
               field={item.logo_link}
             >
               <PrismicNextImage className={styles.logo_image} field={item.logo} />
             </HyamPrismicLink>
+            {logoSeparator && logoSeparator}
           </div>
         );
       })}
@@ -130,23 +110,13 @@ const LogosContainerSliding = ({
   );
 };
 
-export const HyamPrismicSliceLogoSlider = (props: HyamPrismicSliceLogoSliderProps) => {
-  const {
-    slice,
-    styles: propsStyles = {},
-    stylesReplace: propsStylesReplace = {},
-    headlinesStyles = config.defaults.headlinesStyles,
-  } = props;
-  const styles = mergeStyles(
-    config.styles,
-    propsStyles,
-    propsStylesReplace,
-    "HyamPrismicSliceLogoSlider",
-  );
+const _HyamPrismicSliceLogoSlider = (props: HyamPrismicSliceLogoSliderProps) => {
+  const { slice } = props;
+  const styles = props.styles as HyamPrismicSliceLogoSliderStyles;
 
   return (
     <div className={styles.container}>
-      <HyamPrismicHeadlines slice={slice} styles={headlinesStyles} />
+      <HyamPrismicHeadlines slice={slice} styles={props?.headlinesStyles} />
       {slice.primary.layout === "Sliding" ? (
         <LogosContainerSliding {...props} styles={styles} />
       ) : null}
@@ -157,4 +127,11 @@ export const HyamPrismicSliceLogoSlider = (props: HyamPrismicSliceLogoSliderProp
   );
 };
 
-HyamPrismicSliceLogoSlider.configure = configure;
+export const HyamPrismicSliceLogoSlider = withConfigure<
+  HyamPrismicSliceLogoSliderProps,
+  HyamPrismicSliceLogoSliderStyles
+>({
+  componentName: "HyamPrismicSliceLogoSlider",
+  Component: _HyamPrismicSliceLogoSlider,
+  moduleStyles,
+});

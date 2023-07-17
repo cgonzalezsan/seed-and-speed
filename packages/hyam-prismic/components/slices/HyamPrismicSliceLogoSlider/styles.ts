@@ -36,7 +36,7 @@ export const styles = {
   logos_container_sliding:
     "hyam-layout-full-width overflow-x-auto scrollbar-hide flex",
 
-  logo_container_sliding: cn(
+  logo_link_sliding: cn(
     logo_container,
     "flex-none",
     "hyam-w-cols-1",
@@ -44,6 +44,8 @@ export const styles = {
     "mr-2",
     "md:mr-6",
   ),
+
+  logo_container_sliding: cn("flex")
 };
 
 export type HyamPrismicSliceLogoSliderStyles =

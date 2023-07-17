@@ -5,7 +5,7 @@
   "trailingComma": "all",
   "overrides": [
     {
-      "files": "**/styles.ts",
+      "files": ["**/styles.ts", "config/components.tsx"],
       "options": {
         "printWidth":48 
       }
