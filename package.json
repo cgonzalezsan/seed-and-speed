@@ -5,13 +5,10 @@
   "scripts": {
     "fetch-global-data": "node packages/hyam-prismic/scripts/fetchGlobalData.js && node packages/hyam-core/scripts/generateRedirects.js",
     "formspree-deploy": "formspree deploy",
-
     "rsync-packages": "node packages/hyam-core/scripts/rsyncPackages.js",
     "rsync-packages:watch": "onchange '../hyam-boilerplate/packages' -- npm run rsync-packages",
-
     "dev:next": "npm run fetch-global-data && next dev",
     "dev": "npm run rsync-packages && npm-run-all --parallel rsync-packages:watch dev:next",
-
     "build": "npm run fetch-global-data && next build",
     "start": "npm run fetch-global-data && next start",
     "lint": "tsc --noEmit && next lint",
@@ -78,6 +75,8 @@
     "onchange": "^7.1.0",
     "postcss": "^8.4.21",
     "postcss-import": "^15.1.0",
+    "prettier": "^3.0.0",
+    "prettier-plugin-tailwindcss": "^0.4.1",
     "puppeteer": "^19.8.2",
     "rsync": "^0.6.1",
     "slice-machine-ui": "^0.6.1",
