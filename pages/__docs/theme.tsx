@@ -1,6 +1,7 @@
 import { entries } from "lodash";
 import cn from "classnames";
 
+/* REVIEW_MARCOS: Redifining the theme color here won't work if the theme actually changes in tailwind.config.js. Instead, import the values directly from the tailwind theme. I built an utility for this here: import { tailwindFullConfig } from "hyam-core/utils/getTailwindTheme"; */
 const colors = {
   "hyam-black": "#111",
   "hyam-white": "#FFFFFF",
@@ -38,6 +39,11 @@ const color = Object.entries(colors).map(([name, value]) => {
     return (
       <>
         <div className="shadow-xl col-span-3 hyam-cols-4 bg-hyam-white rounded-3xl overflow-hidden mb-16">
+          {/* REVIEW_MARCOS Tailwind doesn't support string concatenation for class names
+              Look for "Don’t use props to build class names dynamically" in
+              https://tailwindcss.com/docs/content-configuration#dynamic-class-names
+          */}
+
           <div className={`h-32 bg-${name}`}></div>
           <div className="p-4">
             <h4 className="hyam-text-h5 col-span-full mb-2">{name}</h4>

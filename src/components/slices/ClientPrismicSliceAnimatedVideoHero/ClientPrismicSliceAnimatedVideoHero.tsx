@@ -22,6 +22,8 @@ const _ClientPrismicSliceAnimatedVideoHero = (
   console.log("___ ClientPrismicSliceAnimatedVideoHero", slice);
   console.log("__ Key", keywords[0].keyword);
   // console.log("___ This are items" + slice.items[0].keyword);
+
+  // REVIEW_MARCOS Move styles declarations to ./styles.ts
   return (
     <div className={styles.container}>
       <video
