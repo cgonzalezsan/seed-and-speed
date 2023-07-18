@@ -1,5 +1,4 @@
 import { motion } from "framer-motion";
-import cn from "classnames";
 import { useEffect, useState } from "react";
 import _ from "lodash";
 import { NavBarDocument } from ".slicemachine/prismicio";
@@ -26,6 +25,7 @@ import {
 import { useOnRouteChange } from "hyam-core/hooks/useOnRouteChange";
 import { useRouter } from "next/router";
 import { withConfigure } from "hyam-core/utils/withConfigure";
+import { classNamesWithMerge as cn } from "hyam-core/utils/tailwindMerge";
 
 export type HyamPrismicDocumentNavBarProps = {
   document: NavBarDocument;
@@ -69,6 +69,7 @@ const _HyamPrismicDocumentNavBar = (props: HyamPrismicDocumentNavBarProps) => {
   );
 
   const { asPath } = useRouter();
+  const isHomePage = asPath === "/";
   const animations = moduleAnimationProps[routeStatusAction];
   const [animationsContainer, setAnimationsContainer] = useState(animations.container);
 
@@ -81,7 +82,10 @@ const _HyamPrismicDocumentNavBar = (props: HyamPrismicDocumentNavBarProps) => {
 
   return (
     <>
-      <motion.div className={styles.container} {...animationsContainer}>
+      <motion.div
+        className={cn(styles.container, { [styles.container_home_page]: isHomePage })}
+        {...animationsContainer}
+      >
         <div className={styles.logo_container}>
           <HyamPrismicLink href="/">
             <PrismicNextImage
