@@ -18,21 +18,13 @@
   .hyam-text-h6 {
     @apply md:text-lg text-base font-medium leading-normal md:leading-normal text-hyam-gray-900;
   }
-
-  .hyam-text-body-medium {
-    @apply text-base font-medium leading-normal md:leading-normal;
-  }
-  .hyam-text-body-normal {
+  .hyam-text-body {
     @apply text-base font-normal leading-normal md:leading-normal;
   }
-  .hyam-text-body-light {
-    @apply text-base font-light leading-normal md:leading-normal;
-  }
-
   .hyam-text-caption {
     @apply text-sm font-normal leading-normal md:leading-normal text-hyam-gray-500;
   }
-  .hyam-text-xs {
+  .hyam-text-disclaimer {
     @apply text-xs font-normal leading-normal md:leading-normal;
   }
 }

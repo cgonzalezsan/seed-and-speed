@@ -119,7 +119,7 @@ export const styles = {
   ),
   item_title: "mt-4 mb-1",
   item_description:
-    "hyam-text-body-normal text-hyam-gray-500",
+    "hyam-text-body text-hyam-gray-500",
   icon: "w-9 m-3",
 };
 

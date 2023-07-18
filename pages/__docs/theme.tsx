@@ -48,7 +48,7 @@ const color = Object.entries(colors).map(([name, value]) => {
           <div className={`h-32 bg-${name}`}></div>
           <div className="p-4">
             <h4 className="hyam-text-h5 col-span-full mb-2">{name}</h4>
-            <p className="hyam-text-body-normal">{value}</p>
+            <p className="hyam-text-body">{value}</p>
           </div>
         </div>
       </>
@@ -70,7 +70,7 @@ const gradient = Object.entries(colors).map(([name, value]) => {
                   <h4 className="hyam-text-h5 col-span-full mb-2">
                     {name}-{gradient}
                   </h4>
-                  <p className="hyam-text-body-normal">{value}</p>
+                  <p className="hyam-text-body">{value}</p>
                 </div>
               </div>
             </>
@@ -99,10 +99,10 @@ const Theme = () => {
         <div className="col-span-full mb-32 md:col-start-2">
           <p className="hyam-text-h4 mb-12">[h4] text-2xl</p>
           <p className="hyam-text-h5 mb-12">[h5] text-xl</p>
-          {/* REVIEW_MARCOS Replace hyam-text-normal by hyam-text-body-normal */}
+          {/* REVIEW_MARCOS Replace hyam-text-normal by hyam-text-body */}
           <p className="hyam-text-normal mb-12">[body] text-base</p>
           <p className="hyam-text-caption mb-12">[caption] text-sm</p>
-          <p className="hyam-text-xs mb-12">[disclaimer] text-xs</p>
+          <p className="hyam-text-disclaimer mb-12">[disclaimer] text-xs</p>
         </div>
       </div>
 

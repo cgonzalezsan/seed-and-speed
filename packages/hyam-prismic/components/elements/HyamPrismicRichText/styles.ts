@@ -1,6 +1,6 @@
 export const styles = {
   all: "",
-  paragraph: "hyam-text-body-normal",
+  paragraph: "hyam-text-body",
   heading1: "hyam-text-h1",
   heading2: "hyam-text-h2",
   heading3: "hyam-text-h3",

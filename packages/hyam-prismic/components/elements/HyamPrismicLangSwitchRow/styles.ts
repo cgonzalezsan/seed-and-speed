@@ -5,7 +5,7 @@ export const styles = {
 
   button_label: cn(
     "text-hyam-primary-600",
-    "hyam-text-body-medium",
+    "hyam-text-body",
     "mr-6",
     "cursor-pointer",
     "select-none",

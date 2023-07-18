@@ -14,7 +14,7 @@ export const styles = {
   ),
   button_label: cn(
     "text-hyam-primary-600",
-    "hyam-text-body-medium",
+    "hyam-text-body",
     "w-6",
   ),
   button_label_dark: "text-hyam-white",
@@ -39,7 +39,7 @@ export const styles = {
   ),
   lang_option_label: cn(
     "text-hyam-primary-600",
-    "hyam-text-body-medium",
+    "hyam-text-body",
     "w-6",
     "leading-none",
     "hover:underline",

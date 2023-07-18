@@ -7,7 +7,7 @@ export const styles = {
   item_icon:
     "flex items-center justify-center w-12 h-12 mb-4",
   item_headline: "hyam-text-h4 mb-2",
-  item_description: "hyam-text-body-light",
+  item_description: "hyam-text-body",
 
   // Split
   container_split:

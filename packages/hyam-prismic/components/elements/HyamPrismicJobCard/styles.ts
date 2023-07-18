@@ -15,7 +15,7 @@ export const styles = {
     "last:border-0 last:pb-0",
   ),
   lead_rows:
-    "mb-6 md:mb-4 hyam-text-body-normal text-hyam-gray-500",
+    "mb-6 md:mb-4 hyam-text-body text-hyam-gray-500",
 
   // FullWidthCenter layout
   container_fullWidthCenter: cn(

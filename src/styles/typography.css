@@ -19,24 +19,13 @@
   /* .hyam-text-h6 {
     @apply md:text-lg font-sans  text-base font-medium  text-hyam-gray-900;
   } */
-
-  .hyam-text-body-medium {
-    @apply md:text-base text-m-base font-medium ;
-  }
-  .hyam-text-body-normal {
+  .hyam-text-body {
     @apply md:text-base text-m-base font-normal ;
   }
-  .hyam-text-body-light {
-    @apply md:text-base text-m-base font-light ;
-  }
-
   .hyam-text-caption {
     @apply text-sm font-normal;
   }
-  .hyam-text-xs {
+  .hyam-text-disclaimer {
     @apply text-xs font-normal ;
   }
-
-
 }
-

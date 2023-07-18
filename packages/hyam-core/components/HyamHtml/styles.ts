@@ -7,7 +7,7 @@ import cn from "classnames";
 export const styles = {
   container: "",
   paragraph: cn(
-    "hyam-text-body-normal",
+    "hyam-text-body",
     "mb-10",
   ),
   heading1: cn("hyam-text-h1", "mb-6"),

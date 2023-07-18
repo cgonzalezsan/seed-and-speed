@@ -40,7 +40,7 @@ export const styles = {
     "items-center",
   ),
   item_name: cn(
-    "hyam-text-body-medium",
+    "hyam-text-body",
     "md:mr-3",
     "md-less:mb-1",
   ),
