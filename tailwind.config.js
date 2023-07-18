@@ -17,7 +17,7 @@ module.exports = {
       sans: ["Rubik", "serif"],
     },
     fontSize: {
-      // MARCOS_REVIEW: what does the array do here?
+      // [font size, line height]
       xs: ["0.75rem", "1rem"],
       sm: ["0.875rem", "1.375rem"],
       base: ["1rem", "1.5rem"],
