@@ -4,18 +4,31 @@ import { ComponentsConfig } from "hyam-prismic/types/componentsConfig";
 export const componentsConfig: ComponentsConfig =
   {
     HyamPrismicSliceTestimonials: {},
+
     HyamPrismicSliceHeroBackgroundMedia: {
+      stylesReplace: {
+        content_grid_fullscreen:
+          "hyam-cols hyam-layout z-10 bottom-0 static lg:absolute order-2 justify-start height-auto",
+      },
       styles: {
-        image:
-          "h-auto w-full  object-contain md:object-cover md:h-full",
         // max-h-[40rem] because the text has a position abosolute and I need to prevent it
         //from having to much spacing
         container_fullscreen:
           "bg-hyam-black max-h-[40rem] md:max-h-full",
+
+        image: cn(
+          "h-auto w-full  object-contain md:h-full md:object-cover",
+          "order-1",
+        ),
+
         headline: "hyam-text-h2",
         subheadline: "font-light",
-        content_flex_center:
-          "flex-start mb-16 xl:col-start-3 xl:col-span-8",
+        content_flex_center: cn(
+          "flex-start mb-16 xl:col-span-8 xl:col-start-3",
+          "justify-start",
+          "grow-0",
+          "gap-0",
+        ),
       },
       imageProps: { fill: false },
     },
