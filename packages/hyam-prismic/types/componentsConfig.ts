@@ -2,7 +2,9 @@ import {
   HyamPrismicSliceTestimonialsProps,
   HyamPrismicSliceHeroBackgroundMediaProps,
   HyamPrismicSliceLogoSliderProps,
-  HyamPrismicButtonProps
+  HyamPrismicButtonProps,
+  HyamPrismicDocumentNavBarProps,
+  HyamPrismicLangSwitchRowProps,
 } from "hyam-prismic/components";
 
 export type ComponentsConfig = {
@@ -10,4 +12,6 @@ export type ComponentsConfig = {
   HyamPrismicSliceHeroBackgroundMedia?: Partial<HyamPrismicSliceHeroBackgroundMediaProps>;
   HyamPrismicSliceLogoSlider?: Partial<HyamPrismicSliceLogoSliderProps>;
   HyamPrismicButton?: Partial<HyamPrismicButtonProps>;
+  HyamPrismicDocumentNavBar?: Partial<HyamPrismicDocumentNavBarProps>;
+  HyamPrismicLangSwitchRow?: Partial<HyamPrismicLangSwitchRowProps>;
 };

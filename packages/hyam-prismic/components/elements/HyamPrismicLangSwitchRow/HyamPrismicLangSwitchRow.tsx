@@ -23,8 +23,7 @@ const _HyamPrismicLangSwitchRow = (props: HyamPrismicLangSwitchRowProps) => {
   const router = useRouter();
   const { page } = useContext(HyamPrismicGlobalData);
 
-  const locale = router.locale || "en";
-  const currentLang = locale.split("-")[0];
+  const locale = router.locale;
 
   const styles = _.mapValues(_styles, (style, styleKey) => {
     // default variation
@@ -42,9 +41,8 @@ const _HyamPrismicLangSwitchRow = (props: HyamPrismicLangSwitchRowProps) => {
     <div className={styles.container}>
       <Globe className={styles.globe_icon} />
       {_.map(all_languages, (lang) => {
-        const langOpt = lang.split("-")[0];
-        const langOptLabel = langOpt.toUpperCase();
-        const isCurrentLang = langOpt === currentLang;
+        const langLabel = lang.split("-")[0]?.toUpperCase();
+        const isCurrentLang = lang === locale;
 
         return (
           <div
@@ -53,13 +51,13 @@ const _HyamPrismicLangSwitchRow = (props: HyamPrismicLangSwitchRowProps) => {
             })}
             onClick={() => {
               if (isCurrentLang || !page) return;
-              const url = linkResolverAltLang(page, langOpt as string);
+              const url = linkResolverAltLang(page, lang as string);
 
-              Cookie.set("NEXT_LOCALE", langOpt || "");
-              router.push(url, url, { locale: langOpt });
+              Cookie.set("NEXT_LOCALE", lang || "");
+              router.push(url, url, { locale: lang });
             }}
           >
-            {langOptLabel}
+            {langLabel}
           </div>
         );
       })}
