@@ -16,6 +16,7 @@ import {
   HyamPrismicButton,
   HyamPrismicDocumentNavBar_Drawer,
   HyamPrismicLangSwitchDropdown,
+  HyamPrismicLangSwitchRow,
 } from "hyam-prismic/components";
 import {
   useEventListener,
@@ -30,10 +31,11 @@ export type HyamPrismicDocumentNavBarProps = {
   document: NavBarDocument;
   styles?: Partial<HyamPrismicDocumentNavBarStyle>;
   stylesReplace?: Partial<HyamPrismicDocumentNavBarStyle>;
+  langSwitchUi?: "dropdown" | "row";
 };
 
 const _HyamPrismicDocumentNavBar = (props: HyamPrismicDocumentNavBarProps) => {
-  const { document } = props;
+  const { document, langSwitchUi = "dropdown" } = props;
   if (!document?.data) return <div>HyamPrismicDocumentNavBar: Missing data</div>;
 
   const styles = props.styles as HyamPrismicDocumentNavBarStyle;
@@ -112,7 +114,11 @@ const _HyamPrismicDocumentNavBar = (props: HyamPrismicDocumentNavBarProps) => {
           })}
         </div>
         <div className={styles.buttons_container}>
-          <HyamPrismicLangSwitchDropdown />
+          {langSwitchUi === "dropdown" ? (
+            <HyamPrismicLangSwitchDropdown />
+          ) : (
+            <HyamPrismicLangSwitchRow />
+          )}
           {_.map(data.buttons, ({ button_link, button_label, button_style }, i) => (
             <HyamPrismicButton
               key={i}

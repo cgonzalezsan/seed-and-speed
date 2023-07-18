@@ -4,6 +4,7 @@ import {
   HyamPrismicSliceLogoSliderProps,
   HyamPrismicButtonProps,
   HyamPrismicDocumentNavBarProps,
+  HyamPrismicLangSwitchRowProps,
 } from "hyam-prismic/components";
 
 export type ComponentsConfig = {
@@ -12,4 +13,5 @@ export type ComponentsConfig = {
   HyamPrismicSliceLogoSlider?: Partial<HyamPrismicSliceLogoSliderProps>;
   HyamPrismicButton?: Partial<HyamPrismicButtonProps>;
   HyamPrismicDocumentNavBar?: Partial<HyamPrismicDocumentNavBarProps>;
+  HyamPrismicLangSwitchRow?: Partial<HyamPrismicLangSwitchRowProps>;
 };
