@@ -85,24 +85,51 @@ const Theme = () => {
   console.log("__ Tailwind", tailwindFullConfig);
   return (
     <>
-      <h1 className="hyam-text-h1 mt-16 mb-40 underline decoration-hyam-primary-600">
+      <h1 className="hyam-text-h1 mt-48 mb-40 underline decoration-hyam-primary-600">
         Style Guide
       </h1>
       <div className="hyam-cols">
         <p className="col-span-full col-start-1  mb-20 font-display text-5xl">FH Oscar</p>
+        <p className="col-span-full col-start-1 mb-20  font-display text-2xl text-purple-500">
+          .font-semibold
+        </p>
         <div className="col-span-full mb-32 md:col-start-2">
           <p className="hyam-text-h1 mb-12">[h1] text-5xl</p>
           <p className="hyam-text-h2 mb-12">[h2] text-4xl</p>
           <p className="hyam-text-h3 mb-12">[h3] text-3xl</p>
         </div>
         <p className="col-span-full col-start-1 mb-20 font-sans text-5xl">Rubik</p>
+        <p className="col-span-full col-start-1 mb-20  font-display text-2xl text-purple-500">
+          .font-regular
+        </p>
         <div className="col-span-full mb-32 md:col-start-2">
           <p className="hyam-text-h4 mb-12">[h4] text-2xl</p>
           <p className="hyam-text-h5 mb-12">[h5] text-xl</p>
-          {/* REVIEW_MARCOS Replace hyam-text-normal by hyam-text-body */}
-          <p className="hyam-text-normal mb-12">[body] text-base</p>
+          <p className="hyam-text-body mb-12">[body] text-base</p>
           <p className="hyam-text-caption mb-12">[caption] text-sm</p>
           <p className="hyam-text-disclaimer mb-12">[disclaimer] text-xs</p>
+        </div>
+
+        <p className="col-span-full col-start-1 mb-20  font-display text-2xl text-purple-500">
+          .font-light
+        </p>
+        <div className="col-span-full mb-32 md:col-start-2">
+          <p className="hyam-text-h4 mb-12 font-light">[h4] text-2xl</p>
+          <p className="hyam-text-h5 mb-12 font-light">[h5] text-xl</p>
+          <p className="hyam-text-body mb-12 font-light">[body] text-base</p>
+          <p className="hyam-text-caption mb-12 font-light">[caption] text-sm</p>
+          <p className="hyam-text-disclaimer mb-12 font-light">[disclaimer] text-xs</p>
+        </div>
+
+        <p className="col-span-full col-start-1 mb-20  font-display text-2xl text-purple-500">
+          .font-medium
+        </p>
+        <div className="col-span-full mb-32 md:col-start-2">
+          <p className="hyam-text-h4 mb-12 font-medium">[h4] text-2xl</p>
+          <p className="hyam-text-h5 mb-12 font-medium">[h5] text-xl</p>
+          <p className="hyam-text-body mb-12 font-medium">[body] text-base</p>
+          <p className="hyam-text-caption mb-12 font-medium">[caption] text-sm</p>
+          <p className="hyam-text-disclaimer mb-12 font-medium">[disclaimer] text-xs</p>
         </div>
       </div>
 

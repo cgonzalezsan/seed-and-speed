@@ -27,20 +27,20 @@ const _ClientPrismicSliceAnimatedVideoHero = (
   return (
     <div className={styles.container}>
       <video
-        className="h-screen w-screen absolute inset-0 opacity-10 object-cover"
+        className="absolute inset-0 h-screen w-screen object-cover opacity-10"
         muted
         autoPlay
         loop
         src={video_url_large as string}
       ></video>
 
-      <div className="relative  mx-auto h-1/2  mb-8 md:mb-28 mt-24">
+      <div className="relative  mx-auto mb-8  mt-32 h-1/2 md:mb-28">
         <div className="absolute left-0 -translate-x-full lg:-translate-x-2/3">
-          <h1 className="hyam-text-h1 lg:text-6xl text-m-6xl text-hyam-black/25">
+          <h1 className="hyam-text-h1 text-m-6xl text-hyam-black/25 lg:text-6xl">
             {keywords[0].keyword}
           </h1>
         </div>
-        <div className="absolute lg:left-1/4 left-2 sm:left-12 lg:-translate-x-1/2 translate-y-6 w-12 sm:w-16 sm:translate-y-24 text-hyam-black ">
+        <div className="absolute left-2 w-12 translate-y-6 text-hyam-black sm:left-12 sm:w-16 sm:translate-y-24 lg:left-1/4 lg:-translate-x-1/2 ">
           <svg
             className="w-full"
             xmlns="http://www.w3.org/2000/svg"
@@ -61,11 +61,11 @@ const _ClientPrismicSliceAnimatedVideoHero = (
           </svg>
         </div>
         <div className="absolute left-1/2 -translate-x-1/2">
-          <h1 className="hyam-text-h1 sm:text-6xl text-m-6xl text-hyam-black">
+          <h1 className="hyam-text-h1 text-m-6xl text-hyam-black sm:text-6xl">
             {keywords[1].keyword}
           </h1>
         </div>
-        <div className="absolute lg:right-1/4 right-2 sm:right-12 lg:translate-x-1/2 translate-y-6  w-12 sm:w-16 sm:translate-y-24 text-hyam-black">
+        <div className="absolute right-2 w-12 translate-y-6 text-hyam-black sm:right-12  sm:w-16 sm:translate-y-24 lg:right-1/4 lg:translate-x-1/2">
           <svg
             className="w-full"
             xmlns="http://www.w3.org/2000/svg"
@@ -86,12 +86,12 @@ const _ClientPrismicSliceAnimatedVideoHero = (
           </svg>
         </div>
         <div className="absolute  right-0 translate-x-full lg:translate-x-2/3">
-          <h1 className="hyam-text-h1 lg:text-6xl text-m-6xl text-hyam-black/25">
+          <h1 className="hyam-text-h1 text-m-6xl text-hyam-black/25 lg:text-6xl">
             {keywords[2].keyword}
           </h1>
         </div>
       </div>
-      <button className="w-fit px-4 py-2 rounded-full bg-hyam-black text-hyam-primary-600 hyam-text-caption  mx-auto block uppercase">
+      <button className="hyam-text-caption mx-auto block w-fit rounded-full bg-hyam-black px-4  py-2 uppercase text-hyam-primary-600">
         Submit pitch deck +
       </button>
     </div>

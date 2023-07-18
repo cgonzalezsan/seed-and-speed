@@ -1,31 +1,28 @@
 /* Typography */
 @layer components {
-  
   .hyam-text-h1 {
-    @apply md:text-5xl font-display text-m-5xl font-semibold ;
+    @apply font-display text-m-5xl font-semibold md:text-5xl;
   }
   .hyam-text-h2 {
-    @apply md:text-4xl font-display text-m-4xl font-semibold ;
+    @apply font-display text-m-4xl font-semibold md:text-4xl;
   }
   .hyam-text-h3 {
-    @apply md:text-3xl font-display text-m-3xl font-semibold;
+    @apply font-display text-m-3xl font-semibold md:text-3xl;
   }
   .hyam-text-h4 {
-    @apply md:text-2xl font-sans  text-m-2xl font-medium;
+    @apply font-sans text-m-2xl  font-medium md:text-2xl;
   }
   .hyam-text-h5 {
-    @apply md:text-xl font-sans  text-m-xl font-medium ;
+    @apply font-sans text-m-xl  font-medium md:text-xl;
   }
-  /* .hyam-text-h6 {
-    @apply md:text-lg font-sans  text-base font-medium  text-hyam-gray-900;
-  } */
+
   .hyam-text-body {
-    @apply md:text-base text-m-base font-normal ;
+    @apply text-m-base font-normal md:text-base;
   }
   .hyam-text-caption {
     @apply text-sm font-normal;
   }
   .hyam-text-disclaimer {
-    @apply text-xs font-normal ;
+    @apply text-xs font-normal;
   }
 }
