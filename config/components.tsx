@@ -17,16 +17,37 @@ export const componentsConfig: ComponentsConfig =
         content_flex_center:
           "flex-start mb-16 xl:col-start-3 xl:col-span-8",
       },
-      stylesReplace: {},
       imageProps: { fill: false },
     },
     HyamPrismicSliceLogoSlider: {
       styles: {
-        logo_link_sliding: "bg-transparent",
+        logo_link_sliding:
+          "bg-transparent mr-0 md:mr-0 hover:bg-transparent",
       },
       logoSeparator: (
-        <div className="bg-hyam-primary-600">
-          X
+        <div className="hyam-text-h5 mx-8 self-center text-hyam-primary-600">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+          >
+            <rect
+              x="11"
+              width="2"
+              height="24"
+              fill="#C6FE20"
+            />
+            <rect
+              x="24"
+              y="10.2031"
+              width="2"
+              height="24"
+              transform="rotate(90 24 10.2031)"
+              fill="#C6FE20"
+            />
+          </svg>
         </div>
       ),
     },
