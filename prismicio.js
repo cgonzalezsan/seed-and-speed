@@ -2,6 +2,7 @@
 // import * as prismicNext from "@prismicio/next";
 // import sm from "./sm.json";
 
+const _ = require("lodash");
 const prismic = require("@prismicio/client");
 const prismicNext = require("@prismicio/next");
 const sm = require("./sm.json");
@@ -11,8 +12,7 @@ const sm = require("./sm.json");
  */
 const repositoryName = prismic.getRepositoryName(sm.apiEndpoint);
 
-/** @type {prismic.ClientConfig['routes']} **/
-const routes = [
+const routesPaths = [
   {
     type: "home_page",
     path: "/",
@@ -34,6 +34,31 @@ const routes = [
     path: "/case-studies/:uid",
   },
 ];
+
+const routesConfig = [
+  {
+    defaultLang: true,
+    lang: "en-gb",
+    prefix: "/en",
+  },
+  {
+    lang: "de",
+    prefix: "/de",
+  },
+];
+
+/** @type {prismic.ClientConfig['routes']} **/
+const routes = [];
+
+_.each(routesPaths, (route) => {
+  _.each(routesConfig, ({ defaultLang, lang, prefix }) => {
+    routes.push({
+      ...route,
+      lang,
+      path: defaultLang ? route.path : `${prefix}${route.path}`,
+    });
+  });
+});
 
 /**
  * Creates a Prismic client for the project's repository. The client is used to
