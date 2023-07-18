@@ -13,8 +13,10 @@ export const componentsConfig: ComponentsConfig =
       styles: {
         // max-h-[40rem] because the text has a position abosolute and I need to prevent it
         //from having to much spacing
-        container_fullscreen:
-          "bg-hyam-black max-h-[40rem] md:max-h-full",
+        container_fullscreen: cn(
+          "!h-screen bg-hyam-black md:max-h-full",
+          "md-less:!h-auto",
+        ),
 
         image: cn(
           "h-auto w-full  object-contain md:h-full md:object-cover",
