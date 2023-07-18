@@ -5,6 +5,7 @@ import {
   HyamPrismicButtonProps,
   HyamPrismicDocumentNavBarProps,
   HyamPrismicLangSwitchRowProps,
+  HyamPrismicHeadlinesProps,
 } from "hyam-prismic/components";
 
 export type ComponentsConfig = {
@@ -14,4 +15,5 @@ export type ComponentsConfig = {
   HyamPrismicButton?: Partial<HyamPrismicButtonProps>;
   HyamPrismicDocumentNavBar?: Partial<HyamPrismicDocumentNavBarProps>;
   HyamPrismicLangSwitchRow?: Partial<HyamPrismicLangSwitchRowProps>;
+  HyamPrismicHeadlines?: Partial<HyamPrismicHeadlinesProps>;
 };

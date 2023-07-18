@@ -5,6 +5,12 @@ export const componentsConfig: ComponentsConfig =
   {
     HyamPrismicSliceTestimonials: {},
 
+    HyamPrismicHeadlines: {
+      styles: {
+        headline_center: "bg-teal-500",
+      },
+    },
+
     HyamPrismicSliceHeroBackgroundMedia: {
       stylesReplace: {
         content_grid_fullscreen:
