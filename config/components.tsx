@@ -28,7 +28,7 @@ export const componentsConfig: ComponentsConfig =
         ),
       },
       styles: {
-        link: "text-hyam-black uppercase font-normal",
+        link: "text-hyam-black uppercase font-medium",
         buttons_container: "grow-0",
         logo: "w-[151px]",
       },

@@ -76,7 +76,7 @@ module.exports = {
         86: "344px",
         "hyam-navbar-h-sm": "76px",
         "hyam-navbar-h-lg": "80px",
-        "hyam-navbar-h-xl": "96px",
+        "hyam-navbar-h-xl": "80px",
       },
       // target classes at one breakpoint only and ignore the rest
       // https://morrislaptop.medium.com/a-default-first-approach-with-tailwind-532a249a0b01
