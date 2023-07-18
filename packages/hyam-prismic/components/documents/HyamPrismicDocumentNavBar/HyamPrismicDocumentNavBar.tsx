@@ -9,7 +9,6 @@ import {
   animationProps as moduleAnimationProps,
   HyamPrismicDocumentNavBarStyle,
 } from "./styles";
-import { mergeStyles } from "hyam-core/utils";
 import { PrismicNextImage } from "@prismicio/next";
 import HamburgerOpen from "hyam-core/svg/hamburger-open-24px.svg";
 import {
@@ -25,6 +24,7 @@ import {
 } from "hyam-core/utils/eventTarget";
 import { useOnRouteChange } from "hyam-core/hooks/useOnRouteChange";
 import { useRouter } from "next/router";
+import { withConfigure } from "hyam-core/utils/withConfigure";
 
 export type HyamPrismicDocumentNavBarProps = {
   document: NavBarDocument;
@@ -32,35 +32,12 @@ export type HyamPrismicDocumentNavBarProps = {
   stylesReplace?: Partial<HyamPrismicDocumentNavBarStyle>;
 };
 
-let config: Partial<HyamPrismicDocumentNavBarProps> = {
-  styles: moduleStyles,
-};
-const configure = (props: Partial<HyamPrismicDocumentNavBarProps>) => {
-  config = {
-    ...props,
-    styles: mergeStyles(
-      moduleStyles,
-      props?.styles,
-      props?.stylesReplace,
-      "HyamPrismicDocumentNavBar",
-    ),
-  };
-};
-
-export const HyamPrismicDocumentNavBar = (props: HyamPrismicDocumentNavBarProps) => {
-  const {
-    document,
-    styles: propsStyles = {},
-    stylesReplace: propsStylesReplace = {},
-  } = props;
+const _HyamPrismicDocumentNavBar = (props: HyamPrismicDocumentNavBarProps) => {
+  const { document } = props;
   if (!document?.data) return <div>HyamPrismicDocumentNavBar: Missing data</div>;
 
-  const styles = mergeStyles(
-    config.styles as HyamPrismicDocumentNavBarStyle,
-    propsStyles,
-    propsStylesReplace,
-    "HyamPrismicDocumentNavBar",
-  );
+  const styles = props.styles as HyamPrismicDocumentNavBarStyle;
+
   const [showBar, setShowBar] = useState(true);
   const { routeStatusAction } = useOnRouteChange();
   const { data } = document;
@@ -118,7 +95,10 @@ export const HyamPrismicDocumentNavBar = (props: HyamPrismicDocumentNavBarProps)
         </div>
         <div className={styles.links_container}>
           {_.map(data.nav_links, ({ link_label, link }, i) => {
-            const isActive = asPath.indexOf((link as any)?.uid || "") > -1;
+            const isActive =
+              link?.link_type === "Any"
+                ? false
+                : asPath.indexOf((link as any)?.uid || "") > -1;
 
             return (
               <HyamPrismicLink
@@ -155,5 +135,11 @@ export const HyamPrismicDocumentNavBar = (props: HyamPrismicDocumentNavBarProps)
   );
 };
 
-// TODO refactor withConfigure
-HyamPrismicDocumentNavBar.configure = configure;
+export const HyamPrismicDocumentNavBar = withConfigure<
+  HyamPrismicDocumentNavBarProps,
+  HyamPrismicDocumentNavBarStyle
+>({
+  componentName: "HyamPrismicDocumentNavBar",
+  Component: _HyamPrismicDocumentNavBar,
+  moduleStyles,
+});
