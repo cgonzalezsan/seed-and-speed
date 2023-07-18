@@ -1,33 +1,8 @@
-// import cn from "classnames";
-import { mergeStyles } from "hyam-core/utils";
 import { styles as moduleStyles, HyamPrismicHeadlinesStyles } from "./styles";
 import { HyamPrismicRichText } from "hyam-prismic/components";
 import { textIsEmpty } from "hyam-prismic/utils/richText";
 import { classNamesWithMerge as cn } from "hyam-core/utils/tailwindMerge";
-
-type Defaults = {};
-type ConfigureProps = {
-  styles?: Partial<HyamPrismicHeadlinesStyles>;
-  stylesReplace?: Partial<HyamPrismicHeadlinesStyles>;
-  defaults?: Defaults;
-};
-const config = {
-  styles: moduleStyles,
-  defaults: {} as Defaults,
-};
-const configure = ({
-  styles = {},
-  stylesReplace = {},
-  defaults = {},
-}: ConfigureProps) => {
-  config.styles = mergeStyles(
-    moduleStyles,
-    styles,
-    stylesReplace,
-    "HyamPrismicHeadlines",
-  );
-  config.defaults = { ...config.defaults, ...defaults };
-};
+import { withConfigure } from "hyam-core/utils/withConfigure";
 
 export type HyamPrismicHeadlinesProps = {
   styles?: Partial<HyamPrismicHeadlinesStyles>;
@@ -42,19 +17,12 @@ export type HyamPrismicHeadlinesProps = {
   };
 };
 
-export const HyamPrismicHeadlines = (props: HyamPrismicHeadlinesProps) => {
-  const {
-    styles: propsStyles = {},
-    stylesReplace: propsStylesReplace = {},
-    slice,
-    layout = "Center8Columns",
-  } = props;
-  const styles = mergeStyles(
-    config.styles,
-    propsStyles,
-    propsStylesReplace,
-    "HyamPrismicHeadlines",
-  );
+const _HyamPrismicHeadlines = (props: HyamPrismicHeadlinesProps) => {
+  const { slice, layout = "Center8Columns" } = props;
+
+  const styles = props.styles as HyamPrismicHeadlinesStyles;
+
+  console.log("___ styles", styles);
 
   const styles_headlines_container = {
     Center8Columns: styles.headlines_container_center,
@@ -96,7 +64,7 @@ export const HyamPrismicHeadlines = (props: HyamPrismicHeadlinesProps) => {
     textIsEmpty(slice?.primary?.subheadline)
   ) {
     console.log("___ all fields are empty", JSON.stringify(slice?.primary, null, 2));
-    return null;
+    return <div></div>;
   }
 
   return (
@@ -122,4 +90,11 @@ export const HyamPrismicHeadlines = (props: HyamPrismicHeadlinesProps) => {
   );
 };
 
-HyamPrismicHeadlines.configure = configure;
+export const HyamPrismicHeadlines = withConfigure<
+  HyamPrismicHeadlinesProps,
+  HyamPrismicHeadlinesStyles
+>({
+  componentName: "HyamPrismicHeadlines",
+  Component: _HyamPrismicHeadlines,
+  moduleStyles,
+});

@@ -1,5 +1,6 @@
 import { entries } from "lodash";
 import cn from "classnames";
+import { tailwindFullConfig } from "hyam-core/utils/getTailwindTheme";
 
 /* REVIEW_MARCOS: Redifining the theme color here won't work if the theme actually changes in tailwind.config.js. Instead, import the values directly from the tailwind theme. I built an utility for this here: import { tailwindFullConfig } from "hyam-core/utils/getTailwindTheme"; */
 const colors = {
@@ -38,7 +39,7 @@ const color = Object.entries(colors).map(([name, value]) => {
   if (typeof value != "object") {
     return (
       <>
-        <div className="shadow-xl col-span-3 hyam-cols-4 bg-hyam-white rounded-3xl overflow-hidden mb-16">
+        <div className="hyam-cols-4 col-span-3 mb-16 overflow-hidden rounded-3xl bg-hyam-white shadow-xl ">
           {/* REVIEW_MARCOS Tailwind doesn't support string concatenation for class names
               Look for "Don’t use props to build class names dynamically" in
               https://tailwindcss.com/docs/content-configuration#dynamic-class-names
@@ -63,7 +64,7 @@ const gradient = Object.entries(colors).map(([name, value]) => {
         {Object.entries(value).map(([gradient, value]) => {
           return (
             <>
-              <div className="shadow-xl col-span-3 hyam-cols-4 bg-hyam-white  rounded-3xl overflow-hidden mb-16">
+              <div className="hyam-cols-4 col-span-3 mb-16 overflow-hidden  rounded-3xl bg-hyam-white shadow-xl">
                 <div className={`h-32 bg-${name}-${gradient}`}></div>
                 <div className="p-4">
                   <h4 className="hyam-text-h5 col-span-full mb-2">
@@ -81,20 +82,21 @@ const gradient = Object.entries(colors).map(([name, value]) => {
 });
 
 const Theme = () => {
+  console.log("__ Tailwind", tailwindFullConfig);
   return (
     <>
-      <h1 className="hyam-text-h1 underline decoration-hyam-primary-600 mt-16 mb-40">
+      <h1 className="hyam-text-h1 mt-16 mb-40 underline decoration-hyam-primary-600">
         Style Guide
       </h1>
       <div className="hyam-cols">
-        <p className="font-display text-5xl  col-start-1 col-span-full mb-20">FH Oscar</p>
-        <div className="md:col-start-2 col-span-full mb-32">
+        <p className="col-span-full col-start-1  mb-20 font-display text-5xl">FH Oscar</p>
+        <div className="col-span-full mb-32 md:col-start-2">
           <p className="hyam-text-h1 mb-12">[h1] text-5xl</p>
           <p className="hyam-text-h2 mb-12">[h2] text-4xl</p>
           <p className="hyam-text-h3 mb-12">[h3] text-3xl</p>
         </div>
-        <p className="font-sans text-5xl col-start-1 col-span-full mb-20">Rubik</p>
-        <div className="md:col-start-2 col-span-full mb-32">
+        <p className="col-span-full col-start-1 mb-20 font-sans text-5xl">Rubik</p>
+        <div className="col-span-full mb-32 md:col-start-2">
           <p className="hyam-text-h4 mb-12">[h4] text-2xl</p>
           <p className="hyam-text-h5 mb-12">[h5] text-xl</p>
           {/* REVIEW_MARCOS Replace hyam-text-normal by hyam-text-body-normal */}
@@ -105,22 +107,22 @@ const Theme = () => {
       </div>
 
       <h2 className="hyam-text-h2 mb-20">Colors</h2>
-      <div className="hyam-cols gap-y-8 mb-40">
+      <div className="hyam-cols mb-40 gap-y-8">
         {color}
         {gradient}
       </div>
       <h2 className="hyam-text-h2 mb-20">Asperct ratios</h2>
-      <div className="hyam-cols gap-y-8 mb-40 items-end">
-        <div className="aspect-hyam-169 col-span-3 max-w-sm bg-hyam-gray-200 border-2 border-hyam-gray-700  text-center flex justify-center items-center">
+      <div className="hyam-cols mb-40 items-end gap-y-8">
+        <div className="col-span-3 flex aspect-hyam-169 max-w-sm items-center justify-center  border-2 border-hyam-gray-700 bg-hyam-gray-200 text-center">
           <p className="hyam-text-h3">16:9</p>
         </div>
-        <div className="aspect-hyam-34 col-span-3 max-w-sm bg-hyam-gray-200 border-2  border-hyam-gray-700 text-center flex justify-center items-center">
+        <div className="col-span-3 flex aspect-hyam-34 max-w-sm items-center  justify-center border-2 border-hyam-gray-700 bg-hyam-gray-200 text-center">
           <p className="hyam-text-h3">3:4</p>
         </div>
-        <div className="aspect-hyam-43 col-span-3 max-w-sm bg-hyam-gray-200 border-2  border-hyam-gray-700 text-center flex justify-center items-center">
+        <div className="col-span-3 flex aspect-hyam-43 max-w-sm items-center  justify-center border-2 border-hyam-gray-700 bg-hyam-gray-200 text-center">
           <p className="hyam-text-h3">4:3</p>
         </div>
-        <div className="aspect-hyam-11 col-span-3 max-w-sm bg-hyam-gray-200 border-2  border-hyam-gray-700 text-center flex justify-center items-center">
+        <div className="col-span-3 flex aspect-hyam-11 max-w-sm items-center  justify-center border-2 border-hyam-gray-700 bg-hyam-gray-200 text-center">
           <p className="hyam-text-h3">1:1</p>
         </div>
       </div>
