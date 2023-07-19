@@ -122,7 +122,7 @@ const gradient = gradients.map(([name, colors]) => {
   return (
     <>
       <h3 className="hyam-text-h3 col-span-full mb-4">{name}</h3>
-      {colors.map(({ name, display, value }: any) => {
+      {colors.map(({ name, display, value }) => {
         return (
           <>
             <div className="hyam-cols-4 col-span-3 mb-16 overflow-hidden rounded-3xl bg-hyam-white shadow-xl ">
