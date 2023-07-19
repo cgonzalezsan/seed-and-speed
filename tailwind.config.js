@@ -74,7 +74,7 @@ module.exports = {
       spacing: {
         19: "76px",
         86: "344px",
-        "hyam-navbar-h-sm": "76px",
+        "hyam-navbar-h-sm": "52px",
         "hyam-navbar-h-lg": "80px",
         "hyam-navbar-h-xl": "80px",
       },

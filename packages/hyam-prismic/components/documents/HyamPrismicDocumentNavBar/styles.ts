@@ -10,6 +10,7 @@ export const styles = {
     "items-center",
     "bg-hyam-white",
   ),
+  container_home_page: "",
 
   logo_container: cn(
     // NOTE: setting the height of the whole nav bar on the logo container

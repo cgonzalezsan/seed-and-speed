@@ -14,15 +14,21 @@ export const componentsConfig: ComponentsConfig =
           "flex",
           "items-center",
           "justify-between",
-          "items-end",
-          "bg-hyam-primary-600",
           "drop-shadow-md",
+          "bg-hyam-beige",
         ),
+        container_home_page:
+          "!bg-hyam-primary-600",
       },
       styles: {
         link: "text-hyam-black uppercase font-medium",
-        buttons_container: "grow-0",
-        logo: "w-[151px]",
+        // TODO there's an issue with mergeStyles or twMerge. Classname
+        // "hidden" is removed for the following line:
+        // buttons_container: "grow-0",
+        buttons_container:
+          "grow-0 hidden md:flex",
+
+        logo: cn("h-[28.5px] w-[151px]"),
       },
       langSwitchUi: "row",
     },
