@@ -6,49 +6,28 @@ import { NavBarDocument } from ".slicemachine/prismicio";
 import {
   constants,
   styles as moduleStyles,
-  HyamPrismicDocumentNavBar_DrawerStyle,
+  HyamPrismicDocumentNavBar_DrawerStyles,
 } from "./styles";
-import { mergeStyles } from "hyam-core/utils";
 import { useEventListener } from "hyam-core/utils/eventTarget";
 import HamburgerClose from "hyam-core/svg/hamburger-close-24px.svg";
 import { HyamPrismicLink, HyamPrismicLangSwitchRow } from "hyam-prismic/components";
 import { lock, unlock } from "hyam-core/utils/bodyScrollLock";
+import { withConfigure } from "hyam-core/utils/withConfigure";
 
 export type HyamPrismicDocumentNavBar_DrawerProps = {
   document: NavBarDocument;
-  styles?: Partial<HyamPrismicDocumentNavBar_DrawerStyle>;
-  stylesReplace?: Partial<HyamPrismicDocumentNavBar_DrawerStyle>;
+  styles?: Partial<HyamPrismicDocumentNavBar_DrawerStyles>;
+  stylesReplace?: Partial<HyamPrismicDocumentNavBar_DrawerStyles>;
 };
 
-let config: Partial<HyamPrismicDocumentNavBar_DrawerProps> = {
-  styles: moduleStyles,
-};
-const configure = (props: Partial<HyamPrismicDocumentNavBar_DrawerProps>) => {
-  config = {
-    ...props,
-    styles: mergeStyles(
-      moduleStyles,
-      props?.styles,
-      props?.stylesReplace,
-      "HyamPrismicDocumentNavBar_Drawer",
-    ),
-  };
-};
-
-export const HyamPrismicDocumentNavBar_Drawer = ({
-  document,
-  styles: propsStyles = {},
-  stylesReplace: propsStylesReplace = {},
-}: HyamPrismicDocumentNavBar_DrawerProps) => {
-  const styles = mergeStyles(
-    config.styles as HyamPrismicDocumentNavBar_DrawerStyle,
-    propsStyles,
-    propsStylesReplace,
-    "HyamPrismicDocumentNavBar_Drawer",
-  );
-  const { data } = document;
+const _HyamPrismicDocumentNavBar_Drawer = (
+  props: HyamPrismicDocumentNavBar_DrawerProps,
+) => {
+  const data = props.document.data;
+  const styles = props.styles as HyamPrismicDocumentNavBar_DrawerStyles;
 
   const [show, setShow] = useState(false);
+  const hasButtons = !_.isEmpty(data.buttons);
 
   const setShowTrue = () => {
     setShow(true);
@@ -78,16 +57,16 @@ export const HyamPrismicDocumentNavBar_Drawer = ({
   return (
     <motion.div
       className={styles.layout_container}
-      initial={{ x: "-100vw" }}
-      animate={{ x: show ? "0vw" : "-100vw" }}
-      transition={{
-        ease: "easeInOut",
-        duration: 0.4,
-      }}
+      // initial={{ x: "-100vw" }}
+      // animate={{ x: show ? "0vw" : "-100vw" }}
+      // transition={{
+      //   ease: "easeInOut",
+      //   duration: 0.4,
+      // }}
     >
       <div className={styles.container}>
         <div className={styles.top_container}>
-          <HyamPrismicLink href="/">
+          <HyamPrismicLink href="/" className={styles.logo_container}>
             <PrismicNextImage
               height={constants.logoHeight}
               className={styles.logo}
@@ -105,13 +84,15 @@ export const HyamPrismicDocumentNavBar_Drawer = ({
               </HyamPrismicLink>
             ))}
           </div>
-          <div className={styles.middle_items_container}>
-            {_.map(data.buttons, ({ button_link, button_label }, i) => (
-              <HyamPrismicLink className={styles.link} key={i} field={button_link}>
-                {button_label}
-              </HyamPrismicLink>
-            ))}
-          </div>
+          {hasButtons && (
+            <div className={styles.middle_items_container}>
+              {_.map(data.buttons, ({ button_link, button_label }, i) => (
+                <HyamPrismicLink className={styles.link} key={i} field={button_link}>
+                  {button_label}
+                </HyamPrismicLink>
+              ))}
+            </div>
+          )}
           <div className={styles.bottom_items_container}>
             <HyamPrismicLangSwitchRow />
           </div>
@@ -121,4 +102,11 @@ export const HyamPrismicDocumentNavBar_Drawer = ({
   );
 };
 
-HyamPrismicDocumentNavBar_Drawer.configure = configure;
+export const HyamPrismicDocumentNavBar_Drawer = withConfigure<
+  HyamPrismicDocumentNavBar_DrawerProps,
+  HyamPrismicDocumentNavBar_DrawerStyles
+>({
+  componentName: "HyamPrismicDocumentNavBar_Drawer",
+  Component: _HyamPrismicDocumentNavBar_Drawer,
+  moduleStyles,
+});

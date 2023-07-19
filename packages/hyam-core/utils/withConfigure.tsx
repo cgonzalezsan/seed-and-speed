@@ -46,11 +46,6 @@ export function withConfigure<
 
   const componentConfig = (componentsConfig as any)?.[componentName];
   if (componentConfig) {
-    console.log(
-      "___ withConfigure apply config in config/components.ts for",
-      componentName,
-      componentConfig,
-    );
     configure(componentConfig);
   }
 

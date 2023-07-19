@@ -9,7 +9,7 @@ export const styles = {
     "z-30",
     "bg-hyam-white",
   ),
-  container: cn("hyam-layout"),
+  container: cn("hyam-layout", "flex-col"),
 
   top_container: cn(
     "flex",
@@ -23,9 +23,10 @@ export const styles = {
   close_icon: cn(
     "cursor-pointer",
     "p-2",
-    "w-10 h-10",
+    "h-10 w-10",
   ),
 
+  logo_container: "",
   logo: "mr-20 xl:h-6 h-4 w-auto",
 
   items_container: "",
@@ -51,7 +52,7 @@ export const styles = {
   ),
 };
 
-export type HyamPrismicDocumentNavBar_DrawerStyle =
+export type HyamPrismicDocumentNavBar_DrawerStyles =
   typeof styles;
 
 export const constants = {
