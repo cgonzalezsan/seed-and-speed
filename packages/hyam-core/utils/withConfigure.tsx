@@ -19,7 +19,7 @@ export function withConfigure<
   moduleAnimationProps = {},
 }: {
   componentName: string;
-  Component: (props: Props) => JSX.Element;
+  Component: (props: Props) => JSX.Element | null;
   moduleStyles: Styles;
   moduleAnimationProps?: Record<string, Record<string, AnimationProps>>;
 }) {

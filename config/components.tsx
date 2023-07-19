@@ -12,6 +12,8 @@ export const componentsConfig: ComponentsConfig =
       },
     },
 
+    HyamPrismicButton: {},
+
     HyamPrismicDocumentNavBar_Drawer: {
       styles: {
         top_container:
@@ -146,6 +148,4 @@ export const componentsConfig: ComponentsConfig =
         </div>
       ),
     },
-
-    HyamPrismicButton: {},
   };

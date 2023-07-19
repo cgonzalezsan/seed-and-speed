@@ -57,12 +57,12 @@ const _HyamPrismicDocumentNavBar_Drawer = (
   return (
     <motion.div
       className={styles.layout_container}
-      // initial={{ x: "-100vw" }}
-      // animate={{ x: show ? "0vw" : "-100vw" }}
-      // transition={{
-      //   ease: "easeInOut",
-      //   duration: 0.4,
-      // }}
+      initial={{ x: "-100vw" }}
+      animate={{ x: show ? "0vw" : "-100vw" }}
+      transition={{
+        ease: "easeInOut",
+        duration: 0.4,
+      }}
     >
       <div className={styles.container}>
         <div className={styles.top_container}>
