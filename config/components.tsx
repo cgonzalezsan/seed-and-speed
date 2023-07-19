@@ -63,25 +63,23 @@ export const componentsConfig: ComponentsConfig =
           "hyam-cols hyam-layout z-10 bottom-0 static lg:absolute order-2 justify-start height-auto",
       },
       styles: {
-        // max-h-[40rem] because the text has a position abosolute and I need to prevent it
-        //from having to much spacing
         container_fullscreen: cn(
-          "!h-screen bg-hyam-black md:max-h-full",
-          "md-less:!h-auto",
+          "!h-auto bg-hyam-black ",
         ),
 
         image: cn(
-          "h-auto w-full  object-contain md:h-full md:object-cover",
+          "h-auto w-full  object-contain lg:h-full lg:object-cover",
           "order-1",
         ),
 
-        headline: "hyam-text-h2",
-        subheadline: "font-light",
+        headline: "hyam-text-h2 m-0",
+        subheadline: "font-light m-0",
+
         content_flex_center: cn(
-          "flex-start mb-16 xl:col-span-8 xl:col-start-3",
+          "flex-start my-6 xl:col-span-8 xl:col-start-3 xl:mb-8",
           "justify-start",
           "grow-0",
-          "gap-0",
+          "gap-6",
         ),
       },
       imageProps: { fill: false },
