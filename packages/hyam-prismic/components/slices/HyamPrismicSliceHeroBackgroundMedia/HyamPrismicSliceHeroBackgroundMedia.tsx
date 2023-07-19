@@ -73,9 +73,9 @@ console.log("___ Image ",slice.primary.image)
         </div>
       </div>
       {variation === "fullscreen_image_background" ? (
-        <div className="w-full h-fit ">
+        <div className={styles.fullscreen_image_container}>
         <PrismicNextImage fill className={styles.image} field={slice.primary.image} {...imageProps}  />
-<div className="w-full h-full bg-red-400/20 absolute top-0  "></div>
+        <div className={styles.fullscreen_image_overlay}></div>
         </div>
       ) : null}
     

@@ -115,6 +115,7 @@ export const componentsConfig: ComponentsConfig =
           "grow-0",
           "gap-6",
         ),
+        fullscreen_image_overlay: "",
       },
       imageProps: { fill: false },
     },

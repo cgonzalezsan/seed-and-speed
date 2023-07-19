@@ -1,2 +1,2 @@
-import { HyamPrismicSliceTestimonials } from "hyam-prismic/components/slices/HyamPrismicSliceTestimonials";
-export default HyamPrismicSliceTestimonials;
+import { ClientPrismicSliceTestimonials } from "src/components/slices/ClientPrismicSliceTestimonials";
+export default ClientPrismicSliceTestimonials;
