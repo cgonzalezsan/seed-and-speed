@@ -16,11 +16,13 @@ export type ComponentsConfig = {
   HyamPrismicSliceTestimonials?: Partial<HyamPrismicSliceTestimonialsProps>;
   HyamPrismicSliceHeroBackgroundMedia?: Partial<HyamPrismicSliceHeroBackgroundMediaProps>;
   HyamPrismicSliceLogoSlider?: Partial<HyamPrismicSliceLogoSliderProps>;
-  HyamPrismicButton?: Partial<HyamPrismicButtonProps>;
   HyamPrismicDocumentNavBar?: Partial<HyamPrismicDocumentNavBarProps>;
   HyamPrismicDocumentNavBar_Drawer?: Partial<HyamPrismicDocumentNavBar_DrawerProps>;
   HyamPrismicLangSwitchRow?: Partial<HyamPrismicLangSwitchRowProps>;
   HyamPrismicHeadlines?: Partial<HyamPrismicHeadlinesProps>;
+
+  // hyam-prismic/elements
+  HyamPrismicButton?: Partial<HyamPrismicButtonProps>;
 
   // hyam-core/components
   HyamLayout?: Partial<HyamLayoutProps>;

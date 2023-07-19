@@ -1,30 +1,9 @@
 import cn from "classnames";
 import { ReactNode } from "react";
 import { HyamPrismicLink } from "hyam-prismic/components";
-import { mergeStyles } from "hyam-core/utils";
 import { styles as moduleStyles, HyamPrismicButtonStyles } from "./styles";
 import ChevronRight from "hyam-core/svg/chevron-right-16px.svg";
-
-type Defaults = {
-  textColorContained?: "black" | "white";
-};
-type ConfigureProps = {
-  styles?: Partial<HyamPrismicButtonStyles>;
-  stylesReplace?: Partial<HyamPrismicButtonStyles>;
-  defaults?: Defaults;
-};
-const config = {
-  styles: moduleStyles,
-  defaults: { textColorContained: "white" } as Defaults,
-};
-const configure = ({
-  styles = {},
-  stylesReplace = {},
-  defaults = {},
-}: ConfigureProps) => {
-  config.styles = mergeStyles(moduleStyles, styles, stylesReplace, "HyamPrismicButton");
-  config.defaults = { ...config.defaults, ...defaults };
-};
+import { withConfigure } from "hyam-core/utils/withConfigure";
 
 export type HyamPrismicButtonProps = {
   children: ReactNode;
@@ -39,25 +18,18 @@ export type HyamPrismicButtonProps = {
   buttonType?: "button" | "submit";
 };
 
-export const HyamPrismicButton = (props: HyamPrismicButtonProps) => {
+const _HyamPrismicButton = (props: HyamPrismicButtonProps) => {
   const {
     children,
     field,
     href,
-    styles: propsStyles = {},
-    stylesReplace: propsStylesReplace = {},
     variantTextShowArrow = true,
     onClick,
-    textColorContained = config.defaults.textColorContained,
     buttonType = "button",
+    textColorContained,
   } = props;
-  const styles = mergeStyles(
-    config.styles,
-    propsStyles,
-    propsStylesReplace,
-    "HyamPrismicButton",
-  );
   const variant = props.variant || "Contained Button";
+  const styles = props.styles as HyamPrismicButtonStyles;
 
   const styles_container = cn(
     {
@@ -90,4 +62,11 @@ export const HyamPrismicButton = (props: HyamPrismicButtonProps) => {
   );
 };
 
-HyamPrismicButton.configure = configure;
+export const HyamPrismicButton = withConfigure<
+  HyamPrismicButtonProps,
+  HyamPrismicButtonStyles
+>({
+  componentName: "HyamPrismicButton",
+  Component: _HyamPrismicButton,
+  moduleStyles,
+});
