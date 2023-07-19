@@ -2,7 +2,7 @@ import { entries } from "lodash";
 import cn from "classnames";
 import { tailwindFullConfig } from "hyam-core/utils/getTailwindTheme";
 
-const colors = [
+const colors: { name: string; display: string; value: string }[] = [
   {
     name: "hyam-black",
     display: "bg-hyam-black",
@@ -41,7 +41,7 @@ const colors = [
   },
 ];
 
-const gradients = [
+const gradients: [string, { name: string; display: string; value: string }[]][] = [
   [
     "hyam-primary",
     [
@@ -118,7 +118,7 @@ const color = colors.map(({ name, display, value }) => {
   );
 });
 
-const gradient = gradients.map(([name, colors]: any) => {
+const gradient = gradients.map(([name, colors]) => {
   return (
     <>
       <h3 className="hyam-text-h3 col-span-full mb-4">{name}</h3>
