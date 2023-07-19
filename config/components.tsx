@@ -12,7 +12,10 @@ export const componentsConfig: ComponentsConfig =
       },
     },
 
-    HyamPrismicButton: {},
+    HyamPrismicButton: {
+      textColorContained: "black",
+      rightIcon: <div>X</div>,
+    },
 
     HyamPrismicDocumentNavBar_Drawer: {
       styles: {

@@ -16,6 +16,8 @@ export type HyamPrismicButtonProps = {
   onClick?: () => void;
   textColorContained?: "black" | "white";
   buttonType?: "button" | "submit";
+  rightIcon?: JSX.Element;
+
 };
 
 const _HyamPrismicButton = (props: HyamPrismicButtonProps) => {
@@ -27,6 +29,7 @@ const _HyamPrismicButton = (props: HyamPrismicButtonProps) => {
     onClick,
     buttonType = "button",
     textColorContained,
+    rightIcon
   } = props;
   const variant = props.variant || "Contained Button";
   const styles = props.styles as HyamPrismicButtonStyles;
@@ -43,7 +46,7 @@ const _HyamPrismicButton = (props: HyamPrismicButtonProps) => {
     styles.container,
   );
 
-  const showArrow = variant === "Text Button" && variantTextShowArrow;
+  const showArrow = variant === "Text Button" && variantTextShowArrow && !rightIcon;
 
   if (!children) return null;
 
@@ -56,6 +59,7 @@ const _HyamPrismicButton = (props: HyamPrismicButtonProps) => {
     >
       <button type={buttonType} className={styles_container}>
         {children}
+        {rightIcon ? <span className={styles.right_icon_container}>{rightIcon}</span> : null}
         {showArrow ? <ChevronRight className={styles.chevron_icon} /> : null}
       </button>
     </HyamPrismicLink>

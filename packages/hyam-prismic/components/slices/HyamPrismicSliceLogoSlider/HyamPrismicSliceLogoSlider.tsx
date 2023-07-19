@@ -18,7 +18,7 @@ export type HyamPrismicSliceLogoSliderProps = {
   styles?: Partial<HyamPrismicSliceLogoSliderStyles>;
   stylesReplace?: Partial<HyamPrismicSliceLogoSliderStyles>;
   headlinesStyles?: Partial<HyamPrismicHeadlinesStyles>;
-  logoSeparator?: JSX.Element
+  logoSeparator?: JSX.Element;
 };
 
 const multiplyLogos = (logos: any[]) => {

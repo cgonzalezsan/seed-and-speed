@@ -7,6 +7,7 @@ export const styles = {
     "px-12",
     "py-3",
     "rounded-lg",
+    "flex items-center gap-2",
     "bg-hyam-primary-600",
     "hover:bg-hyam-primary-800",
   ),
@@ -31,6 +32,7 @@ export const styles = {
     "hover:text-hyam-primary-800",
   ),
   chevron_icon: "ml-2 inline-block",
+  right_icon_container: "",
   prismic_link_wrapper: "",
 };
 
