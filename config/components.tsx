@@ -1,9 +1,39 @@
 import cn from "classnames";
 import { ComponentsConfig } from "hyam-prismic/types/componentsConfig";
+import Hamburger from "src/svg/hamburger-36px.svg";
 
 export const componentsConfig: ComponentsConfig =
   {
     HyamPrismicSliceTestimonials: {},
+
+    HyamLayout: {
+      styles: {
+        container: "bg-hyam-beige",
+      },
+    },
+
+    HyamPrismicButton: {},
+
+    HyamPrismicDocumentNavBar_Drawer: {
+      styles: {
+        top_container:
+          "justify-end border-none",
+        top_items_container: cn(
+          "border-none",
+          "pb-0",
+          "gap-y-10",
+          "items-center",
+        ),
+        middle_items_container: cn(
+          "py-10",
+          "border-none",
+          "items-center",
+        ),
+        bottom_items_container: "items-center",
+        link: "text-hyam-black",
+        logo_container: "hidden",
+      },
+    },
 
     HyamPrismicDocumentNavBar: {
       stylesReplace: {
@@ -14,7 +44,7 @@ export const componentsConfig: ComponentsConfig =
           "flex",
           "items-center",
           "justify-between",
-          "drop-shadow-md",
+          "drop-shadow-none xl:drop-shadow-md",
           "bg-hyam-beige",
         ),
         container_home_page:
@@ -31,6 +61,7 @@ export const componentsConfig: ComponentsConfig =
         logo: cn("h-[28.5px] w-[151px]"),
       },
       langSwitchUi: "row",
+      Hamburger: Hamburger,
     },
 
     HyamPrismicLangSwitchRow: {
@@ -117,6 +148,4 @@ export const componentsConfig: ComponentsConfig =
         </div>
       ),
     },
-
-    HyamPrismicButton: {},
   };
