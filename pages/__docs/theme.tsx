@@ -160,12 +160,12 @@ const Theme = () => {
         <p className="col-span-full col-start-1 mb-20  font-display text-2xl text-purple-500">
           .font-regular
         </p>
-        <div className="col-span-full mb-32 md:col-start-2">
-          <p className="hyam-text-h4 mb-12">[h4] text-2xl</p>
-          <p className="hyam-text-h5 mb-12">[h5] text-xl</p>
-          <p className="hyam-text-body mb-12">[body] text-base</p>
-          <p className="hyam-text-caption mb-12">[caption] text-sm</p>
-          <p className="hyam-text-disclaimer mb-12">[disclaimer] text-xs</p>
+        <div className="col-span-full mb-32 font-normal md:col-start-2">
+          <p className="hyam-text-h4 mb-12 font-normal">[h4] text-2xl</p>
+          <p className="hyam-text-h5 mb-12 font-normal">[h5] text-xl</p>
+          <p className="hyam-text-body mb-12 font-normal">[body] text-base</p>
+          <p className="hyam-text-caption mb-12 font-normal">[caption] text-sm</p>
+          <p className="hyam-text-disclaimer mb-12 font-normal">[disclaimer] text-xs</p>
         </div>
 
         <p className="col-span-full col-start-1 mb-20  font-display text-2xl text-purple-500">
