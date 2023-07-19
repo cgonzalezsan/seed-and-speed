@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { useEffect, useState } from "react";
+import { useEffect, useState, ComponentType } from "react";
 import _ from "lodash";
 import { NavBarDocument } from ".slicemachine/prismicio";
 import {
@@ -32,10 +32,11 @@ export type HyamPrismicDocumentNavBarProps = {
   styles?: Partial<HyamPrismicDocumentNavBarStyle>;
   stylesReplace?: Partial<HyamPrismicDocumentNavBarStyle>;
   langSwitchUi?: "dropdown" | "row";
+  Hamburger?: ComponentType;
 };
 
 const _HyamPrismicDocumentNavBar = (props: HyamPrismicDocumentNavBarProps) => {
-  const { document, langSwitchUi = "dropdown" } = props;
+  const { document, langSwitchUi = "dropdown", Hamburger = HamburgerOpen } = props;
   if (!document?.data) return <div>HyamPrismicDocumentNavBar: Missing data</div>;
 
   const styles = props.styles as HyamPrismicDocumentNavBarStyle;
@@ -94,7 +95,7 @@ const _HyamPrismicDocumentNavBar = (props: HyamPrismicDocumentNavBarProps) => {
               field={data.logo}
             />
           </HyamPrismicLink>
-          <HamburgerOpen
+          <Hamburger
             className={styles.hamburger_sm}
             onClick={() => dispatchEvent({ name: "show_nav_bar_drawer" })}
           />
@@ -140,7 +141,7 @@ const _HyamPrismicDocumentNavBar = (props: HyamPrismicDocumentNavBarProps) => {
           />
         </div>
       </motion.div>
-      <HyamPrismicDocumentNavBar_Drawer {...props} />
+      <HyamPrismicDocumentNavBar_Drawer document={props.document} />
     </>
   );
 };

@@ -4,16 +4,24 @@ import {
   HyamPrismicSliceLogoSliderProps,
   HyamPrismicButtonProps,
   HyamPrismicDocumentNavBarProps,
+  HyamPrismicDocumentNavBar_DrawerProps,
   HyamPrismicLangSwitchRowProps,
   HyamPrismicHeadlinesProps,
 } from "hyam-prismic/components";
 
+import { HyamLayoutProps } from "hyam-core/components";
+
 export type ComponentsConfig = {
+  // hyam-prismic/components
   HyamPrismicSliceTestimonials?: Partial<HyamPrismicSliceTestimonialsProps>;
   HyamPrismicSliceHeroBackgroundMedia?: Partial<HyamPrismicSliceHeroBackgroundMediaProps>;
   HyamPrismicSliceLogoSlider?: Partial<HyamPrismicSliceLogoSliderProps>;
   HyamPrismicButton?: Partial<HyamPrismicButtonProps>;
   HyamPrismicDocumentNavBar?: Partial<HyamPrismicDocumentNavBarProps>;
+  HyamPrismicDocumentNavBar_Drawer?: Partial<HyamPrismicDocumentNavBar_DrawerProps>;
   HyamPrismicLangSwitchRow?: Partial<HyamPrismicLangSwitchRowProps>;
   HyamPrismicHeadlines?: Partial<HyamPrismicHeadlinesProps>;
+
+  // hyam-core/components
+  HyamLayout?: Partial<HyamLayoutProps>;
 };
