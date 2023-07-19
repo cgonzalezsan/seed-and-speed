@@ -58,42 +58,42 @@ const gradients: [string, { name: string; display: string; value: string }[]][] 
       {
         name: "hyam-gray-100",
         display: "bg-hyam-gray-100",
-        value: "#F6F8FF",
+        value: "#F3F4F6",
       },
       {
         name: "hyam-gray-200",
         display: "bg-hyam-gray-200",
-        value: "rgba(232, 235, 244, 0.73)",
+        value: "#E5E7EB",
       },
       {
         name: "hyam-gray-300",
         display: "bg-hyam-gray-300",
-        value: "#E2E4EB",
+        value: "#D1D5DB",
       },
       {
         name: "hyam-gray-400",
         display: "bg-hyam-gray-400",
-        value: "#C7C8CF",
+        value: "#9CA3AF",
       },
       {
         name: "hyam-gray-500",
         display: "bg-hyam-gray-500",
-        value: "#AAABB0",
+        value: "#6B7280",
       },
       {
         name: "hyam-gray-600",
         display: "bg-hyam-gray-600",
-        value: "#79797D",
+        value: "#4B5563",
       },
       {
         name: "hyam-gray-700",
         display: "bg-hyam-gray-700",
-        value: "#48484A",
+        value: "#374151",
       },
       {
         name: "hyam-gray-800",
         display: "bg-hyam-gray-800",
-        value: "#414142",
+        value: "#1F2937",
       },
       {
         name: "hyam-gray-900",

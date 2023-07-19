@@ -20,9 +20,9 @@
     @apply text-m-base font-normal md:text-base;
   }
   .hyam-text-caption {
-    @apply text-sm font-normal;
+    @apply text-m-sm font-normal md:text-sm;
   }
   .hyam-text-disclaimer {
-    @apply text-xs font-normal;
+    @apply text-m-xs font-normal md:text-xs;
   }
 }
