@@ -2,83 +2,141 @@ import { entries } from "lodash";
 import cn from "classnames";
 import { tailwindFullConfig } from "hyam-core/utils/getTailwindTheme";
 
-/* REVIEW_MARCOS: Redifining the theme color here won't work if the theme actually changes in tailwind.config.js. Instead, import the values directly from the tailwind theme. I built an utility for this here: import { tailwindFullConfig } from "hyam-core/utils/getTailwindTheme"; */
-const colors = {
-  "hyam-black": "#111",
-  "hyam-white": "#FFFFFF",
-  "hyam-primary": {
-    // 100: "#F2F3F2",
-    // 200: "#F3F4F6",
-    // 300: "#D5D8D5",
-    // 400: "#A2A9A2",
-    // 500: "#717A71",
-    600: "#C6FE20",
-    // 700: "#424842",
-    // 800: "#2A2D2A",
-    // 900: "#1B1D1B",
+const colors = [
+  {
+    name: "hyam-black",
+    display: "bg-hyam-black",
+    value: "#111",
   },
-  "hyam-gray": {
-    100: "#F6F8FF",
-    200: "rgba(232, 235, 244, 0.73)",
-    300: "#E2E4EB",
-    400: "#C7C8CF",
-    500: "#AAABB0",
-    600: "#79797D",
-    700: "#48484A",
-    800: "#414142",
-    900: "#111827",
+  {
+    name: "hyam-white",
+    display: "bg-hyam-white",
+    value: "#FFFFFF",
   },
-  "hyam-beige": "#EFEFE9",
-  "hyam-light-grey": "#A6A6A2",
-  "hyam-grey": "#80807D",
-  "hyam-alert-red": "#EF4444",
-  "hyam-check-green": "#10B981",
-};
 
-const color = Object.entries(colors).map(([name, value]) => {
-  if (typeof value != "object") {
-    return (
-      <>
-        <div className="hyam-cols-4 col-span-3 mb-16 overflow-hidden rounded-3xl bg-hyam-white shadow-xl ">
-          {/* REVIEW_MARCOS Tailwind doesn't support string concatenation for class names
-              Look for "Don’t use props to build class names dynamically" in
-              https://tailwindcss.com/docs/content-configuration#dynamic-class-names
-          */}
+  {
+    name: "hyam-beige",
+    display: "bg-hyam-beige",
+    value: "#EFEFE9",
+  },
+  {
+    name: "hyam-light-grey",
+    display: "bg-hyam-light-grey",
+    value: "#A6A6A2",
+  },
+  {
+    name: "hyam-grey",
+    display: "bg-hyam-grey",
+    value: "#80807D",
+  },
+  {
+    name: "hyam-alert-red",
+    display: "bg-hyam-alert-red",
+    value: "#EF4444",
+  },
+  {
+    name: "hyam-check-green",
+    display: "bg-hyam-check-green",
+    value: "#10B981",
+  },
+];
 
-          <div className={`h-32 bg-${name}`}></div>
-          <div className="p-4">
-            <h4 className="hyam-text-h5 col-span-full mb-2">{name}</h4>
-            <p className="hyam-text-body">{value}</p>
-          </div>
+const gradients = [
+  [
+    "hyam-primary",
+    [
+      {
+        name: "hyam-primary-600",
+        display: "bg-hyam-primary-600",
+        value: "#C6FE20",
+      },
+    ],
+  ],
+  [
+    "hyam-gray",
+    [
+      {
+        name: "hyam-gray-100",
+        display: "bg-hyam-gray-100",
+        value: "#F6F8FF",
+      },
+      {
+        name: "hyam-gray-200",
+        display: "bg-hyam-gray-200",
+        value: "rgba(232, 235, 244, 0.73)",
+      },
+      {
+        name: "hyam-gray-300",
+        display: "bg-hyam-gray-300",
+        value: "#E2E4EB",
+      },
+      {
+        name: "hyam-gray-400",
+        display: "bg-hyam-gray-400",
+        value: "#C7C8CF",
+      },
+      {
+        name: "hyam-gray-500",
+        display: "bg-hyam-gray-500",
+        value: "#AAABB0",
+      },
+      {
+        name: "hyam-gray-600",
+        display: "bg-hyam-gray-600",
+        value: "#79797D",
+      },
+      {
+        name: "hyam-gray-700",
+        display: "bg-hyam-gray-700",
+        value: "#48484A",
+      },
+      {
+        name: "hyam-gray-800",
+        display: "bg-hyam-gray-800",
+        value: "#414142",
+      },
+      {
+        name: "hyam-gray-900",
+        display: "bg-hyam-gray-900",
+        value: "#111827",
+      },
+    ],
+  ],
+];
+
+const color = colors.map(({ name, display, value }) => {
+  return (
+    <>
+      <div className="hyam-cols-4 col-span-3 mb-16 overflow-hidden rounded-3xl bg-hyam-white shadow-xl ">
+        <div className={cn("h-32", display)}></div>
+        <div className="p-4">
+          <h4 className="hyam-text-h5 col-span-full mb-2">{name}</h4>
+          <p className="hyam-text-body">{value}</p>
         </div>
-      </>
-    );
-  }
+      </div>
+    </>
+  );
 });
 
-const gradient = Object.entries(colors).map(([name, value]) => {
-  if (typeof value == "object") {
-    return (
-      <>
-        <h3 className="hyam-text-h3 col-span-full mb-4">{name}</h3>
-        {Object.entries(value).map(([gradient, value]) => {
-          return (
-            <>
-              <div className="hyam-cols-4 col-span-3 mb-16 overflow-hidden  rounded-3xl bg-hyam-white shadow-xl">
-                <div className={`h-32 bg-${name}-${gradient}`}></div>
-                <div className="p-4">
-                  <h4 className="hyam-text-h5 col-span-full mb-2">
-                    {name}-{gradient}
-                  </h4>
-                  <p className="hyam-text-body">{value}</p>
-                </div>
+const gradient = gradients.map(([name, colors]: any) => {
+  return (
+    <>
+      <h3 className="hyam-text-h3 col-span-full mb-4">{name}</h3>
+      {colors.map(({ name, display, value }: any) => {
+        return (
+          <>
+            <div className="hyam-cols-4 col-span-3 mb-16 overflow-hidden rounded-3xl bg-hyam-white shadow-xl ">
+              <div className={cn("h-32", display)}></div>
+              <div className="p-4">
+                <h4 className="hyam-text-h5 col-span-full mb-2">{name}</h4>
+                <p className="hyam-text-body">{value}</p>
               </div>
-            </>
-          );
-        })}
-      </>
-    );
-  }
+            </div>
+          </>
+        );
+      })}
+    </>
+  );
 });
 
 const Theme = () => {
@@ -153,16 +211,6 @@ const Theme = () => {
           <p className="hyam-text-h3">1:1</p>
         </div>
       </div>
-
-      {/* based on this tailwind config, generate all the colors, example: bg-hyam-gray-400  */}
-      <p className="hidden">
-        bg-hyam-black bg-hyam-white bg-hyam-primary-100 bg-hyam-primary-200
-        bg-hyam-primary-300 bg-hyam-primary-400 bg-hyam-primary-500 bg-hyam-primary-600
-        bg-hyam-primary-700 bg-hyam-primary-800 bg-hyam-primary-900 bg-hyam-gray-100
-        bg-hyam-gray-200 bg-hyam-gray-300 bg-hyam-gray-400 bg-hyam-gray-500
-        bg-hyam-gray-600 bg-hyam-gray-700 bg-hyam-gray-800 bg-hyam-gray-900 bg-hyam-beige
-        bg-hyam-light-grey bg-hyam-grey bg-hyam-alert-red bg-hyam-check-green
-      </p>
     </>
   );
 };
