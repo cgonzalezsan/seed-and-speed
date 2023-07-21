@@ -152,6 +152,7 @@ export const componentsConfig: ComponentsConfig =
           "justify-start",
           "grow-0",
           "gap-6",
+          "xl:col-span-8 xl:col-start-3",
         ),
         fullscreen_image_overlay:
           "bg-gradient-to-t from-hyam-black bottom-0 top-auto h-1/2",
