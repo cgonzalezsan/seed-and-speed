@@ -14,25 +14,26 @@ export const componentsConfig: ComponentsConfig =
 
     HyamPrismicButton: {
       styles: {
-        container_contained:
-          "font-medium rounded-full px-4 py-1 hyam-text-caption",
+        container_contained: cn(
+          "group px-4 py-[6px] uppercase",
+          "hyam-text-caption  font-medium",
+          "rounded-full border border-hyam-black",
+          "hover:border-hyam-white hover:bg-hyam-black hover:text-hyam-primary-600",
+        ),
       },
       textColorContained: "black",
       rightIcon: (
         <div>
           <svg
-            className="h-2 w-2"
+            className="h-2 w-2 stroke-hyam-black group-hover:stroke-hyam-primary-600"
             xmlns="http://www.w3.org/2000/svg"
             width="8"
             height="8"
             viewBox="0 0 8 8"
-            fill="none"
           >
             <g clip-path="url(#clip0_3986_19795)">
               <path
                 d="M4.02602 0.373977V3.22602H3.97398V0.373977H4.02602ZM3.97398 3.97398H4.02602V4.02602H3.97398V3.97398ZM4.77398 4.02602V3.97398H7.62602V4.02602H4.77398ZM3.97398 4.77398H4.02602V7.62602H3.97398V4.77398ZM3.22602 3.97398V4.02602H0.373977L0.373977 3.97398H3.22602Z"
-                fill="#111111"
-                stroke="#111111"
                 stroke-width="0.747954"
               />
             </g>
