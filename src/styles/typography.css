@@ -13,7 +13,7 @@
     @apply font-sans text-m-2xl  font-medium md:text-2xl;
   }
   .hyam-text-h5 {
-    @apply font-sans text-m-xl  font-medium md:text-xl;
+    @apply font-sans text-m-xl  font-normal md:text-xl;
   }
 
   .hyam-text-body {

@@ -121,14 +121,18 @@ export const componentsConfig: ComponentsConfig =
 
     HyamPrismicHeadlines: {
       styles: {
-        headline_center: "bg-teal-500",
+        headline_center: "mb-6",
+        subheadline: "md-4 md:md-6",
       },
     },
 
     HyamPrismicSliceHeroBackgroundMedia: {
       stylesReplace: {
-        content_grid_fullscreen:
-          "hyam-cols hyam-layout z-10 bottom-0 static lg:absolute order-2 justify-start height-auto",
+        content_grid_fullscreen: cn(
+          "hyam-cols hyam-layout height-auto bottom-0 z-10",
+          "static lg:absolute",
+          "order-2 justify-start",
+        ),
       },
       styles: {
         container_fullscreen: cn(
@@ -144,7 +148,7 @@ export const componentsConfig: ComponentsConfig =
         subheadline: "font-light m-0",
 
         content_flex_center: cn(
-          "flex-start mt-6 mb-6 md:mb-8 lg:mb-8 xl:col-span-8 xl:col-start-3",
+          "flex-start mt-6 mb-6 md:mb-8 lg:mb-8",
           "justify-start",
           "grow-0",
           "gap-6",
