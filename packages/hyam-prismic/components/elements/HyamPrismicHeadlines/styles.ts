@@ -8,8 +8,8 @@ export const styles = {
 
   // Center
   headlines_container_center: cn("hyam-cols", "text-center"),
-  eyebrow_headline_center: "lg:col-start-3 lg:col-span-8 md:col-start-1 md:col-span-6 col-start-1 col-span-2",
-  headline_container_center: "lg:col-start-3 lg:col-span-8 md:col-start-1 md:col-span-6 col-start-1 col-span-2",
+  eyebrow_headline_center: "xl:col-start-3 xl:col-span-8 md:col-start-1 md:col-span-6 col-start-1 col-span-2",
+  headline_container_center: "xl:col-start-3 xl:col-span-8 md:col-start-1 md:col-span-6 col-start-1 col-span-2",
   headline_center: cn(
     "mb-4",
     // center aligned 5 columns on md-only
