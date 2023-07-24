@@ -38,3 +38,5 @@ export * from "./HyamPrismicSliceFormLink";
 export * from "./HyamPrismicSliceFormElement";
 export * from "./HyamPrismicSliceIubendaDocument";
 export * from "./HyamPrismicSliceContact";
+export * from "./HyamPrismicSliceHorizontalDivider";
+
