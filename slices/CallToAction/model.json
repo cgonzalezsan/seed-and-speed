@@ -62,6 +62,13 @@
               "Text Button"
             ]
           }
+        },
+        "email": {
+          "type": "Text",
+          "config": {
+            "label": "Email",
+            "placeholder": ""
+          }
         }
       },
       "items": {},
