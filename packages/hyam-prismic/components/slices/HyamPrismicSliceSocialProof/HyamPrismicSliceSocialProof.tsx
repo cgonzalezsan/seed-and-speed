@@ -6,38 +6,13 @@ import {
   constants,
   HyamPrismicSliceSocialProofStyles,
 } from "./styles";
-import { mergeStyles } from "hyam-core/utils";
 import {
   HyamPrismicHeadlines,
   HyamPrismicHeadlinesStyles,
 } from "hyam-prismic/components";
 import { twMerge } from "hyam-core/utils/tailwindMerge";
+import { withConfigure } from "hyam-core/utils/withConfigure";
 
-type Defaults = {
-  headlinesStyles?: Partial<HyamPrismicHeadlinesStyles>;
-};
-type ConfigureProps = {
-  styles?: Partial<HyamPrismicSliceSocialProofStyles>;
-  stylesReplace?: Partial<HyamPrismicSliceSocialProofStyles>;
-  defaults?: Defaults;
-};
-const config = {
-  styles: moduleStyles,
-  defaults: {} as Defaults,
-};
-const configure = ({
-  styles = {},
-  stylesReplace = {},
-  defaults = {},
-}: ConfigureProps) => {
-  config.styles = mergeStyles(
-    moduleStyles,
-    styles,
-    stylesReplace,
-    "HyamPrismicSliceSocialProof",
-  );
-  config.defaults = { ...config.defaults, ...defaults };
-};
 
 export type HyamPrismicSliceSocialProofProps = {
   slice: SocialProofSlice;
@@ -46,20 +21,13 @@ export type HyamPrismicSliceSocialProofProps = {
   headlinesStyles?: Partial<HyamPrismicHeadlinesStyles>;
 };
 
-export const HyamPrismicSliceSocialProof = (props: HyamPrismicSliceSocialProofProps) => {
+const _HyamPrismicSliceSocialProof = (props: HyamPrismicSliceSocialProofProps) => {
   const {
-    styles: propsStyles = {},
     slice,
-    stylesReplace: propsStylesReplace = {},
-    headlinesStyles = config.defaults.headlinesStyles,
+    headlinesStyles,
   } = props;
-  const styles = mergeStyles(
-    config.styles,
-    propsStyles,
-    propsStylesReplace,
-    "HyamPrismicSliceSocialProof",
-  );
   const { items } = slice;
+  const styles = props.styles as HyamPrismicSliceSocialProofStyles;
 
   return (
     <div className={styles.container}>
@@ -92,4 +60,12 @@ export const HyamPrismicSliceSocialProof = (props: HyamPrismicSliceSocialProofPr
   );
 };
 
-HyamPrismicSliceSocialProof.configure = configure;
+
+export const HyamPrismicSliceSocialProof = withConfigure<
+HyamPrismicSliceSocialProofProps,
+HyamPrismicSliceSocialProofStyles
+>({
+  componentName: "HyamPrismicSliceSocialProof",
+  Component: _HyamPrismicSliceSocialProof,
+  moduleStyles,
+});

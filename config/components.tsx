@@ -192,4 +192,7 @@ export const componentsConfig: ComponentsConfig =
         </div>
       ),
     },
+    HyamPrismicSliceSocialProof: {
+      styles: {},
+    },
   };
