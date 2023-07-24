@@ -5,6 +5,7 @@ import {
   // animationProps as moduleAnimationProps,
   HyamPrismicSliceImageGalleryStyles,
 } from "./styles";
+import { PrismicNextImage } from "@prismicio/next";
 
 export type HyamPrismicSliceImageGalleryProps = {
   slice: ImageGallerySlice;
@@ -22,7 +23,17 @@ const _HyamPrismicSliceImageGallery = (
 
   return (
     <div className={styles.container}>
-      ImageGallery
+    <div className={styles.gallery}>
+{
+  slice.items.map(({image})=>{
+    return(<>
+    <div className={styles.image_container}>
+      <PrismicNextImage field={image} className={styles.image}/>
+    </div>
+    </>)
+  })
+}
+    </div>
     </div>
   );
 };
