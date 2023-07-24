@@ -64,6 +64,9 @@
             },
             "horizontal_divider": {
               "type": "SharedSlice"
+            },
+            "animated_video_hero": {
+              "type": "SharedSlice"
             }
           }
         }

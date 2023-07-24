@@ -574,7 +574,7 @@ interface HomePageDocumentData {
  * Slice for *Home Page → Slice Zone*
  *
  */
-type HomePageDocumentDataSlicesSlice = LogoSliderSlice | RichTextSlice | HeroBackgroundMediaSlice | SocialProofSlice | SuccessStoriesSlice | TestimonialsSlice | ShowcaseSlice | JobsOverviewSlice | HeroSplitSlice | HeroSimpleSlice | ContentSlice | FaqsSlice | FeaturesSlice | CallToActionSlice | BlogPostOverviewSlice | HorizontalDividerSlice;
+type HomePageDocumentDataSlicesSlice = LogoSliderSlice | RichTextSlice | HeroBackgroundMediaSlice | SocialProofSlice | SuccessStoriesSlice | TestimonialsSlice | ShowcaseSlice | JobsOverviewSlice | HeroSplitSlice | HeroSimpleSlice | ContentSlice | FaqsSlice | FeaturesSlice | CallToActionSlice | BlogPostOverviewSlice | HorizontalDividerSlice | AnimatedVideoHeroSlice;
 /**
  * Home Page document from Prismic
  *
