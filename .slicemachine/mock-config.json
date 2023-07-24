@@ -194,6 +194,11 @@
       "default": {
         "primary": {}
       }
+    },
+    "ImageGallery": {
+      "default": {
+        "primary": {}
+      }
     }
   },
   "_cts": {

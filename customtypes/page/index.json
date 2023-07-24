@@ -80,6 +80,9 @@
             },
             "horizontal_divider": {
               "type": "SharedSlice"
+            },
+            "image_gallery": {
+              "type": "SharedSlice"
             }
           }
         }
