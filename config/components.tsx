@@ -193,6 +193,12 @@ export const componentsConfig: ComponentsConfig =
       ),
     },
     HyamPrismicSliceSocialProof: {
-      styles: {},
+      styles: {
+        item_icon: "hidden",
+        item_container:
+          "rounded-2xl md:col-span-3 xl:col-span-4 xl:px-8 mt-6 py-8 xl:py-14",
+        item_headline: "hyam-text-h5",
+        item_subheadline: "hyam-text-h4",
+      },
     },
   };
