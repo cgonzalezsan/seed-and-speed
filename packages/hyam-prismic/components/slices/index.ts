@@ -40,3 +40,5 @@ export * from "./HyamPrismicSliceIubendaDocument";
 export * from "./HyamPrismicSliceContact";
 export * from "./HyamPrismicSliceHorizontalDivider";
 
+export * from "./HyamPrismicSliceImageGallery";
+

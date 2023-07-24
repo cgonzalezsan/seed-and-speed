@@ -5,7 +5,7 @@
     "primary": {
       "eyebrow_headline": {
         "__TYPE__": "FieldContent",
-        "value": "cover",
+        "value": "officer",
         "type": "Text"
       },
       "headline": {
@@ -14,7 +14,7 @@
           {
             "type": "heading2",
             "content": {
-              "text": "Discussion"
+              "text": "Public"
             }
           }
         ]
@@ -25,14 +25,14 @@
           {
             "type": "heading5",
             "content": {
-              "text": "Pretty"
+              "text": "Function"
             }
           }
         ]
       },
       "button_label": {
         "__TYPE__": "FieldContent",
-        "value": "electric",
+        "value": "theory",
         "type": "Text"
       },
       "button_link": {
@@ -44,7 +44,7 @@
       },
       "button_style": {
         "__TYPE__": "FieldContent",
-        "value": "Contained Button",
+        "value": "Text Button",
         "type": "Select"
       }
     },
