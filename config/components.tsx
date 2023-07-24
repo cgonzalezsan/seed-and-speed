@@ -196,9 +196,9 @@ export const componentsConfig: ComponentsConfig =
       styles: {
         item_icon: "hidden",
         item_container:
-          "rounded-2xl md:col-span-3 xl:col-span-4 xl:px-8 mt-6 py-8 xl:py-14",
-        item_headline: "hyam-text-h5",
-        item_subheadline: "hyam-text-h4",
+          "rounded-2xl  sm:col-span-1 md:col-span-3 lg:col-span-3 xl:col-span-4 xl:px-8 mt-2 py-4 px-6 md:mt-6 md:py-8 xl:py-14",
+        item_headline: "hyam-text-h5 mb-1",
+        item_subheadline: "hyam-text-h4 mb-6",
       },
     },
   };
