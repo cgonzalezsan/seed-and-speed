@@ -18,7 +18,7 @@ export const styles = {
   ),
   content_flex_center: cn(
     content_flex,
-    "xl:col-start-4 text-center items-center",
+    "xl:col-start-3 text-center items-center",
   ),
 
   headline: "hyam-text-h1 text-black mb-4",

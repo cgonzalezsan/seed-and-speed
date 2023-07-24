@@ -76,7 +76,9 @@ export const HyamPrismicSliceCallToAction = (
           {slice.primary.button_label}
         </HyamPrismicButton>
       </div>
+    <div className={"text-center mt-6"}>
       {slice.primary.email}
+    </div>  
     </div>
   );
 };
