@@ -62,7 +62,7 @@
             "blog_post_overview": {
               "type": "SharedSlice"
             },
-            "animated_video_hero": {
+            "horizontal_divider": {
               "type": "SharedSlice"
             }
           }

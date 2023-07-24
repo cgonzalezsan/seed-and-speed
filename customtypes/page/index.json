@@ -77,6 +77,9 @@
             },
             "contact": {
               "type": "SharedSlice"
+            },
+            "horizontal_divider": {
+              "type": "SharedSlice"
             }
           }
         }

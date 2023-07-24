@@ -189,6 +189,11 @@
       "default": {
         "primary": {}
       }
+    },
+    "HorizontalDivider": {
+      "default": {
+        "primary": {}
+      }
     }
   },
   "_cts": {

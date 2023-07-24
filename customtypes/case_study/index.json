@@ -54,6 +54,9 @@
             },
             "social_proof": {
               "type": "SharedSlice"
+            },
+            "horizontal_divider": {
+              "type": "SharedSlice"
             }
           }
         }

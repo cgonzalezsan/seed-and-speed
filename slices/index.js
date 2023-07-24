@@ -14,6 +14,7 @@ import FormLink from './FormLink';
 import HeroBackgroundMedia from './HeroBackgroundMedia';
 import HeroSimple from './HeroSimple';
 import HeroSplit from './HeroSplit';
+import HorizontalDivider from './HorizontalDivider';
 import IFrame from './IFrame';
 import Image from './Image';
 import IubendaDocument from './IubendaDocument';
@@ -40,6 +41,7 @@ export {
 	HeroBackgroundMedia,
 	HeroSimple,
 	HeroSplit,
+	HorizontalDivider,
 	IFrame,
 	Image,
 	IubendaDocument,
@@ -67,6 +69,7 @@ export const components = {
 	hero_background_media: HeroBackgroundMedia,
 	hero_simple: HeroSimple,
 	hero_split: HeroSplit,
+	horizontal_divider: HorizontalDivider,
 	i_frame: IFrame,
 	image: Image,
 	iubenda_document: IubendaDocument,
