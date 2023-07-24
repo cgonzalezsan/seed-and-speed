@@ -76,6 +76,7 @@ export const HyamPrismicSliceCallToAction = (
           {slice.primary.button_label}
         </HyamPrismicButton>
       </div>
+      {slice.primary.email}
     </div>
   );
 };

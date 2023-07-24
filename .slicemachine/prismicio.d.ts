@@ -1291,6 +1291,16 @@ interface CallToActionSliceDefaultPrimary {
      *
      */
     button_style: prismicT.SelectField<"Contained Button" | "Outline Button" | "Text Button">;
+    /**
+     * Email field in *CallToAction → Primary*
+     *
+     * - **Field Type**: Text
+     * - **Placeholder**: *None*
+     * - **API ID Path**: call_to_action.primary.email
+     * - **Documentation**: https://prismic.io/docs/core-concepts/key-text
+     *
+     */
+    email: prismicT.KeyTextField;
 }
 /**
  * Default variation for CallToAction Slice

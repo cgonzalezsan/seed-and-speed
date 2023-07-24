@@ -46,6 +46,11 @@
         "__TYPE__": "FieldContent",
         "value": "Contained Button",
         "type": "Select"
+      },
+      "email": {
+        "__TYPE__": "FieldContent",
+        "value": "flower",
+        "type": "Text"
       }
     },
     "items": [
