@@ -218,4 +218,20 @@ export const componentsConfig: ComponentsConfig =
         item_subheadline: "hyam-text-h4 mb-6",
       },
     },
+    HyamPrismicSliceContent: {
+      styles: {
+        container: "",
+        info_right:
+          "col-start-6 xl:col-start-7",
+
+        image_right:
+          "col-start-2 xl:col-start-2 col-span-4 xl:col-span-4 aspect-hyam-43",
+      },
+    },
+    HyamPrismicSliceHorizontalDivider: {
+      styles: {
+        divider:
+          "border-[1px] border-hyam-light-grey",
+      },
+    },
   };
