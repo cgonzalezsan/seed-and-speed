@@ -44,7 +44,7 @@ export const styles = {
     "mr-2",
     "md:mr-6",
   ),
-
+  button_container: "flex justify-center mb-10",
   logo_container_sliding: cn("flex")
 };
 

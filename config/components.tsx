@@ -84,6 +84,7 @@ export const componentsConfig: ComponentsConfig =
           "hover:border-hyam-white hover:bg-hyam-black hover:text-hyam-primary-600",
         ),
       },
+
       textColorContained: "black",
       rightIcon: (
         <div>

@@ -9,6 +9,7 @@ import {
   HyamPrismicLink,
   HyamPrismicHeadlines,
   HyamPrismicHeadlinesStyles,
+  HyamPrismicButton,
 } from "hyam-prismic/components";
 import { withConfigure } from "hyam-core/utils/withConfigure";
 
@@ -113,16 +114,24 @@ const LogosContainerSliding = ({
 const _HyamPrismicSliceLogoSlider = (props: HyamPrismicSliceLogoSliderProps) => {
   const { slice } = props;
   const styles = props.styles as HyamPrismicSliceLogoSliderStyles;
-
+console.log("___ logo",slice)
   return (
     <div className={styles.container}>
       <HyamPrismicHeadlines slice={slice} styles={props?.headlinesStyles} />
+     <div className={styles.button_container}>
+     {slice.primary.button_label && (
+         <HyamPrismicButton field={slice.primary.button_link}>
+          {slice.primary.button_label}
+        </HyamPrismicButton>)
+     }
+     </div>
       {slice.primary.layout === "Sliding" ? (
         <LogosContainerSliding {...props} styles={styles} />
       ) : null}
       {slice.primary.layout === "Full Grid" ? (
         <LogosContainerFullGrid {...props} styles={styles} />
       ) : null}
+   
     </div>
   );
 };

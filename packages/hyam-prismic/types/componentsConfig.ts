@@ -9,7 +9,8 @@ import {
   HyamPrismicHeadlinesProps,
   HyamPrismicSliceSocialProofProps,
   HyamPrismicSliceContentProps,
-  HyamPrismicSliceHorizontalDividerProps  
+  HyamPrismicSliceHorizontalDividerProps,
+  HyamPrismicSliceCallToActionProps,
 } from "hyam-prismic/components";
 
 import { HyamLayoutProps } from "hyam-core/components";
@@ -23,9 +24,11 @@ export type ComponentsConfig = {
   HyamPrismicDocumentNavBar_Drawer?: Partial<HyamPrismicDocumentNavBar_DrawerProps>;
   HyamPrismicLangSwitchRow?: Partial<HyamPrismicLangSwitchRowProps>;
   HyamPrismicHeadlines?: Partial<HyamPrismicHeadlinesProps>;
-  HyamPrismicSliceSocialProof?: Partial<HyamPrismicSliceSocialProofProps>; 
+  HyamPrismicSliceSocialProof?: Partial<HyamPrismicSliceSocialProofProps>;
   HyamPrismicSliceContent?: Partial<HyamPrismicSliceContentProps>;
   HyamPrismicSliceHorizontalDivider?: Partial<HyamPrismicSliceHorizontalDividerProps>;
+  HyamPrismicSliceCallToAction?: Partial<HyamPrismicSliceCallToActionProps>;
+
   // hyam-prismic/elements
   HyamPrismicButton?: Partial<HyamPrismicButtonProps>;
 

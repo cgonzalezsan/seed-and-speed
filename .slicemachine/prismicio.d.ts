@@ -3185,6 +3185,26 @@ interface LogoSliderSliceDefaultPrimary {
      *
      */
     layout: prismicT.SelectField<"Full Grid" | "Sliding">;
+    /**
+     * Button Label field in *LogoSlider → Primary*
+     *
+     * - **Field Type**: Text
+     * - **Placeholder**: *None*
+     * - **API ID Path**: logo_slider.primary.button_label
+     * - **Documentation**: https://prismic.io/docs/core-concepts/key-text
+     *
+     */
+    button_label: prismicT.KeyTextField;
+    /**
+     * Button Link field in *LogoSlider → Primary*
+     *
+     * - **Field Type**: Link
+     * - **Placeholder**: *None*
+     * - **API ID Path**: logo_slider.primary.button_link
+     * - **Documentation**: https://prismic.io/docs/core-concepts/link-content-relationship
+     *
+     */
+    button_link: prismicT.LinkField;
 }
 /**
  * Item in LogoSlider → Items
