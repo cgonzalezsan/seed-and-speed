@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, ComponentType } from "react";
 import { motion } from "framer-motion";
 import _ from "lodash";
 import { PrismicNextImage } from "@prismicio/next";
@@ -9,8 +9,12 @@ import {
   HyamPrismicDocumentNavBar_DrawerStyles,
 } from "./styles";
 import { useEventListener } from "hyam-core/utils/eventTarget";
-import HamburgerClose from "hyam-core/svg/hamburger-close-24px.svg";
-import { HyamPrismicLink, HyamPrismicLangSwitchRow } from "hyam-prismic/components";
+import _CloseIcon from "hyam-core/svg/hamburger-close-24px.svg";
+import {
+  HyamPrismicLink,
+  HyamPrismicLangSwitchRow,
+  HyamPrismicButton,
+} from "hyam-prismic/components";
 import { lock, unlock } from "hyam-core/utils/bodyScrollLock";
 import { withConfigure } from "hyam-core/utils/withConfigure";
 
@@ -18,11 +22,13 @@ export type HyamPrismicDocumentNavBar_DrawerProps = {
   document: NavBarDocument;
   styles?: Partial<HyamPrismicDocumentNavBar_DrawerStyles>;
   stylesReplace?: Partial<HyamPrismicDocumentNavBar_DrawerStyles>;
+  CloseIcon?: ComponentType;
 };
 
 const _HyamPrismicDocumentNavBar_Drawer = (
   props: HyamPrismicDocumentNavBar_DrawerProps,
 ) => {
+  const { CloseIcon = _CloseIcon } = props;
   const data = props.document.data;
   const styles = props.styles as HyamPrismicDocumentNavBar_DrawerStyles;
 
@@ -73,7 +79,7 @@ const _HyamPrismicDocumentNavBar_Drawer = (
               field={data.logo}
             />
           </HyamPrismicLink>
-          <HamburgerClose className={styles.close_icon} onClick={setShowFalse} />
+          <CloseIcon className={styles.close_icon} onClick={setShowFalse} />
         </div>
 
         <div className={styles.items_container}>
@@ -87,9 +93,13 @@ const _HyamPrismicDocumentNavBar_Drawer = (
           {hasButtons && (
             <div className={styles.middle_items_container}>
               {_.map(data.buttons, ({ button_link, button_label }, i) => (
-                <HyamPrismicLink className={styles.link} key={i} field={button_link}>
+                <HyamPrismicButton
+                  styles={{ container: styles.button }}
+                  key={i}
+                  field={button_link}
+                >
                   {button_label}
-                </HyamPrismicLink>
+                </HyamPrismicButton>
               ))}
             </div>
           )}

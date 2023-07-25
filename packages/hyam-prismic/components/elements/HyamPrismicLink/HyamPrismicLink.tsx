@@ -8,9 +8,11 @@ export const HyamPrismicLink = (props: PrismicLinkProps) => {
 
   const phoneNumber = fieldUrl.match(/https...(\+[0-9]+)/)?.[1];
 
+  const styles_container_link = cn(styles.container_link, props?.className);
+
   if (phoneNumber) {
     return (
-      <a className={props?.className} href={`tel:${phoneNumber}`}>
+      <a className={styles_container_link} href={`tel:${phoneNumber}`}>
         {props.children}
       </a>
     );
@@ -20,14 +22,14 @@ export const HyamPrismicLink = (props: PrismicLinkProps) => {
   // rendering a non-link div.
   if (!fieldUrl) {
     return (
-      <div onClick={propsAny?.onClick} className={props?.className}>
+      <div onClick={propsAny?.onClick} className={styles_container_link}>
         {props.children}
       </div>
     );
   }
 
   return (
-    <PrismicLink className={cn(styles.container_link, props?.className)} href={fieldUrl}>
+    <PrismicLink className={styles_container_link} href={fieldUrl}>
       {props.children}
     </PrismicLink>
   );

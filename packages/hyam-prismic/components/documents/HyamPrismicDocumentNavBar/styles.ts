@@ -21,14 +21,13 @@ export const styles = {
   logo: "mr-20 xl:h-6 h-4 w-auto",
 
   links_container: cn(
-    "flex",
     "flex-none",
     "hidden xl:flex",
     "gap-8",
   ),
 
   buttons_container: cn(
-    "hidden md:flex",
+    "hidden xl:flex",
     "flex grow justify-end",
     "gap-8 md:gap-4 xl:gap-6",
     "items-center",
@@ -55,6 +54,7 @@ export const styles = {
   link_active: "underline",
 
   button: "ml-2 xl:ml-0",
+  button_home_page: "",
 };
 
 export type HyamPrismicDocumentNavBarStyle =

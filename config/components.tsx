@@ -1,9 +1,72 @@
 import cn from "classnames";
 import { ComponentsConfig } from "hyam-prismic/types/componentsConfig";
 import Hamburger from "src/svg/hamburger-36px.svg";
+import HamburgerClose from "src/svg/hamburger-close-36px.svg";
 
 export const componentsConfig: ComponentsConfig =
   {
+    HyamPrismicDocumentNavBar_Drawer: {
+      styles: {
+        top_container:
+          "justify-end border-none",
+        top_items_container: cn(
+          "border-none",
+          "pb-0",
+          "gap-y-10",
+          "items-center",
+        ),
+        middle_items_container: cn(
+          "py-10",
+          "border-none",
+          "items-center",
+        ),
+        bottom_items_container:
+          "items-center p-0",
+        link: "text-hyam-black hyam-text-h5 uppercase font-medium",
+        logo_container: "hidden",
+        close_icon: "p-0 h-9 w-9",
+      },
+      CloseIcon: HamburgerClose,
+    },
+
+    HyamPrismicDocumentNavBar: {
+      stylesReplace: {
+        container: cn(
+          "flex",
+          "w-full",
+          "px-2 xl:px-6",
+          "fixed top-0 z-20",
+          "items-center",
+          "justify-between",
+          "drop-shadow-none xl:drop-shadow-xl",
+          "bg-hyam-beige",
+        ),
+        logo: cn("h-[29px] w-[152px]"),
+      },
+      styles: {
+        logo_container: "flex flex-1 mr-auto",
+        buttons_container: cn(
+          "hidden xl:flex",
+          "flex-1",
+          "ml-auto",
+          "flex-row-reverse",
+          "justify-start",
+          "!gap-9",
+        ),
+        hamburger_sm: "right-2",
+
+        link: "text-hyam-black uppercase font-medium",
+        // TODO there's an issue with mergeStyles or twMerge. Classname
+        // "hidden" is removed for the following line:
+        // buttons_container: "grow-0",
+        container_home_page:
+          "!bg-hyam-primary-600",
+        button_home_page: "hidden",
+      },
+      langSwitchUi: "row",
+      Hamburger: Hamburger,
+    },
+
     HyamPrismicSliceTestimonials: {},
 
     HyamLayout: {
@@ -51,67 +114,18 @@ export const componentsConfig: ComponentsConfig =
       ),
     },
 
-    HyamPrismicDocumentNavBar_Drawer: {
-      styles: {
-        top_container:
-          "justify-end border-none",
-        top_items_container: cn(
-          "border-none",
-          "pb-0",
-          "gap-y-10",
-          "items-center",
-        ),
-        middle_items_container: cn(
-          "py-10",
-          "border-none",
-          "items-center",
-        ),
-        bottom_items_container: "items-center",
-        link: "text-hyam-black",
-        logo_container: "hidden",
-      },
-    },
-
-    HyamPrismicDocumentNavBar: {
-      stylesReplace: {
-        container: cn(
-          "w-full",
-          "px-6",
-          "fixed top-0 z-20",
-          "flex",
-          "items-center",
-          "justify-between",
-          "drop-shadow-none xl:drop-shadow-md",
-          "bg-hyam-beige",
-        ),
-        container_home_page:
-          "!bg-hyam-primary-600",
-      },
-      styles: {
-        link: "text-hyam-black uppercase font-medium",
-        // TODO there's an issue with mergeStyles or twMerge. Classname
-        // "hidden" is removed for the following line:
-        // buttons_container: "grow-0",
-        buttons_container:
-          "grow-0 hidden md:flex",
-
-        logo: cn("h-[28.5px] w-[151px]"),
-      },
-      langSwitchUi: "row",
-      Hamburger: Hamburger,
-    },
-
     HyamPrismicLangSwitchRow: {
       styles: {
         button_label: cn(
           "hyam-text-body-normal text-hyam-black",
           "text-center leading-[28px]",
+          "h-[30px] w-[30px]",
         ),
         button_label_selected: cn(
           "no-underline",
           "rounded-full",
           "border border-hyam-black",
-          "h-[30px] w-[30px]",
+          "-translate-y-[1px]",
         ),
       },
       stylesReplace: {

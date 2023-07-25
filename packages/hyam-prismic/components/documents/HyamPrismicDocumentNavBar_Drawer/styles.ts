@@ -21,6 +21,8 @@ export const styles = {
   ),
 
   close_icon: cn(
+    "absolute",
+    "right-2",
     "cursor-pointer",
     "p-2",
     "h-10 w-10",
@@ -50,6 +52,8 @@ export const styles = {
     "text-hyam-primary-600",
     "hover:text-hyam-primary-800",
   ),
+
+  button: "",
 };
 
 export type HyamPrismicDocumentNavBar_DrawerStyles =

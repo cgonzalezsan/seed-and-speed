@@ -12,37 +12,13 @@ import {
   HyamPrismicHeadlinesStyles,
 } from "hyam-prismic/components";
 import { twMerge } from "hyam-core/utils/tailwindMerge";
+import { withConfigure } from "hyam-core/utils/withConfigure";
+
 
 export type HyamPrismicSliceContentProps = {
   slice: ContentSlice;
   styles?: Partial<HyamPrismicSliceContentStyles>;
   stylesReplace?: Partial<HyamPrismicSliceContentStyles>;
-};
-
-type Defaults = {
-  headlinesStyles?: Partial<HyamPrismicHeadlinesStyles>;
-};
-type ConfigureProps = {
-  styles?: Partial<HyamPrismicSliceContentStyles>;
-  stylesReplace?: Partial<HyamPrismicSliceContentStyles>;
-  defaults?: Defaults;
-};
-const config = {
-  styles: moduleStyles,
-  defaults: {} as Defaults,
-};
-const configure = ({
-  styles = {},
-  stylesReplace = {},
-  defaults = {},
-}: ConfigureProps) => {
-  config.styles = mergeStyles(
-    moduleStyles,
-    styles,
-    stylesReplace,
-    "HyamPrismicSliceContent",
-  );
-  config.defaults = { ...config.defaults, ...defaults };
 };
 
 type ContentSplitImageProps = {
@@ -52,7 +28,7 @@ type ContentSplitImageProps = {
 };
 
 const ContentSplitImage = (props: ContentSplitImageProps) => {
-  const { styles, slice, headlinesStyles = config.defaults.headlinesStyles } = props;
+  const { styles, slice, headlinesStyles } = props;
   const layout = slice.primary.layout || "Left";
 
   const styles_image = {
@@ -95,7 +71,7 @@ type ContentCroppedImageProps = {
 };
 
 const ContentCroppedImage = (props: ContentCroppedImageProps) => {
-  const { styles, slice, headlinesStyles = config.defaults.headlinesStyles } = props;
+  const { styles, slice, headlinesStyles  } = props;
 
   // I couldn't figure out how to do the height for this kind of image using a
   // regular <img> tag
@@ -146,19 +122,11 @@ const ContentCroppedImage = (props: ContentCroppedImageProps) => {
   );
 };
 
-export const HyamPrismicSliceContent = ({
+export const _HyamPrismicSliceContent = ({
   slice,
-  styles: propsStyles = {},
-  stylesReplace: propsStylesReplace = {},
   ...props
 }: HyamPrismicSliceContentProps) => {
-  const styles = mergeStyles(
-    config.styles,
-    propsStyles,
-    propsStylesReplace,
-    "HyamPrismicSliceContent",
-  );
-
+  const styles = props.styles as HyamPrismicSliceContentStyles;
   if (slice.variation === "split_with_image") {
     return (
       <ContentSplitImage
@@ -178,4 +146,12 @@ export const HyamPrismicSliceContent = ({
   );
 };
 
-HyamPrismicSliceContent.configure = configure;
+
+export const HyamPrismicSliceContent = withConfigure<
+HyamPrismicSliceContentProps,
+HyamPrismicSliceContentStyles
+>({
+  componentName: "HyamPrismicSliceContent",
+  Component: _HyamPrismicSliceContent,
+  moduleStyles,
+});
