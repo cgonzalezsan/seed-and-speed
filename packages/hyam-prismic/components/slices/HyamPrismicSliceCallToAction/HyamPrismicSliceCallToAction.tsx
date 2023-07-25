@@ -1,86 +1,47 @@
 import { CallToActionSlice } from ".slicemachine/prismicio";
 import { styles as moduleStyles, HyamPrismicSliceCallToActionStyles } from "./styles";
-import { mergeStyles } from "hyam-core/utils";
-import {
-  HyamPrismicHeadlines,
-  HyamPrismicButton,
-  HyamPrismicHeadlinesStyles,
-} from "hyam-prismic/components";
-
-type Defaults = {
-  headlinesLayout?: "Left" | "Center8Columns";
-  headlinesStyles?: Partial<HyamPrismicHeadlinesStyles>;
-};
-type ConfigureProps = {
-  styles?: Partial<HyamPrismicSliceCallToActionStyles>;
-  stylesReplace?: Partial<HyamPrismicSliceCallToActionStyles>;
-  defaults?: Defaults;
-};
-const config = {
-  styles: moduleStyles,
-  defaults: {
-    headlinesLayout: "Center8Columns",
-    headlinesStyles: {},
-  } as Defaults,
-};
-const configure = ({
-  styles = {},
-  stylesReplace = {},
-  defaults = {},
-}: ConfigureProps) => {
-  config.styles = mergeStyles(
-    moduleStyles,
-    styles,
-    stylesReplace,
-    "HyamPrismicSliceCallToAction",
-  );
-  config.defaults = { ...config.defaults, ...defaults };
-};
+import { HyamPrismicHeadlines, HyamPrismicButton } from "hyam-prismic/components";
+import { withConfigure } from "hyam-core/utils/withConfigure";
 
 export type HyamPrismicSliceCallToActionProps = {
   slice: CallToActionSlice;
   styles?: Partial<HyamPrismicSliceCallToActionStyles>;
   stylesReplace?: Partial<HyamPrismicSliceCallToActionStyles>;
-  headlinesStyles?: Partial<HyamPrismicHeadlinesStyles>;
   headlinesLayout?: "Left" | "Center8Columns";
 };
 
-export const HyamPrismicSliceCallToAction = (
-  props: HyamPrismicSliceCallToActionProps,
-) => {
-  const {
-    styles: propsStyles = {},
-    slice,
-    stylesReplace: propsStylesReplace = {},
-    headlinesStyles = config.defaults.headlinesStyles || {},
-    headlinesLayout = config.defaults.headlinesLayout,
-  } = props;
-  const styles = mergeStyles(
-    config.styles,
-    propsStyles,
-    propsStylesReplace,
-    "HyamPrismicSliceCallToAction",
-  );
+const _HyamPrismicSliceCallToAction = (props: HyamPrismicSliceCallToActionProps) => {
+  const { slice, headlinesLayout } = props;
+  const styles = props.styles as HyamPrismicSliceCallToActionStyles;
 
   return (
     <div className={styles.container}>
       <HyamPrismicHeadlines
         layout={headlinesLayout}
         slice={slice}
-        styles={mergeStyles(headlinesStyles, {
+        styles={{
           subheadline: styles.subheadline,
-        })}
+          headline_center: styles.headline,
+
+          // NOTE: if we want to also customize headline_left, etc.
+          // headline_left: styles.headline,
+        }}
       />
       <div className={styles.button_container}>
         <HyamPrismicButton field={slice.primary.button_link}>
           {slice.primary.button_label}
         </HyamPrismicButton>
       </div>
-    <div className={styles.email}>
-      {slice.primary.email}
-    </div>  
+      <div className={styles.email}>{slice.primary.email}</div>
     </div>
   );
 };
 
-HyamPrismicSliceCallToAction.configure = configure;
+export const HyamPrismicSliceCallToAction = withConfigure<
+  HyamPrismicSliceCallToActionProps,
+  HyamPrismicSliceCallToActionStyles
+>({
+  componentName: "HyamPrismicSliceCallToAction",
+  Component: _HyamPrismicSliceCallToAction,
+  moduleStyles,
+});
