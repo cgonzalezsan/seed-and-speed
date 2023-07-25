@@ -33,7 +33,7 @@
             "label": "Subheadline",
             "placeholder": "",
             "allowTargetBlank": true,
-            "multi": "strong,em,hyperlink,heading5"
+            "multi": "heading5,strong,em,hyperlink,paragraph"
           }
         },
         "button_label": {
