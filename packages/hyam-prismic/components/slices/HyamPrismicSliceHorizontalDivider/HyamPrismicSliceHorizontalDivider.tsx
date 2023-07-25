@@ -22,7 +22,7 @@ const _HyamPrismicSliceHorizontalDivider = (
 
   return (
     <div className={styles.container}>
-      HorizontalDivider
+      <hr className={styles.divider}/>
     </div>
   );
 };

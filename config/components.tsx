@@ -214,4 +214,10 @@ export const componentsConfig: ComponentsConfig =
           "col-start-2 xl:col-start-2 col-span-4 xl:col-span-4 aspect-hyam-43",
       },
     },
+    HyamPrismicSliceHorizontalDivider: {
+      styles: {
+        divider:
+          "border-[1px] border-hyam-light-grey",
+      },
+    },
   };
