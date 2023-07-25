@@ -209,6 +209,7 @@ export const componentsConfig: ComponentsConfig =
         container: "",
         info_right:
           "col-start-6 xl:col-start-7",
+
         image_right:
           "col-start-2 xl:col-start-2 col-span-4 xl:col-span-4 aspect-hyam-43",
       },
