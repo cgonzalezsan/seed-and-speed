@@ -5,6 +5,12 @@ import HamburgerClose from "src/svg/hamburger-close-36px.svg";
 
 export const componentsConfig: ComponentsConfig =
   {
+    HyamPrismicSliceCallToAction: {
+      styles: {
+        headline:
+          "hyam-text-body font-medium uppercase",
+      },
+    },
     HyamPrismicDocumentNavBar_Drawer: {
       styles: {
         top_container:
