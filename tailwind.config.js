@@ -90,6 +90,9 @@ module.exports = {
         "hyam-43": "4 / 3",
         "hyam-11": "1 / 1",
       },
+      dropShadow: {
+        xl: "0 20px 20px rgba(0, 0, 0, 0.04)",
+      },
 
       // TODO not working, maybe don't need it, can use css variables instead
       //      It will be nice to define the layout's padding-x and related values here.
