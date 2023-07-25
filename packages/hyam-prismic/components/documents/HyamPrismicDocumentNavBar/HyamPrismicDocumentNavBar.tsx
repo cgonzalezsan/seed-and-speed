@@ -81,12 +81,15 @@ const _HyamPrismicDocumentNavBar = (props: HyamPrismicDocumentNavBarProps) => {
     });
   }, [routeStatusAction, showBar]);
 
+  // add *_home_page class names so we can target them differently when we're on the home page
+  const styles_button = cn(styles.button, { [styles.button_home_page]: isHomePage });
+  const styles_container = cn(styles.container, {
+    [styles.container_home_page]: isHomePage,
+  });
+
   return (
     <>
-      <motion.div
-        className={cn(styles.container, { [styles.container_home_page]: isHomePage })}
-        {...animationsContainer}
-      >
+      <motion.div className={styles_container} {...animationsContainer}>
         <div className={styles.logo_container}>
           <HyamPrismicLink href="/">
             <PrismicNextImage
@@ -130,16 +133,16 @@ const _HyamPrismicDocumentNavBar = (props: HyamPrismicDocumentNavBarProps) => {
               field={button_link}
               variant={button_style}
               variantTextShowArrow={false}
-              styles={{ container: styles.button }}
+              styles={{ container: styles_button }}
             >
               {button_label}
             </HyamPrismicButton>
           ))}
-          <HamburgerOpen
-            className={styles.hamburger_md}
-            onClick={() => dispatchEvent({ name: "show_nav_bar_drawer" })}
-          />
         </div>
+        <Hamburger
+          className={styles.hamburger_md}
+          onClick={() => dispatchEvent({ name: "show_nav_bar_drawer" })}
+        />
       </motion.div>
       <HyamPrismicDocumentNavBar_Drawer document={props.document} />
     </>

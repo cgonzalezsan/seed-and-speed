@@ -1,12 +1,11 @@
 import cn from "classnames";
 
 export const styles = {
-  container: "flex",
+  container: "flex gap-2",
 
   button_label: cn(
     "text-hyam-primary-600",
     "hyam-text-body",
-    "mr-6",
     "cursor-pointer",
     "select-none",
   ),
