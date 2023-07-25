@@ -207,17 +207,16 @@ export const componentsConfig: ComponentsConfig =
     HyamPrismicSliceContent: {
       styles: {
         container: "",
-        info_right:
-          "col-start-6 xl:col-start-7",
-
+        info_right: "xl:col-start-7",
+        subheadline: "md:col-span-5",
         image_right:
-          "col-start-2 xl:col-start-2 col-span-4 xl:col-span-4 aspect-hyam-43",
+          " xl:col-start-2 col-span-4 xl:col-span-4 aspect-hyam-43",
       },
     },
     HyamPrismicSliceHorizontalDivider: {
       styles: {
         divider:
-          "border-[1px] border-hyam-light-grey",
+          "hidden md:block border-[1px] border-hyam-light-grey",
       },
     },
   };
