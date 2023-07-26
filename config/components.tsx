@@ -240,6 +240,14 @@ export const componentsConfig: ComponentsConfig =
           "lg:col-span-2 xl:col-span-4",
           "lg:col-start-1 xl:col-start-2",
         ),
+        container_video: "",
+        video: "opacity-25",
+        text_video: cn(
+          "mx-auto",
+          "max-w-4xl xl:max-w-6xl ",
+          "py-4 md:py-8",
+          " px-10  xl:px-0",
+        ),
       },
       headlinesStyles: {
         headlines_container_left:
