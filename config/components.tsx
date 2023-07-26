@@ -249,7 +249,7 @@ export const componentsConfig: ComponentsConfig =
     HyamPrismicSliceHorizontalDivider: {
       styles: {
         divider:
-          "hidden lg:block border-hyam-light-grey py-8 md:py-9 lg:py-10",
+          "hidden lg:block border-hyam-light-grey my-8 md:my-9 lg:my-10",
       },
     },
   };
