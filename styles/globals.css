@@ -5,7 +5,7 @@
 @import "../packages/hyam-core/styles/variables.css";
 @import "../src/styles/variables.css";
 @import "../src/styles/typography.css";
-@import "../packages/hyam-core/styles/layout.css";
+@import "../src/styles/layout.css";
 @import "../packages/hyam-core/styles/grid.css";
 @import "../packages/hyam-core/styles/hyam-w-cols.css";
 @import "../packages/hyam-core/styles/hyam-col-row-gap.css";
