@@ -84,7 +84,7 @@ export const animationVariants: AnimationVariants = {
   y_top_full_hidden: {
     y: "-100%",
     transition: {
-      duration: 0.35,
+      duration: 0.4,
       ease: "easeOut",
     },
   },
@@ -92,7 +92,7 @@ export const animationVariants: AnimationVariants = {
   y_top_full_show: {
     y: 0,
     transition: {
-      duration: 0.35,
+      duration: 0.4,
       ease: "easeOut",
     },
   },
