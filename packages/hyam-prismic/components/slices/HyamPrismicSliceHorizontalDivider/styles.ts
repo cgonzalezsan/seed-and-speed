@@ -1,6 +1,6 @@
 export const styles = {
   container: "",
-  divider: "border-[1px]"
+  divider: "h-[1px]"
 };
 
 export type HyamPrismicSliceHorizontalDividerStyles = typeof styles;
