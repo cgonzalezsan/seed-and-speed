@@ -3,7 +3,7 @@ export const styles = {
   container: "hyam-slice-container hyam-cols",
 
   subheadline: "mb-6 md:mb-6",
-  button: "mb-10 xl:mb-0",
+  button: "mb-0 xl:mb-0",
 
   // layout = "Left" -> info is on left
   info_left: "col-span-6 col-start-1 xl:col-span-5 xl:col-start-1",
@@ -35,6 +35,12 @@ export const styles = {
   image_cropped: "py-10 flex flex-col items-center px-6",
   button_cropped: "",
   all_headlines_cropped: "text-hyam-white",
+
+  //Video variant
+  container_video: "hyam-slice-container hyam-layout-full-width h-fit relative overflow-hidden",
+  text_video: "z-10 relative flex flex-col items-center",
+  video: "absolute inset-0 w-full h-full z-0 object-cover",
+
 };
 
 export type HyamPrismicSliceContentStyles = typeof styles;

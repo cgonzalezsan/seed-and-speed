@@ -2,6 +2,7 @@ import { PrismicNextImage } from "@prismicio/next";
 import {
   ContentSlice,
   ContentSliceSplitWithImage,
+  ContentSliceVideoBackground,
   ContentSliceCroppedImageBackground,
 } from ".slicemachine/prismicio";
 import { styles as moduleStyles, HyamPrismicSliceContentStyles } from "./styles";
@@ -27,6 +28,13 @@ type ContentSplitImageProps = {
   styles: HyamPrismicSliceContentStyles;
   headlinesStyles?: Partial<HyamPrismicHeadlinesStyles>;
 };
+
+type ContentVideoBackgroundProps = {
+  slice: ContentSliceVideoBackground;
+  styles: HyamPrismicSliceContentStyles;
+  headlinesStyles?: Partial<HyamPrismicHeadlinesStyles>;
+};
+
 
 const ContentSplitImage = (props: ContentSplitImageProps) => {
   const { styles, slice, headlinesStyles } = props;
@@ -123,6 +131,38 @@ const ContentCroppedImage = (props: ContentCroppedImageProps) => {
   );
 };
 
+
+const ContentVideoBackground = (props: ContentVideoBackgroundProps) => {
+  const { styles, slice, headlinesStyles } = props;
+  const {video_url}:any = slice.primary
+  return (
+    <div className={styles.container_video}>
+        <video className={styles.video}  muted
+        autoPlay
+        loop
+        src={video_url as string} />
+      <div className={styles.text_video}>
+      <HyamPrismicHeadlines
+          layout="Center8Columns"
+          slice={slice}
+          styles={{
+            ...headlinesStyles,
+            subheadline: twMerge(styles.subheadline, headlinesStyles?.subheadline),
+          }}
+        />
+        <HyamPrismicButton
+          styles={{ container: styles.button }}
+          field={slice.primary.button_link}
+        >
+          {slice.primary.button_label}
+        </HyamPrismicButton>
+      </div>
+    </div>
+  );
+};
+
+
+
 export const _HyamPrismicSliceContent = ({
   slice,
   ...props
@@ -134,6 +174,16 @@ export const _HyamPrismicSliceContent = ({
         {...props}
         styles={styles}
         slice={slice as ContentSliceSplitWithImage}
+      />
+    );
+  }
+
+  if (slice.variation === "videoBackground") {
+    return (
+      <ContentVideoBackground
+        {...props}
+        styles={styles}
+        slice={slice as ContentSliceVideoBackground}
       />
     );
   }
