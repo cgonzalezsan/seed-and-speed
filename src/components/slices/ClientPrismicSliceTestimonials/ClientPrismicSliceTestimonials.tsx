@@ -7,6 +7,9 @@ import {
 } from "./styles";
 import { PrismicNextImage } from "@prismicio/next";
 import { HyamPrismicHeadlines, HyamPrismicRichText } from "hyam-prismic/components";
+import { AnimatePresence, motion } from "framer-motion";
+import { useEffect, useState } from "react";
+import { set } from "lodash";
 
 export type ClientPrismicSliceTestimonialsProps = {
   slice: TestimonialsSlice;
@@ -17,26 +20,49 @@ export type ClientPrismicSliceTestimonialsProps = {
 const _ClientPrismicSliceTestimonials = (props: ClientPrismicSliceTestimonialsProps) => {
   const { slice } = props;
   const styles = props.styles as ClientPrismicSliceTestimonialsStyles;
+  const [state, setState] = useState(0);
 
-  console.log("___ ClientPrismicSliceTestimonials", slice);
+  const changeTestimonial = () => {
+    setState((s) => (s + 1) % slice.items.length);
+  };
+
+  useEffect(() => {
+    const timer = setInterval(changeTestimonial, 10000); // Change testimonial every 5 seconds
+    return () => clearInterval(timer);
+  }, []);
 
   return (
     <div className={styles.container}>
-      <div className={styles.content}>
-        <div className={styles.text_container}>
-          <HyamPrismicRichText
-            field={slice.items[0].quote}
-            styles={{ all: styles.quote }}
-          />
-          <div className={styles.info_container}>
-            <p className={styles.name}>{slice.items[0].name}</p>
-            <p className={styles.role}>{slice.items[0].role}</p>
-          </div>
-        </div>
-        <div className={styles.image_container}>
-          <PrismicNextImage field={slice.items[0].avatar} />
-        </div>
-      </div>
+      <AnimatePresence mode="wait">
+        {slice.items.map((testimonial, i) => {
+          if (i === state) {
+            return (
+              <motion.div
+                key={i}
+                initial={{ x: 50, opacity: 0 }}
+                animate={{ x: 0, opacity: 1 }}
+                exit={{ opacity: 0, x: -50 }}
+                className={styles.content}
+                transition={{ duration: 0.4, ease: "easeOut" }}
+              >
+                <div className={styles.text_container}>
+                  <HyamPrismicRichText
+                    field={testimonial.quote}
+                    styles={{ all: styles.quote }}
+                  />
+                  <div className={styles.info_container}>
+                    <p className={styles.name}>{testimonial.name}</p>
+                    <p className={styles.role}>{testimonial.role}</p>
+                  </div>
+                </div>
+                <div className={styles.image_container}>
+                  <PrismicNextImage field={testimonial.avatar} />
+                </div>
+              </motion.div>
+            );
+          }
+        })}
+      </AnimatePresence>
     </div>
   );
 };
