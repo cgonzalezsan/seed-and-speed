@@ -19,6 +19,7 @@ export type HyamPrismicSliceContentProps = {
   slice: ContentSlice;
   styles?: Partial<HyamPrismicSliceContentStyles>;
   stylesReplace?: Partial<HyamPrismicSliceContentStyles>;
+  headlinesStyles?: Partial<HyamPrismicHeadlinesStyles>;
 };
 
 type ContentSplitImageProps = {

@@ -233,6 +233,9 @@ export const componentsConfig: ComponentsConfig =
         image_right:
           " xl:col-start-2 col-span-4 xl:col-span-4 aspect-hyam-43",
       },
+      headlinesStyles: {
+        headline_container: "bg-black",
+      },
     },
     HyamPrismicSliceHorizontalDivider: {
       styles: {
