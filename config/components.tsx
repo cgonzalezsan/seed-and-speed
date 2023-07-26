@@ -157,7 +157,7 @@ export const componentsConfig: ComponentsConfig =
       },
       styles: {
         container_fullscreen: cn(
-          "!h-auto bg-hyam-black lg:!h-screen",
+          "mb-8 !h-auto bg-hyam-black md:mb-9 lg:mb-10 lg:!h-screen",
         ),
 
         image: cn(
@@ -249,7 +249,7 @@ export const componentsConfig: ComponentsConfig =
     HyamPrismicSliceHorizontalDivider: {
       styles: {
         divider:
-          "hidden lg:block border-hyam-light-grey my-8 md:my-16 lg:my-10",
+          "hidden lg:block border-hyam-light-grey py-8 md:py-9 lg:py-10",
       },
     },
   };

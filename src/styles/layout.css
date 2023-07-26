@@ -74,6 +74,6 @@
 
   /** Container for all slices */
   .hyam-slice-container {
-    @apply py-4 md:py-8 lg:py-10;
+    @apply py-8 md:py-9 lg:py-10;
   }
 }
