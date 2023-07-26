@@ -228,13 +228,22 @@ export const componentsConfig: ComponentsConfig =
     HyamPrismicSliceContent: {
       styles: {
         container: "",
-        info_right: "xl:col-start-7",
+        info_right: cn(
+          "col-span-5",
+          "lg:col-start-4 xl:col-start-7",
+          "lg:order-2 ",
+        ),
         subheadline: "md:col-span-5",
-        image_right:
-          " xl:col-start-2 col-span-4 xl:col-span-4 aspect-hyam-43",
+        image_right: cn(
+          "col-span-4 aspect-hyam-43",
+          "lg:order-1",
+          "lg:col-span-2 xl:col-span-4",
+          "lg:col-start-1 xl:col-start-2",
+        ),
       },
       headlinesStyles: {
-        headline_container: "bg-black",
+        headlines_container_left:
+          "block lg:grid-start-4",
       },
     },
     HyamPrismicSliceHorizontalDivider: {
