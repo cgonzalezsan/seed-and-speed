@@ -229,7 +229,7 @@ export const componentsConfig: ComponentsConfig =
       styles: {
         container: "",
         info_right: cn(
-          "col-span-5",
+          "lx:max-w-full col-span-full max-w-xl",
           "lg:col-start-4 xl:col-start-7",
           "lg:order-2 ",
         ),
