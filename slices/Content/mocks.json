@@ -5,7 +5,7 @@
     "primary": {
       "eyebrow_headline": {
         "__TYPE__": "FieldContent",
-        "value": "little",
+        "value": "coming",
         "type": "Text"
       },
       "headline": {
@@ -14,7 +14,7 @@
           {
             "type": "heading2",
             "content": {
-              "text": "Labor"
+              "text": "Birds"
             }
           }
         ]
@@ -25,38 +25,39 @@
           {
             "type": "paragraph",
             "content": {
-              "text": "Quis sunt enim adipisicing esse laborum nulla. Dolor commodo Lorem quis irure sunt irure ea."
+              "text": "Aute cillum elit dolore quis ea cillum. Enim culpa dolore ullamco adipisicing eiusmod ex velit ea quis deserunt velit dolor amet. Cupidatat laboris cillum consequat qui consectetur anim occaecat occaecat non dolore non consectetur anim consequat incididunt."
             }
           }
         ]
       },
       "button_label": {
         "__TYPE__": "FieldContent",
-        "value": "cry",
+        "value": "knowledge",
         "type": "Text"
       },
       "button_link": {
         "__TYPE__": "LinkContent",
         "value": {
           "__TYPE__": "ExternalLink",
-          "url": "https://prismic.io"
+          "url": "http://twitter.com"
         }
       },
       "button_style": {
         "__TYPE__": "FieldContent",
-        "value": "Contained Button",
+        "value": "Text Button",
         "type": "Select"
       },
       "image": {
+        "__TYPE__": "ImageContent",
         "origin": {
           "id": "main",
-          "url": "https://images.unsplash.com/photo-1525547719571-a2d4ac8945e2",
-          "width": 3648,
-          "height": 4560
+          "url": "https://images.unsplash.com/photo-1545239351-1141bd82e8a6",
+          "width": 3212,
+          "height": 3880
         },
-        "url": "https://images.unsplash.com/photo-1525547719571-a2d4ac8945e2",
-        "width": 3648,
-        "height": 4560,
+        "url": "https://images.unsplash.com/photo-1545239351-1141bd82e8a6",
+        "width": 3212,
+        "height": 3880,
         "edit": {
           "zoom": 1,
           "crop": {
@@ -65,9 +66,6 @@
           },
           "background": "transparent"
         },
-        "credits": null,
-        "alt": null,
-        "__TYPE__": "ImageContent",
         "thumbnails": {}
       },
       "layout": {
@@ -89,7 +87,7 @@
     "primary": {
       "eyebrow_headline": {
         "__TYPE__": "FieldContent",
-        "value": "silk",
+        "value": "any",
         "type": "Text"
       },
       "headline": {
@@ -98,7 +96,7 @@
           {
             "type": "heading2",
             "content": {
-              "text": "Everyone"
+              "text": "Prepare"
             }
           }
         ]
@@ -109,38 +107,39 @@
           {
             "type": "heading5",
             "content": {
-              "text": "Among"
+              "text": "Leaving"
             }
           }
         ]
       },
       "button_label": {
         "__TYPE__": "FieldContent",
-        "value": "make",
+        "value": "telephone",
         "type": "Text"
       },
       "button_link": {
         "__TYPE__": "LinkContent",
         "value": {
           "__TYPE__": "ExternalLink",
-          "url": "http://twitter.com"
+          "url": "https://slicemachine.dev"
         }
       },
       "button_style": {
         "__TYPE__": "FieldContent",
-        "value": "Contained Button",
+        "value": "Outline Button",
         "type": "Select"
       },
       "image": {
+        "__TYPE__": "ImageContent",
         "origin": {
           "id": "main",
-          "url": "https://images.unsplash.com/photo-1589321599763-d66926c29613",
-          "width": 3168,
-          "height": 4752
+          "url": "https://images.unsplash.com/photo-1537498425277-c283d32ef9db",
+          "width": 4380,
+          "height": 2895
         },
-        "url": "https://images.unsplash.com/photo-1589321599763-d66926c29613",
-        "width": 3168,
-        "height": 4752,
+        "url": "https://images.unsplash.com/photo-1537498425277-c283d32ef9db",
+        "width": 4380,
+        "height": 2895,
         "edit": {
           "zoom": 1,
           "crop": {
@@ -149,10 +148,68 @@
           },
           "background": "transparent"
         },
-        "credits": null,
-        "alt": null,
-        "__TYPE__": "ImageContent",
         "thumbnails": {}
+      }
+    },
+    "items": [
+      {
+        "__TYPE__": "GroupItemContent",
+        "value": []
+      }
+    ]
+  },
+  {
+    "__TYPE__": "SharedSliceContent",
+    "variation": "videoBackground",
+    "primary": {
+      "eyebrow_headline": {
+        "__TYPE__": "FieldContent",
+        "value": "force",
+        "type": "Text"
+      },
+      "headline": {
+        "__TYPE__": "StructuredTextContent",
+        "value": [
+          {
+            "type": "heading2",
+            "content": {
+              "text": "Again"
+            }
+          }
+        ]
+      },
+      "subheadline": {
+        "__TYPE__": "StructuredTextContent",
+        "value": [
+          {
+            "type": "heading5",
+            "content": {
+              "text": "Scientific"
+            }
+          }
+        ]
+      },
+      "button_label": {
+        "__TYPE__": "FieldContent",
+        "value": "garden",
+        "type": "Text"
+      },
+      "button_link": {
+        "__TYPE__": "LinkContent",
+        "value": {
+          "__TYPE__": "ExternalLink",
+          "url": "https://prismic.io"
+        }
+      },
+      "button_style": {
+        "__TYPE__": "FieldContent",
+        "value": "Outline Button",
+        "type": "Select"
+      },
+      "video_url": {
+        "__TYPE__": "FieldContent",
+        "value": "organization",
+        "type": "Text"
       }
     },
     "items": [
