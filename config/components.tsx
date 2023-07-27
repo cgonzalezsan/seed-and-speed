@@ -256,7 +256,7 @@ export const componentsConfig: ComponentsConfig =
           "lg:col-start-1 xl:col-start-2",
         ),
         container_video: "",
-        video: "opacity-25",
+        video: "",
         text_video: cn(
           "mx-auto",
           "max-w-4xl xl:max-w-6xl ",
