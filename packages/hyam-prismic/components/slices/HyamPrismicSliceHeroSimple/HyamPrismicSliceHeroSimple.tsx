@@ -53,12 +53,20 @@ export const HyamPrismicSliceHeroSimple = (props: HyamPrismicSliceHeroSimpleProp
     Right: styles.content_flex_right,
     Left: styles.content_flex_left,
     Center: styles.content_flex_center,
+    Full: styles.content_full, 
+  }[layout];
+
+  const styles_container = {
+    Right: styles.container,
+    Left: styles.container,
+    Center: styles.container,
+    Full: styles.container_full, 
   }[layout];
 
   const isLongHeadline = hasLongWord(slice.primary.headline);
 
   return (
-    <div className={styles.container}>
+    <div className={styles_container}>
       <div className={styles_content_flex}>
         <HyamPrismicRichText
           styles={{

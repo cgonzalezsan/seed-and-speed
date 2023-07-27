@@ -7,6 +7,9 @@ export const styles = {
   container: cn(
     "hyam-slice-container hyam-cols",
   ),
+  container_full: cn(
+    "hyam-slice-container",
+  ),
 
   content_flex_left: cn(
     content_flex,
@@ -19,6 +22,10 @@ export const styles = {
   content_flex_center: cn(
     content_flex,
     "xl:col-start-3 text-center items-center",
+  ),
+  content_full: cn(
+    content_flex,
+    "hyam-layout-full-width flex text-center max-w-5xl items-center -translate-x-1/2 ml-0",
   ),
 
   headline: "hyam-text-h1 text-black mb-4",

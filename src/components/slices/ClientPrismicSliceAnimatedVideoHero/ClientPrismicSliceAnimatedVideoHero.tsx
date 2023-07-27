@@ -27,7 +27,7 @@ const _ClientPrismicSliceAnimatedVideoHero = (
   return (
     <div className={styles.container}>
       <video
-        className="absolute inset-0 h-screen w-screen object-cover opacity-10"
+        className="absolute inset-0 h-screen w-screen object-cover"
         muted
         autoPlay
         loop
