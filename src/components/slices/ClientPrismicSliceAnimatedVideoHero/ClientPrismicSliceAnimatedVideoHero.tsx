@@ -91,7 +91,7 @@ const _ClientPrismicSliceAnimatedVideoHero = (
           </h1>
         </div>
       </div>
-      <button className="hyam-text-caption mx-auto block w-fit rounded-full bg-hyam-black px-4  py-2 uppercase text-hyam-primary-600">
+      <button className="hyam-text-caption relative z-10 mx-auto block w-fit rounded-full  bg-hyam-black px-4 py-2 uppercase text-hyam-primary-600">
         Submit pitch deck +
       </button>
     </div>
