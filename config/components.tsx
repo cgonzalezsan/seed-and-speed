@@ -232,7 +232,7 @@ export const componentsConfig: ComponentsConfig =
           "bg-hyam-primary-600",
           "mt-2  rounded-2xl ",
           "py-4 px-6  md:mt-6  md:py-8 xl:px-8 xl:py-14",
-          "sm:col-span-1 md:col-span-3 lg:col-span-3 xl:col-span-4 ",
+          "sm:col-span-1 md:col-span-2 lg:col-span-2 xl:col-span-4 ",
         ),
         item_headline_secondary:
           "hyam-text-h5 mb-6 font-medium",
