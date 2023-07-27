@@ -2827,7 +2827,7 @@ interface HeroSimpleSliceDefaultPrimary {
      * - **Documentation**: https://prismic.io/docs/core-concepts/select
      *
      */
-    layout: prismicT.SelectField<"Left" | "Center" | "Right">;
+    layout: prismicT.SelectField<"Left" | "Center" | "Right" | "Full">;
 }
 /**
  * Default variation for HeroSimple Slice

@@ -97,7 +97,11 @@
         "items": {}
       }
     },
-    "HeroSimple": {},
+    "HeroSimple": {
+      "default": {
+        "primary": {}
+      }
+    },
     "SocialProof": {
       "default": {
         "primary": {}

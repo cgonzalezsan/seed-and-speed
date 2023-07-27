@@ -24,6 +24,11 @@
             }
           }
         ]
+      },
+      "layout": {
+        "__TYPE__": "FieldContent",
+        "value": "Full",
+        "type": "Select"
       }
     },
     "items": [

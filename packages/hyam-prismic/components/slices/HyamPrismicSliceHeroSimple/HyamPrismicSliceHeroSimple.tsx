@@ -63,6 +63,13 @@ export const HyamPrismicSliceHeroSimple = (props: HyamPrismicSliceHeroSimpleProp
     Full: styles.container_full, 
   }[layout];
 
+  const styles_subheadline = {
+    Right: styles.subheadline,
+    Left: styles.subheadline,
+    Center: styles.subheadline,
+    Full: styles.subheadline_full, 
+  }[layout];
+
   const isLongHeadline = hasLongWord(slice.primary.headline);
 
   return (
@@ -77,7 +84,7 @@ export const HyamPrismicSliceHeroSimple = (props: HyamPrismicSliceHeroSimpleProp
           field={slice.primary.headline}
         />
         <HyamPrismicRichText
-          styles={{ all: styles.subheadline }}
+          styles={{ all: styles_subheadline }}
           field={slice.primary.subheadline}
         />
         <HyamPrismicButton field={slice.primary.button_link}>

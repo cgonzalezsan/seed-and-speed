@@ -25,12 +25,14 @@ export const styles = {
   ),
   content_full: cn(
     content_flex,
-    "hyam-layout-full-width flex text-center max-w-5xl items-center -translate-x-1/2 ml-0",
+    "hyam-layout-full-width flex text-center max-w-5xl items-center -translate-x-1/2 ml-0 px-8",
   ),
 
   headline: "hyam-text-h1 text-black mb-4",
   headline_longWord: "",
   subheadline:
+    "hyam-text-h5 text-black mb-8 md:mb-6",
+  subheadline_full:
     "hyam-text-h5 text-black mb-8 md:mb-6",
 };
 

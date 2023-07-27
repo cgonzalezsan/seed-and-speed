@@ -5,5 +5,5 @@ export default {
 }
 
 
-export const _Default = () => <MyComponent slice={{"variation":"default","version":"sktwi1xtmkfgx8626","items":[{}],"primary":{"title":[{"type":"heading1","text":"Century","spans":[]}],"description":[{"type":"paragraph","text":"Qui eiusmod exercitation fugiat qui. Sint commodo fugiat anim nulla consequat pariatur officia ut pariatur sit id ea veniam sunt.","spans":[]}]},"id":"_Default","slice_type":"hero_simple"}} />
+export const _Default = () => <MyComponent slice={{"variation":"default","version":"sktwi1xtmkfgx8626","items":[{}],"primary":{"headline":[],"subheadline":[],"button_label":null,"button_link":{"link_type":"Any"},"button_style":null,"layout":"Full"},"id":"_Default","slice_type":"hero_simple"}} />
 _Default.storyName = ''
