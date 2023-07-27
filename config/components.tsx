@@ -221,8 +221,23 @@ export const componentsConfig: ComponentsConfig =
           "py-4 px-6  md:mt-6  md:py-8 xl:px-8 xl:py-14",
           "sm:col-span-1 md:col-span-3 lg:col-span-3 xl:col-span-4 ",
         ),
-        item_headline: "hyam-text-h5 mb-1",
-        item_subheadline: "hyam-text-h4 mb-6",
+        item_headline:
+          "hyam-text-h5 mb-1 font-medium",
+        item_subheadline: "hyam-text-h4 mb-6 ",
+        item_description:
+          "text-hyam-black font-light",
+
+        item_icon_secondary: "hidden",
+        item_container_secondary: cn(
+          "bg-hyam-primary-600",
+          "mt-2  rounded-2xl ",
+          "py-4 px-6  md:mt-6  md:py-8 xl:px-8 xl:py-14",
+          "sm:col-span-1 md:col-span-3 lg:col-span-3 xl:col-span-4 ",
+        ),
+        item_headline_secondary:
+          "hyam-text-h5 mb-6 font-medium",
+        item_subheadline_secondary:
+          "hyam-text-h4 mb-6 hidden",
       },
     },
     HyamPrismicSliceContent: {

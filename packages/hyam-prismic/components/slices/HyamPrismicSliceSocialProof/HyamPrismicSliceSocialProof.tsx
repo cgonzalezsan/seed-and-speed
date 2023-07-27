@@ -36,15 +36,19 @@ const _HyamPrismicSliceSocialProof = (props: HyamPrismicSliceSocialProofProps) =
   secondary: styles.item_container_secondary,
 }[variation]
 
-const styles_headline = {
-  default: styles.headline,
-  secondary: styles.headline_secondary,
-}[variation]
-
-
 const styles_subheadline = {
   default: styles.subheadline,
   secondary: styles.subheadline_secondary,
+}[variation]
+
+const styles_item_headline = {
+  default: styles.item_headline,
+  secondary: styles.item_headline_secondary,
+}[variation]
+
+const styles_item_subheadline = {
+  default: styles.item_subheadline,
+  secondary: styles.item_subheadline_secondary,
 }[variation]
 
 
@@ -68,8 +72,8 @@ const styles_subheadline = {
                   field={item.icon}
                 />
               </div>
-              <h2 className={styles.item_headline}>{item.headline}</h2>
-              <h5 className={styles.item_subheadline}>{item.subheadline}</h5>
+              <h2 className={styles_item_headline}>{item.headline}</h2>
+              <h5 className={styles_item_subheadline}>{item.subheadline}</h5>
               <div className={styles.item_description}>{item.description}</div>
             </div>
           );
