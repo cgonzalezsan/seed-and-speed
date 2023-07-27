@@ -27,7 +27,7 @@ const _ClientPrismicSliceTestimonials = (props: ClientPrismicSliceTestimonialsPr
   };
 
   useEffect(() => {
-    const timer = setInterval(changeTestimonial, 10000); // Change testimonial every 5 seconds
+    const timer = setInterval(changeTestimonial, 9000); // Change testimonial every 9 seconds
     return () => clearInterval(timer);
   }, []);
 
