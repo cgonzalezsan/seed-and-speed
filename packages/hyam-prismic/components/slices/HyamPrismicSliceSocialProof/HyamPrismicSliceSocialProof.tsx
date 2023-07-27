@@ -29,19 +29,38 @@ const _HyamPrismicSliceSocialProof = (props: HyamPrismicSliceSocialProofProps) =
   const { items } = slice;
   const styles = props.styles as HyamPrismicSliceSocialProofStyles;
 
+  const {variation} = slice; 
+
+  const styles_item_container = {
+  default: styles.item_container,
+  secondary: styles.item_container_secondary,
+}[variation]
+
+const styles_headline = {
+  default: styles.headline,
+  secondary: styles.headline_secondary,
+}[variation]
+
+
+const styles_subheadline = {
+  default: styles.subheadline,
+  secondary: styles.subheadline_secondary,
+}[variation]
+
+
   return (
     <div className={styles.container}>
       <HyamPrismicHeadlines
         slice={slice}
         styles={{
           ...headlinesStyles,
-          subheadline: twMerge(styles.subheadline, headlinesStyles?.subheadline),
+          subheadline: twMerge( headlinesStyles?.subheadline , styles_subheadline),
         }}
       />
       <div className={styles.content_grid}>
         {_.map(items, (item) => {
           return (
-            <div className={styles.item_container}>
+            <div className={styles_item_container}>
               <div className={styles.item_icon}>
                 <PrismicNextImage
                   width={constants.icon_width}
