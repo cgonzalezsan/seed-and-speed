@@ -4,30 +4,8 @@ import { HyamPrismicRichText, HyamPrismicButton } from "hyam-prismic/components"
 import { styles as moduleStyles, HyamPrismicSliceHeroSimpleStyles } from "./styles";
 import { mergeStyles } from "hyam-core/utils";
 import { hasLongWord } from "hyam-prismic/utils/richText";
+import { withConfigure } from "hyam-core/utils/withConfigure";
 
-type Defaults = {};
-type ConfigureProps = {
-  styles?: Partial<HyamPrismicSliceHeroSimpleStyles>;
-  stylesReplace?: Partial<HyamPrismicSliceHeroSimpleStyles>;
-  defaults?: Defaults;
-};
-const config = {
-  styles: moduleStyles,
-  defaults: {} as Defaults,
-};
-const configure = ({
-  styles = {},
-  stylesReplace = {},
-  defaults = {},
-}: ConfigureProps) => {
-  config.styles = mergeStyles(
-    moduleStyles,
-    styles,
-    stylesReplace,
-    "HyamPrismicSliceHeroSimple",
-  );
-  config.defaults = { ...config.defaults, ...defaults };
-};
 
 export type HyamPrismicSliceHeroSimpleProps = {
   slice: HeroSimpleSlice;
@@ -35,18 +13,14 @@ export type HyamPrismicSliceHeroSimpleProps = {
   stylesReplace?: Partial<HyamPrismicSliceHeroSimpleStyles>;
 };
 
-export const HyamPrismicSliceHeroSimple = (props: HyamPrismicSliceHeroSimpleProps) => {
+export const _HyamPrismicSliceHeroSimple = (props: HyamPrismicSliceHeroSimpleProps) => {
   const {
     styles: propsStyles = {},
     slice,
     stylesReplace: propsStylesReplace = {},
   } = props;
-  const styles = mergeStyles(
-    config.styles,
-    propsStyles,
-    propsStylesReplace,
-    "HyamPrismicSliceHeroSimple",
-  );
+  const styles = props.styles as HyamPrismicSliceHeroSimpleStyles;
+  
   const layout = slice.primary.layout || "Left";
 
   const styles_content_flex = {
@@ -95,4 +69,12 @@ export const HyamPrismicSliceHeroSimple = (props: HyamPrismicSliceHeroSimpleProp
   );
 };
 
-HyamPrismicSliceHeroSimple.configure = configure;
+export const HyamPrismicSliceHeroSimple = withConfigure<
+HyamPrismicSliceHeroSimpleProps,
+HyamPrismicSliceHeroSimpleStyles
+>({
+  componentName: "HyamPrismicSliceImageGallery",
+  Component: _HyamPrismicSliceHeroSimple,
+  moduleStyles,
+  // moduleAnimationProps,
+});

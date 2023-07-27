@@ -276,4 +276,9 @@ export const componentsConfig: ComponentsConfig =
           "hidden lg:block border-hyam-light-grey my-8 md:my-9 lg:my-10 lg:col-start-1 col-span-6 xl:col-start-2 xl:col-span-10 ",
       },
     },
+    HyamPrismicSliceHeroSimple: {
+      styles: {
+        subheadline_full: "mx-8 text-left",
+      },
+    },
   };
