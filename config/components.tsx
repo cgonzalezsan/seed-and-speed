@@ -279,6 +279,7 @@ export const componentsConfig: ComponentsConfig =
     },
     HyamPrismicSliceHeroSimple: {
       styles: {
+        content_flex_center: "pt-32",
         headline_full: "",
         container_full:
           "h-screen flex items-center m-0 pt-0 overflow-hidden",
