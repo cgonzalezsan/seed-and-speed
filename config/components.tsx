@@ -281,7 +281,7 @@ export const componentsConfig: ComponentsConfig =
       styles: {
         headline_full: "",
         container_full:
-          "h-screen flex items-center pt-0",
+          "h-screen flex items-center m-0 pt-0 overflow-hidden",
         subheadline_full: "mx-8 text-left",
       },
     },
