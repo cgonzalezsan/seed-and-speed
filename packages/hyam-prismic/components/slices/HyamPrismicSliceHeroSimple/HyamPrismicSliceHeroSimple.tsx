@@ -20,7 +20,7 @@ export const _HyamPrismicSliceHeroSimple = (props: HyamPrismicSliceHeroSimplePro
     stylesReplace: propsStylesReplace = {},
   } = props;
   const styles = props.styles as HyamPrismicSliceHeroSimpleStyles;
-  
+
   const layout = slice.primary.layout || "Left";
 
   const styles_content_flex = {
@@ -37,6 +37,13 @@ export const _HyamPrismicSliceHeroSimple = (props: HyamPrismicSliceHeroSimplePro
     Full: styles.container_full, 
   }[layout];
 
+  const styles_headline = {
+    Right: styles.headline,
+    Left: styles.headline,
+    Center: styles.headline,
+    Full: styles.headline_full, 
+  }[layout];
+
   const styles_subheadline = {
     Right: styles.subheadline,
     Left: styles.subheadline,
@@ -51,7 +58,7 @@ export const _HyamPrismicSliceHeroSimple = (props: HyamPrismicSliceHeroSimplePro
       <div className={styles_content_flex}>
         <HyamPrismicRichText
           styles={{
-            all: cn(styles.headline, {
+            all: cn(styles_headline, {
               [styles.headline_longWord]: isLongHeadline,
             }),
           }}
@@ -73,7 +80,7 @@ export const HyamPrismicSliceHeroSimple = withConfigure<
 HyamPrismicSliceHeroSimpleProps,
 HyamPrismicSliceHeroSimpleStyles
 >({
-  componentName: "HyamPrismicSliceImageGallery",
+  componentName: "HyamPrismicSliceHeroSimple",
   Component: _HyamPrismicSliceHeroSimple,
   moduleStyles,
   // moduleAnimationProps,

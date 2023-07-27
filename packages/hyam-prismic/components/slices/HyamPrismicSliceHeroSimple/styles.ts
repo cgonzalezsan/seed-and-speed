@@ -34,6 +34,7 @@ export const styles = {
     "hyam-text-h5 text-black mb-8 md:mb-6",
   subheadline_full:
     "hyam-text-h5 text-black mb-8 md:mb-6",
+  headline_full: "hyam-text-h1 text-black mb-4",
 };
 
 export type HyamPrismicSliceHeroSimpleStyles =

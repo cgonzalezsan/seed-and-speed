@@ -165,8 +165,9 @@ export const componentsConfig: ComponentsConfig =
           "order-1",
         ),
 
-        headline: "hyam-text-h2 m-0",
-        subheadline: "font-light m-0",
+        headline: "hyam-text-h2 m-0 text-white",
+        subheadline:
+          "font-light m-0 text-white",
 
         content_flex_center: cn(
           "flex-start mt-6 mb-6 md:mb-8 lg:mb-8",
@@ -278,6 +279,9 @@ export const componentsConfig: ComponentsConfig =
     },
     HyamPrismicSliceHeroSimple: {
       styles: {
+        headline_full: "",
+        container_full:
+          "h-screen flex items-center pt-0",
         subheadline_full: "mx-8 text-left",
       },
     },

@@ -46,9 +46,9 @@ export const styles = {
   content_flex_cropped: "mt-8 md:mt-24",
 
   image: "object-cover",
-  headline: "hyam-text-h1 text-white mb-4",
-  subheadline: "hyam-text-h5 text-white mb-8 md:mb-6",
-  fullscreen_image_container: "w-full hyam-169 relative overflow-hidden",
+  headline: "hyam-text-h1 text-black mb-4",
+  subheadline: "hyam-text-h5 text-black mb-8 md:mb-6",
+  fullscreen_image_container: "w-full h-full relative overflow-hidden",
   fullscreen_image_overlay: "w-full h-full absolute top-0"
 
 };
