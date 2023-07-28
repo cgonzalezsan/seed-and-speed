@@ -285,7 +285,7 @@ export const componentsConfig: ComponentsConfig =
         headline_full:
           "[&>span]:decoration-hyam-primary-600 [&>span]:underline-offset-[10px] md:[&>span]:underline-offset-[15px]",
         container_full:
-          "h-screen flex items-center m-0 pt-0 overflow-hidden",
+          "md:h-screen h-[75vh] flex items-center m-0 pt-0 overflow-hidden",
         content_full: "px-0 md:px-8",
         subheadline_full: cn(
           "mx-8 max-w-2xl text-left ",
