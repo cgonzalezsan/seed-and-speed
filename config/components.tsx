@@ -191,6 +191,7 @@ export const componentsConfig: ComponentsConfig =
       styles: {
         logo_link_sliding:
           "bg-transparent mr-0 md:mr-0 hover:bg-transparent",
+        button_container: "mb-6",
       },
       logoSeparator: (
         <div className="hyam-text-h5 mx-8 self-center text-hyam-primary-600">
@@ -218,6 +219,9 @@ export const componentsConfig: ComponentsConfig =
           </svg>
         </div>
       ),
+      headlinesStyles: {
+        subheadline: "mb-4 md:mb-6",
+      },
     },
     HyamPrismicSliceSocialProof: {
       styles: {
@@ -248,16 +252,19 @@ export const componentsConfig: ComponentsConfig =
     },
     HyamPrismicSliceContent: {
       styles: {
-        container: "",
+        container:
+          "md-less:hyam-layout-full-width",
         info_right: cn(
-          "lx:max-w-full col-span-full max-w-xl",
+          "lx:max-w-full col-span-full max-w-xl md-less:px-2",
+          " mt-8 lg:mt-0",
           "lg:col-start-4 xl:col-start-7",
-          "lg:order-2 ",
+          "order-2",
         ),
         subheadline: "md:col-span-5",
         image_right: cn(
+          "order-1",
+          "w-[50rem]",
           "col-span-4 aspect-hyam-43",
-          "lg:order-1",
           "lg:col-span-2 xl:col-span-4",
           "lg:col-start-1 xl:col-start-2",
         ),
