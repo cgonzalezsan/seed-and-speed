@@ -290,11 +290,11 @@ export const componentsConfig: ComponentsConfig =
         headline_full:
           "[&>span]:decoration-hyam-primary-600 [&>span]:underline-offset-[10px] md:[&>span]:underline-offset-[15px]",
         container_full:
-          "md:h-screen h-[75vh] flex items-center m-0 pt-0 overflow-hidden",
+          "mt-4 pb-0 md:h-screen min-h-[75vh] flex items-center sm:m-0 pt-0 overflow-hidden",
         content_full: "px-0 md:px-8",
         subheadline_full: cn(
           "mx-8 max-w-2xl text-left ",
-          "mt-14 md:mt-32",
+          "mt-8 sm:mt-14 md:mt-32",
         ),
       },
     },
