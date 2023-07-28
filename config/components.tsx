@@ -279,6 +279,8 @@ export const componentsConfig: ComponentsConfig =
     },
     HyamPrismicSliceHeroSimple: {
       styles: {
+        headline:
+          "[&>span]:decoration-hyam-primary-600 [&>span]:underline-offset-[10px]",
         content_flex_center: "pt-32",
         headline_full:
           "[&>span]:decoration-hyam-primary-600 [&>span]:underline-offset-[10px]",
