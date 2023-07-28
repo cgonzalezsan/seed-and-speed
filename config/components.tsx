@@ -283,7 +283,10 @@ export const componentsConfig: ComponentsConfig =
         headline_full: "",
         container_full:
           "h-screen flex items-center m-0 pt-0 overflow-hidden",
-        subheadline_full: "mx-8 text-left",
+        subheadline_full: cn(
+          "mx-8 max-w-2xl text-left ",
+          "mt-14 md:mt-32",
+        ),
       },
     },
   };
