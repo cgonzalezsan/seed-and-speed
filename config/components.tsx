@@ -90,11 +90,11 @@ export const componentsConfig: ComponentsConfig =
           "hover:border-hyam-white hover:bg-hyam-black hover:text-hyam-primary-600",
         ),
         container_contained_secondary: cn(
-          "text-hyam-primary-600",
+          "text-hyam-primary-200",
           "group px-4 py-[6px] uppercase",
           "hyam-text-caption  font-medium",
           "rounded-full border border-hyam-black",
-          "hover:bg-hyam-black/75 hover:text-hyam-primary-600",
+          "bg-hyam-black hover:bg-hyam-black/75 hover:text-hyam-primary-600",
         ),
       },
       rightIcon: (

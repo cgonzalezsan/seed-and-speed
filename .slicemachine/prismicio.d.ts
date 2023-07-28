@@ -1714,7 +1714,7 @@ interface ContentSliceVideoBackgroundPrimary {
      * - **Documentation**: https://prismic.io/docs/core-concepts/select
      *
      */
-    button_style: prismicT.SelectField<"Contained Button" | "Outline Button" | "Text Button">;
+    button_style: prismicT.SelectField<"Contained Button" | "Outline Button" | "Text Button" | "Contained Secondary Button">;
     /**
      * Video Url field in *Content → Primary*
      *

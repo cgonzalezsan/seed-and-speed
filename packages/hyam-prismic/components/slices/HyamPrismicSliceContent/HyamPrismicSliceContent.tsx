@@ -15,7 +15,6 @@ import {
 import { twMerge } from "hyam-core/utils/tailwindMerge";
 import { withConfigure } from "hyam-core/utils/withConfigure";
 
-
 export type HyamPrismicSliceContentProps = {
   slice: ContentSlice;
   styles?: Partial<HyamPrismicSliceContentStyles>;
@@ -35,11 +34,9 @@ type ContentVideoBackgroundProps = {
   headlinesStyles?: Partial<HyamPrismicHeadlinesStyles>;
 };
 
-
 const ContentSplitImage = (props: ContentSplitImageProps) => {
   const { styles, slice, headlinesStyles } = props;
   const layout = slice.primary.layout || "Left";
-
   const styles_image = {
     Left: styles.image_left,
     Right: styles.image_right,
@@ -64,6 +61,7 @@ const ContentSplitImage = (props: ContentSplitImageProps) => {
         <HyamPrismicButton
           styles={{ container: styles.button }}
           field={slice.primary.button_link}
+          variant={slice.primary.button_style}
         >
           {slice.primary.button_label}
         </HyamPrismicButton>
@@ -80,7 +78,7 @@ type ContentCroppedImageProps = {
 };
 
 const ContentCroppedImage = (props: ContentCroppedImageProps) => {
-  const { styles, slice, headlinesStyles  } = props;
+  const { styles, slice, headlinesStyles } = props;
 
   // I couldn't figure out how to do the height for this kind of image using a
   // regular <img> tag
@@ -123,6 +121,7 @@ const ContentCroppedImage = (props: ContentCroppedImageProps) => {
         <HyamPrismicButton
           styles={{ container: styles.button_cropped }}
           field={slice.primary.button_link}
+          variant={slice.primary.button_style}
         >
           {slice.primary.button_label}
         </HyamPrismicButton>
@@ -131,18 +130,14 @@ const ContentCroppedImage = (props: ContentCroppedImageProps) => {
   );
 };
 
-
 const ContentVideoBackground = (props: ContentVideoBackgroundProps) => {
   const { styles, slice, headlinesStyles } = props;
-  const {video_url}:any = slice.primary
+  const { video_url }: any = slice.primary;
   return (
     <div className={styles.container_video}>
-        <video className={styles.video}  muted
-        autoPlay
-        loop
-        src={video_url as string} />
+      <video className={styles.video} muted autoPlay loop src={video_url as string} />
       <div className={styles.text_video}>
-      <HyamPrismicHeadlines
+        <HyamPrismicHeadlines
           layout="Center8Columns"
           slice={slice}
           styles={{
@@ -153,6 +148,7 @@ const ContentVideoBackground = (props: ContentVideoBackgroundProps) => {
         <HyamPrismicButton
           styles={{ container: styles.button }}
           field={slice.primary.button_link}
+          variant={slice.primary.button_style}
         >
           {slice.primary.button_label}
         </HyamPrismicButton>
@@ -160,8 +156,6 @@ const ContentVideoBackground = (props: ContentVideoBackgroundProps) => {
     </div>
   );
 };
-
-
 
 export const _HyamPrismicSliceContent = ({
   slice,
@@ -197,10 +191,9 @@ export const _HyamPrismicSliceContent = ({
   );
 };
 
-
 export const HyamPrismicSliceContent = withConfigure<
-HyamPrismicSliceContentProps,
-HyamPrismicSliceContentStyles
+  HyamPrismicSliceContentProps,
+  HyamPrismicSliceContentStyles
 >({
   componentName: "HyamPrismicSliceContent",
   Component: _HyamPrismicSliceContent,

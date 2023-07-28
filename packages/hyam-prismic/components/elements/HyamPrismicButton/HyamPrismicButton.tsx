@@ -37,7 +37,7 @@ const _HyamPrismicButton = (props: HyamPrismicButtonProps) => {
   } = props;
   const variant = props.variant || "Contained Button";
   const styles = props.styles as HyamPrismicButtonStyles;
-
+  console.log("___ but", variant);
   const styles_container = cn(
     {
       "Contained Button": cn(styles.container_contained),
