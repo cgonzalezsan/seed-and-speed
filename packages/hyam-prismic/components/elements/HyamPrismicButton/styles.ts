@@ -11,8 +11,6 @@ export const styles = {
     "bg-hyam-primary-600",
     "hover:bg-hyam-primary-800",
   ),
-  text_black: "text-hyam-black",
-  text_white: "text-hyam-white",
   container_outline: cn(
     "px-12",
     "py-3",
@@ -34,6 +32,14 @@ export const styles = {
   chevron_icon: "ml-2 inline-block",
   right_icon_container: "",
   prismic_link_wrapper: "",
+  container_contained_secondary: cn(
+    "px-12",
+    "py-3",
+    "rounded-lg",
+    "flex items-center gap-2",
+    "bg-hyam-primary-600",
+    "hover:bg-hyam-primary-800",
+  ),
 };
 
 export type HyamPrismicButtonStyles =

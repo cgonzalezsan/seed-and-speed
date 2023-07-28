@@ -12,10 +12,14 @@ export type HyamPrismicButtonProps = {
   href?: string | null;
   styles?: Partial<HyamPrismicButtonStyles>;
   stylesReplace?: Partial<HyamPrismicButtonStyles>;
-  variant?: "Contained Button" | "Outline Button" | "Text Button" | null;
+  variant?:
+    | "Contained Button"
+    | "Outline Button"
+    | "Text Button"
+    | "Contained Secondary Button"
+    | null;
   variantTextShowArrow?: boolean;
   onClick?: () => void;
-  textColorContained?: "black" | "white";
   buttonType?: "button" | "submit";
   rightIcon?: JSX.Element;
   rightIconExternalLink?: JSX.Element;
@@ -29,7 +33,6 @@ const _HyamPrismicButton = (props: HyamPrismicButtonProps) => {
     variantTextShowArrow = true,
     onClick,
     buttonType = "button",
-    textColorContained,
     rightIcon,
   } = props;
   const variant = props.variant || "Contained Button";
@@ -37,12 +40,10 @@ const _HyamPrismicButton = (props: HyamPrismicButtonProps) => {
 
   const styles_container = cn(
     {
-      "Contained Button": cn(
-        styles.container_contained,
-        textColorContained === "black" ? styles.text_black : styles.text_white,
-      ),
+      "Contained Button": cn(styles.container_contained),
       "Outline Button": styles.container_outline,
       "Text Button": styles.container_text,
+      "Contained Secondary Button": styles.container_contained_secondary,
     }[variant],
     styles.container,
   );
