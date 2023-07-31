@@ -209,7 +209,8 @@
       "default": {
         "primary": {}
       }
-    }
+    },
+    "ImageCollage": {}
   },
   "_cts": {
     "home_page": {},

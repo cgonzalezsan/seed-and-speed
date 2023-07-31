@@ -17,6 +17,7 @@ import HeroSplit from './HeroSplit';
 import HorizontalDivider from './HorizontalDivider';
 import IFrame from './IFrame';
 import Image from './Image';
+import ImageCollage from './ImageCollage';
 import ImageGallery from './ImageGallery';
 import IubendaDocument from './IubendaDocument';
 import JobsOverview from './JobsOverview';
@@ -45,6 +46,7 @@ export {
 	HorizontalDivider,
 	IFrame,
 	Image,
+	ImageCollage,
 	ImageGallery,
 	IubendaDocument,
 	JobsOverview,
@@ -74,6 +76,7 @@ export const components = {
 	horizontal_divider: HorizontalDivider,
 	i_frame: IFrame,
 	image: Image,
+	image_collage: ImageCollage,
 	image_gallery: ImageGallery,
 	iubenda_document: IubendaDocument,
 	jobs_overview: JobsOverview,
