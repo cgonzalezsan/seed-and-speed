@@ -9,7 +9,7 @@ export const styles = {
   ),
   image_container: cn(
     "relative aspect-hyam-169 shrink-0  xl:col-span-4 xl:ml-0 ",
-    "w-2/3 max-w-sm xl:w-full xl:max-w-full ",
+    "w-2/3 max-w-sm lg:w-full lg:max-w-full lg:shrink ",
   ),
   image: "w-full",
 };
