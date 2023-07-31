@@ -194,19 +194,17 @@ export const componentsConfig: ComponentsConfig =
         button_container: "mb-6",
       },
       logoSeparator: (
-        <div className="hyam-text-h5 mx-8 self-center text-hyam-primary-600">
+        <div className="hyam-text-h5 mx-8 self-center fill-current text-hyam-white">
           <svg
             xmlns="http://www.w3.org/2000/svg"
             width="24"
             height="24"
             viewBox="0 0 24 24"
-            fill="none"
           >
             <rect
               x="11"
               width="2"
               height="24"
-              fill="#C6FE20"
             />
             <rect
               x="24"
@@ -214,7 +212,6 @@ export const componentsConfig: ComponentsConfig =
               width="2"
               height="24"
               transform="rotate(90 24 10.2031)"
-              fill="#C6FE20"
             />
           </svg>
         </div>
