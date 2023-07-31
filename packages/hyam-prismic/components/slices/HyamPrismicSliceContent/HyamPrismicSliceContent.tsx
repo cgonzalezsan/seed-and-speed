@@ -142,7 +142,7 @@ const ContentVideoBackground = (props: ContentVideoBackgroundProps) => {
           slice={slice}
           styles={{
             ...headlinesStyles,
-            subheadline: twMerge(styles.subheadline, headlinesStyles?.subheadline),
+            subheadline: twMerge(styles.subheadline_video, headlinesStyles?.subheadline),
           }}
         />
         <HyamPrismicButton
