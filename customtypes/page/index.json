@@ -83,6 +83,9 @@
             },
             "image_gallery": {
               "type": "SharedSlice"
+            },
+            "image_collage": {
+              "type": "SharedSlice"
             }
           }
         }
