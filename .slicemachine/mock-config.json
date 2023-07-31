@@ -210,7 +210,11 @@
         "primary": {}
       }
     },
-    "ImageCollage": {}
+    "ImageCollage": {
+      "default": {
+        "primary": {}
+      }
+    }
   },
   "_cts": {
     "home_page": {},

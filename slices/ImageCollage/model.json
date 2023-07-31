@@ -11,20 +11,18 @@
       "version": "sktwi1xtmkfgx8626",
       "description": "ImageCollage",
       "primary": {
-        "title": {
-          "type": "StructuredText",
+        "headline": {
+          "type": "Text",
           "config": {
-            "single": "heading1",
-            "label": "Title",
-            "placeholder": "This is where it all begins..."
+            "label": "Headline",
+            "placeholder": ""
           }
         },
-        "description": {
-          "type": "StructuredText",
+        "subheadline": {
+          "type": "Text",
           "config": {
-            "single": "paragraph",
-            "label": "Description",
-            "placeholder": "A nice description of your feature"
+            "label": "Subheadline",
+            "placeholder": ""
           }
         }
       },

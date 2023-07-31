@@ -3068,25 +3068,25 @@ export type ImageSlice = prismicT.SharedSlice<"image", ImageSliceVariation>;
  */
 interface ImageCollageSliceDefaultPrimary {
     /**
-     * Title field in *ImageCollage → Primary*
+     * Headline field in *ImageCollage → Primary*
      *
-     * - **Field Type**: Title
-     * - **Placeholder**: This is where it all begins...
-     * - **API ID Path**: image_collage.primary.title
-     * - **Documentation**: https://prismic.io/docs/core-concepts/rich-text-title
+     * - **Field Type**: Text
+     * - **Placeholder**: *None*
+     * - **API ID Path**: image_collage.primary.headline
+     * - **Documentation**: https://prismic.io/docs/core-concepts/key-text
      *
      */
-    title: prismicT.TitleField;
+    headline: prismicT.KeyTextField;
     /**
-     * Description field in *ImageCollage → Primary*
+     * Subheadline field in *ImageCollage → Primary*
      *
-     * - **Field Type**: Rich Text
-     * - **Placeholder**: A nice description of your feature
-     * - **API ID Path**: image_collage.primary.description
-     * - **Documentation**: https://prismic.io/docs/core-concepts/rich-text-title
+     * - **Field Type**: Text
+     * - **Placeholder**: *None*
+     * - **API ID Path**: image_collage.primary.subheadline
+     * - **Documentation**: https://prismic.io/docs/core-concepts/key-text
      *
      */
-    description: prismicT.RichTextField;
+    subheadline: prismicT.KeyTextField;
 }
 /**
  * Item in ImageCollage → Items

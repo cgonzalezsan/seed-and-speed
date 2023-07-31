@@ -3,27 +3,15 @@
     "__TYPE__": "SharedSliceContent",
     "variation": "default",
     "primary": {
-      "title": {
-        "__TYPE__": "StructuredTextContent",
-        "value": [
-          {
-            "type": "heading1",
-            "content": {
-              "text": "Beneath"
-            }
-          }
-        ]
+      "headline": {
+        "__TYPE__": "FieldContent",
+        "value": "fly",
+        "type": "Text"
       },
-      "description": {
-        "__TYPE__": "StructuredTextContent",
-        "value": [
-          {
-            "type": "paragraph",
-            "content": {
-              "text": "Nisi ea pariatur occaecat est. Officia exercitation fugiat cillum sunt veniam id labore fugiat non."
-            }
-          }
-        ]
+      "subheadline": {
+        "__TYPE__": "FieldContent",
+        "value": "finally",
+        "type": "Text"
       }
     },
     "items": [
@@ -33,7 +21,6 @@
           [
             "image",
             {
-              "__TYPE__": "ImageContent",
               "origin": {
                 "id": "main",
                 "url": "https://images.unsplash.com/photo-1491975474562-1f4e30bc9468",
@@ -51,6 +38,9 @@
                 },
                 "background": "transparent"
               },
+              "credits": null,
+              "alt": null,
+              "__TYPE__": "ImageContent",
               "thumbnails": {}
             }
           ]
