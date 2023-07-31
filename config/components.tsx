@@ -192,6 +192,7 @@ export const componentsConfig: ComponentsConfig =
         logo_link_sliding:
           "bg-transparent mr-0 md:mr-0 hover:bg-transparent",
         button_container: "mb-6",
+        logo_image: "object-cover w-full",
       },
       logoSeparator: (
         <div className="hyam-text-h5 mx-8 self-center fill-current text-hyam-white">
