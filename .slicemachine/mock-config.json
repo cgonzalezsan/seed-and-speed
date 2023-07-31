@@ -105,6 +105,9 @@
     "SocialProof": {
       "default": {
         "primary": {}
+      },
+      "secondary": {
+        "primary": {}
       }
     },
     "Content": {

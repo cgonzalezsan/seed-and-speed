@@ -3519,6 +3519,26 @@ interface SocialProofSliceDefaultPrimary {
      *
      */
     subheadline: prismicT.RichTextField;
+    /**
+     * Button Label field in *SocialProof → Primary*
+     *
+     * - **Field Type**: Text
+     * - **Placeholder**: *None*
+     * - **API ID Path**: social_proof.primary.button_label
+     * - **Documentation**: https://prismic.io/docs/core-concepts/key-text
+     *
+     */
+    button_label: prismicT.KeyTextField;
+    /**
+     * Button Link field in *SocialProof → Primary*
+     *
+     * - **Field Type**: Text
+     * - **Placeholder**: *None*
+     * - **API ID Path**: social_proof.primary.button_link
+     * - **Documentation**: https://prismic.io/docs/core-concepts/key-text
+     *
+     */
+    button_link: prismicT.KeyTextField;
 }
 /**
  * Item in SocialProof → Items
@@ -3610,6 +3630,26 @@ interface SocialProofSliceSecondaryPrimary {
      *
      */
     subheadline: prismicT.RichTextField;
+    /**
+     * Button Label field in *SocialProof → Primary*
+     *
+     * - **Field Type**: Text
+     * - **Placeholder**: *None*
+     * - **API ID Path**: social_proof.primary.button_label
+     * - **Documentation**: https://prismic.io/docs/core-concepts/key-text
+     *
+     */
+    button_label: prismicT.KeyTextField;
+    /**
+     * Button Link field in *SocialProof → Primary*
+     *
+     * - **Field Type**: Text
+     * - **Placeholder**: *None*
+     * - **API ID Path**: social_proof.primary.button_link
+     * - **Documentation**: https://prismic.io/docs/core-concepts/key-text
+     *
+     */
+    button_link: prismicT.KeyTextField;
 }
 /**
  * Item in SocialProof → Items

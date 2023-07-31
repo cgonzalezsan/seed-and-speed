@@ -6,9 +6,9 @@ export const styles = {
   headline: "hyam-text-h1 text-black mb-4",
   subheadline:
     "hyam-text-h5 text-black mb-8 md:mb-6 px-4",
-
   content_grid: cn("hyam-cols"),
 
+  button_container: "mt-8 flex justify-center",
   item_container: cn(
     "col-span-2 md:col-span-3 xl:col-span-3",
     "mt-4",
@@ -23,10 +23,12 @@ export const styles = {
     "hyam-text-h5 text-gray-900 font-medium mb-2",
   item_description: "text-gray-500",
 
+  container_secondary: cn(
+    "hyam-slice-container",
+  ),
 
-  container_secondary: cn("hyam-slice-container"),
-
-  headline_secondary: "hyam-text-h1 text-black mb-4",
+  headline_secondary:
+    "hyam-text-h1 text-black mb-4",
   subheadline_secondary:
     "hyam-text-h5 text-black mb-8 md:mb-6 px-4",
 
@@ -45,7 +47,6 @@ export const styles = {
   item_subheadline_secondary:
     "hyam-text-h5 text-gray-900 font-medium mb-2",
   item_description_secondary: "text-gray-500",
-
 };
 
 export const constants = {

@@ -7,12 +7,12 @@ import {
   HyamPrismicSliceSocialProofStyles,
 } from "./styles";
 import {
+  HyamPrismicButton,
   HyamPrismicHeadlines,
   HyamPrismicHeadlinesStyles,
 } from "hyam-prismic/components";
 import { twMerge } from "hyam-core/utils/tailwindMerge";
 import { withConfigure } from "hyam-core/utils/withConfigure";
-
 
 export type HyamPrismicSliceSocialProofProps = {
   slice: SocialProofSlice;
@@ -22,35 +22,31 @@ export type HyamPrismicSliceSocialProofProps = {
 };
 
 const _HyamPrismicSliceSocialProof = (props: HyamPrismicSliceSocialProofProps) => {
-  const {
-    slice,
-    headlinesStyles,
-  } = props;
+  const { slice, headlinesStyles } = props;
   const { items } = slice;
   const styles = props.styles as HyamPrismicSliceSocialProofStyles;
 
-  const {variation} = slice; 
+  const { variation } = slice;
 
   const styles_item_container = {
-  default: styles.item_container,
-  secondary: styles.item_container_secondary,
-}[variation]
+    default: styles.item_container,
+    secondary: styles.item_container_secondary,
+  }[variation];
 
-const styles_subheadline = {
-  default: styles.subheadline,
-  secondary: styles.subheadline_secondary,
-}[variation]
+  const styles_subheadline = {
+    default: styles.subheadline,
+    secondary: styles.subheadline_secondary,
+  }[variation];
 
-const styles_item_headline = {
-  default: styles.item_headline,
-  secondary: styles.item_headline_secondary,
-}[variation]
+  const styles_item_headline = {
+    default: styles.item_headline,
+    secondary: styles.item_headline_secondary,
+  }[variation];
 
-const styles_item_subheadline = {
-  default: styles.item_subheadline,
-  secondary: styles.item_subheadline_secondary,
-}[variation]
-
+  const styles_item_subheadline = {
+    default: styles.item_subheadline,
+    secondary: styles.item_subheadline_secondary,
+  }[variation];
 
   return (
     <div className={styles.container}>
@@ -58,7 +54,7 @@ const styles_item_subheadline = {
         slice={slice}
         styles={{
           ...headlinesStyles,
-          subheadline: twMerge( headlinesStyles?.subheadline , styles_subheadline),
+          subheadline: twMerge(headlinesStyles?.subheadline, styles_subheadline),
         }}
       />
       <div className={styles.content_grid}>
@@ -79,14 +75,20 @@ const styles_item_subheadline = {
           );
         })}
       </div>
+      {slice.primary.button_label && (
+        <div className={styles.button_container}>
+          <HyamPrismicButton field={slice.primary.button_link}>
+            {slice.primary.button_label}
+          </HyamPrismicButton>
+        </div>
+      )}
     </div>
   );
 };
 
-
 export const HyamPrismicSliceSocialProof = withConfigure<
-HyamPrismicSliceSocialProofProps,
-HyamPrismicSliceSocialProofStyles
+  HyamPrismicSliceSocialProofProps,
+  HyamPrismicSliceSocialProofStyles
 >({
   componentName: "HyamPrismicSliceSocialProof",
   Component: _HyamPrismicSliceSocialProof,

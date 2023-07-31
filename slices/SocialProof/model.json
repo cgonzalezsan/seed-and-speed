@@ -35,6 +35,20 @@
             "allowTargetBlank": true,
             "multi": "heading5,strong,em,hyperlink"
           }
+        },
+        "button_label": {
+          "type": "Text",
+          "config": {
+            "label": "Button Label",
+            "placeholder": ""
+          }
+        },
+        "button_link": {
+          "type": "Text",
+          "config": {
+            "label": "Button Link",
+            "placeholder": ""
+          }
         }
       },
       "items": {
@@ -100,6 +114,20 @@
             "placeholder": "",
             "allowTargetBlank": true,
             "multi": "heading5,strong,em,hyperlink"
+          }
+        },
+        "button_label": {
+          "type": "Text",
+          "config": {
+            "label": "Button Label",
+            "placeholder": ""
+          }
+        },
+        "button_link": {
+          "type": "Text",
+          "config": {
+            "label": "Button Link",
+            "placeholder": ""
           }
         }
       },

@@ -29,6 +29,16 @@
             }
           }
         ]
+      },
+      "button_label": {
+        "__TYPE__": "FieldContent",
+        "value": "married",
+        "type": "Text"
+      },
+      "button_link": {
+        "__TYPE__": "FieldContent",
+        "value": "car",
+        "type": "Text"
       }
     },
     "items": [
@@ -119,6 +129,16 @@
             }
           }
         ]
+      },
+      "button_label": {
+        "__TYPE__": "FieldContent",
+        "value": "tales",
+        "type": "Text"
+      },
+      "button_link": {
+        "__TYPE__": "FieldContent",
+        "value": "order",
+        "type": "Text"
       }
     },
     "items": [
@@ -128,7 +148,6 @@
           [
             "icon",
             {
-              "__TYPE__": "ImageContent",
               "origin": {
                 "id": "main",
                 "url": "https://images.unsplash.com/photo-1515378791036-0648a3ef77b2",
@@ -146,6 +165,9 @@
                 },
                 "background": "transparent"
               },
+              "credits": null,
+              "alt": null,
+              "__TYPE__": "ImageContent",
               "thumbnails": {}
             }
           ],
