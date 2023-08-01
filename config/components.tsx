@@ -17,11 +17,12 @@ export const componentsConfig: ComponentsConfig =
       },
       styles: {
         container: "pt-0",
+        item_heading: "border-hyam-light-grey",
         item_question:
           "hyam-text-h5 font-medium",
         item_answer: "visible",
         right_container: cn(
-          "min-h-[40rem]",
+          "min-h-[35rem]",
           "xl:col-start-4",
           "col-span-6",
         ),
