@@ -310,7 +310,7 @@ export const componentsConfig: ComponentsConfig =
         heading2:
           "text-center h-fit mb-16 xl:col-start-3 xl:col-span-8 md:col-start-1 md:col-span-6 col-start-1 col-span-2",
         paragraph:
-          "hyam-text-h5 xl:col-start-4 xl:col-span-6 md:col-start-1 md:col-span-6 col-start-1 col-span-2",
+          "px-4 md:px-0 hyam-text-h5 xl:col-start-4 xl:col-span-6 md:col-start-1 md:col-span-6 col-start-1 col-span-2",
       },
     },
   };
