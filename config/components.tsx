@@ -303,4 +303,9 @@ export const componentsConfig: ComponentsConfig =
         ),
       },
     },
+    // HyamPrismicSliceRichText: {
+    //   styles: {
+    //     paragraph: "text-center bg-black",
+    //   },
+    // },
   };
