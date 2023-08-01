@@ -5,6 +5,78 @@ import HamburgerClose from "src/svg/hamburger-close-36px.svg";
 
 export const componentsConfig: ComponentsConfig =
   {
+    HyamPrismicSliceFaqs: {
+      stylesReplace: {
+        item_answer: cn(
+          "hyam-text-h5",
+          "hidden opacity-0",
+        ),
+        icon: "",
+        icon_open:
+          "[&>.close]:hidden [&>.open]:block",
+      },
+      styles: {
+        container: "pt-0",
+        item_question:
+          "hyam-text-h5 font-medium",
+        item_answer: "visible",
+        right_container: cn(
+          "min-h-[30rem]",
+          "xl:col-start-4",
+          "col-span-6",
+        ),
+        item_answer_open:
+          "h-auto opacity-100 hyam-text-h5 font-light",
+      },
+      icon: (
+        <>
+          <span className="close block w-fit rounded-full border-2 border-hyam-black bg-hyam-primary-600 p-2">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="16"
+              height="17"
+              viewBox="0 0 16 17"
+              fill="none"
+            >
+              <g clip-path="url(#clip0_4384_1874)">
+                <path
+                  d="M7.2 0.984375H8.8V16.9944H7.2V0.984375Z"
+                  fill="#111111"
+                />
+                <path
+                  d="M16 8.18888V9.78988H0L8.74228e-08 8.18888H16Z"
+                  fill="#111111"
+                />
+              </g>
+              <defs>
+                <clipPath id="clip0_4384_1874">
+                  <rect
+                    width="16"
+                    height="16.01"
+                    fill="white"
+                    transform="translate(0 0.984375)"
+                  />
+                </clipPath>
+              </defs>
+            </svg>
+          </span>
+          <span className="open hidden w-fit rounded-full border-2 border-hyam-black bg-hyam-primary-600 p-2">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="16"
+              height="17"
+              viewBox="0 0 16 17"
+              fill="none"
+            >
+              <path
+                d="M16 8.1875V9.7885H0L8.74228e-08 8.1875H16Z"
+                fill="#111111"
+              />
+            </svg>
+          </span>
+        </>
+      ),
+    },
     HyamPrismicSliceCallToAction: {
       styles: {
         headline:
