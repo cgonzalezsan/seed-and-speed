@@ -41,7 +41,7 @@ export const componentsConfig: ComponentsConfig =
           "flex",
           "w-full",
           "px-2 xl:px-6",
-          "fixed top-0 z-20",
+          "fixed top-0 z-30",
           "items-center",
           "justify-between",
           "drop-shadow-none xl:drop-shadow-xl",
