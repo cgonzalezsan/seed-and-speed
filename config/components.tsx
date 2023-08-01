@@ -21,7 +21,7 @@ export const componentsConfig: ComponentsConfig =
           "hyam-text-h5 font-medium",
         item_answer: "visible",
         right_container: cn(
-          "min-h-[35rem]",
+          "min-h-[40rem]",
           "xl:col-start-4",
           "col-span-6",
         ),
