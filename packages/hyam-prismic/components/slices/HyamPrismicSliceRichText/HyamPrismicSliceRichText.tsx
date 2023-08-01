@@ -2,30 +2,7 @@ import { RichTextSlice } from ".slicemachine/prismicio";
 import { styles as moduleStyles, HyamPrismicSliceRichTextStyles } from "./styles";
 import { mergeStyles } from "hyam-core/utils";
 import { HyamPrismicRichText } from "hyam-prismic/components";
-
-type Defaults = {};
-type ConfigureProps = {
-  styles?: Partial<HyamPrismicSliceRichTextStyles>;
-  stylesReplace?: Partial<HyamPrismicSliceRichTextStyles>;
-  defaults?: Defaults;
-};
-const config = {
-  styles: moduleStyles,
-  defaults: {} as Defaults,
-};
-const configure = ({
-  styles = {},
-  stylesReplace = {},
-  defaults = {},
-}: ConfigureProps) => {
-  config.styles = mergeStyles(
-    moduleStyles,
-    styles,
-    stylesReplace,
-    "HyamPrismicSliceRichText",
-  );
-  config.defaults = { ...config.defaults, ...defaults };
-};
+import { withConfigure } from "hyam-core/utils/withConfigure";
 
 export type HyamPrismicSliceRichTextProps = {
   slice: RichTextSlice;
@@ -33,18 +10,13 @@ export type HyamPrismicSliceRichTextProps = {
   stylesReplace?: Partial<HyamPrismicSliceRichTextStyles>;
 };
 
-export const HyamPrismicSliceRichText = (props: HyamPrismicSliceRichTextProps) => {
+export const _HyamPrismicSliceRichText = (props: HyamPrismicSliceRichTextProps) => {
   const {
     styles: propsStyles = {},
     slice,
     stylesReplace: propsStylesReplace = {},
   } = props;
-  const styles = mergeStyles(
-    config.styles,
-    propsStyles,
-    propsStylesReplace,
-    "HyamPrismicSliceRichText",
-  );
+  const styles = props.styles as HyamPrismicSliceRichTextStyles;
 
   return (
     <div className={styles.container}>
@@ -55,4 +27,11 @@ export const HyamPrismicSliceRichText = (props: HyamPrismicSliceRichTextProps) =
   );
 };
 
-HyamPrismicSliceRichText.configure = configure;
+export const HyamPrismicSliceRichText = withConfigure<
+  HyamPrismicSliceRichTextProps,
+  HyamPrismicSliceRichTextStyles
+>({
+  componentName: "HyamPrismicSliceRichText",
+  Component: _HyamPrismicSliceRichText,
+  moduleStyles,
+});
