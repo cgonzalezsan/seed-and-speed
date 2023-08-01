@@ -13,6 +13,7 @@ import {
   HyamPrismicSliceCallToActionProps,
   HyamPrismicSliceHeroSimpleProps,
   HyamPrismicSliceRichTextProps,
+  HyamPrismicSliceFaqsProps,
 } from "hyam-prismic/components";
 
 import { HyamLayoutProps } from "hyam-core/components";
@@ -32,6 +33,7 @@ export type ComponentsConfig = {
   HyamPrismicSliceCallToAction?: Partial<HyamPrismicSliceCallToActionProps>;
   HyamPrismicSliceHeroSimple?: Partial<HyamPrismicSliceHeroSimpleProps>;
   HyamPrismicSliceRichText?: Partial<HyamPrismicSliceRichTextProps>;
+  HyamPrismicSliceFaqs?: Partial<HyamPrismicSliceFaqsProps>;
   // hyam-prismic/elements
   HyamPrismicButton?: Partial<HyamPrismicButtonProps>;
 

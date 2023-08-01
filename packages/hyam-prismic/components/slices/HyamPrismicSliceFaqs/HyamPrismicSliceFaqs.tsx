@@ -7,30 +7,7 @@ import { mergeStyles } from "hyam-core/utils";
 import { HyamPrismicHeadlines, HyamPrismicButton } from "hyam-prismic/components";
 import { PrismicNextImage } from "@prismicio/next";
 import ChevronDown from "hyam-core/svg/chevron-down-16px.svg";
-
-type Defaults = {};
-type ConfigureProps = {
-  styles?: Partial<HyamPrismicSliceFaqsStyles>;
-  stylesReplace?: Partial<HyamPrismicSliceFaqsStyles>;
-  defaults?: Defaults;
-};
-const config = {
-  styles: moduleStyles,
-  defaults: {} as Defaults,
-};
-const configure = ({
-  styles = {},
-  stylesReplace = {},
-  defaults = {},
-}: ConfigureProps) => {
-  config.styles = mergeStyles(
-    moduleStyles,
-    styles,
-    stylesReplace,
-    "HyamPrismicSliceFaqs",
-  );
-  config.defaults = { ...config.defaults, ...defaults };
-};
+import { withConfigure } from "hyam-core/utils/withConfigure";
 
 export type HyamPrismicSliceFaqsProps = {
   slice: FaqsSlice;
@@ -81,18 +58,13 @@ const FaqsWithImage = (props: FaqsWithImageProps) => {
   );
 };
 
-export const HyamPrismicSliceFaqs = ({
+export const _HyamPrismicSliceFaqs = ({
   slice,
-  styles: propsStyles = {},
   stylesReplace: propsStylesReplace = {},
   ...props
 }: HyamPrismicSliceFaqsProps) => {
-  const styles = mergeStyles(
-    config.styles,
-    propsStyles,
-    propsStylesReplace,
-    "HyamPrismicSliceFaqs",
-  );
+  const styles = props.styles as HyamPrismicSliceFaqsStyles;
+
   const { items } = slice;
 
   // TODO move Accordion out of here
@@ -161,5 +133,11 @@ export const HyamPrismicSliceFaqs = ({
     </>
   );
 };
-
-HyamPrismicSliceFaqs.configure = configure;
+export const HyamPrismicSliceFaqs = withConfigure<
+  HyamPrismicSliceFaqsProps,
+  HyamPrismicSliceFaqsStyles
+>({
+  componentName: "HyamPrismicSliceFaqs",
+  Component: _HyamPrismicSliceFaqs,
+  moduleStyles,
+});
