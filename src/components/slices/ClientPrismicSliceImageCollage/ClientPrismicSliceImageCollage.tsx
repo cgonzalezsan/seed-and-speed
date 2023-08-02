@@ -49,61 +49,63 @@ const _ClientPrismicSliceImageCollage = (props: ClientPrismicSliceImageCollagePr
         <h1 className="hyam-text-h4 mb-6">{slice.primary.headline}</h1>
         <p className="hyam-text-h5">{slice.primary.subheadline}</p>
       </div>
+      {/* Static image */}
       <div className="block lg:hidden">
-        <div className="absolute top-0 left-0 max-w-[9rem] md:max-w-[10rem]">
+        <div className="absolute top-0 left-0 max-w-[12rem] md:max-w-[16rem]">
           <PrismicNextImage field={slice.items[0].image} />
         </div>
-        <div className="absolute right-19 top-19 z-10 max-w-[9rem] md:max-w-[10rem]">
+        <div className="absolute right-32 top-32 z-10 max-w-[5rem] md:right-36 md:max-w-[9rem]">
           <PrismicNextImage field={slice.items[1].image} />
         </div>
 
-        <div className="absolute top-0 right-2 max-w-[9rem] md:max-w-[10rem]">
+        <div className="absolute top-6 right-0 max-w-[12rem] md:right-2 md:max-w-[16rem]">
           <PrismicNextImage field={slice.items[2].image} />
         </div>
-        <div className="absolute left-0 bottom-0  z-10 max-w-[9rem] md:max-w-[10rem]">
+        <div className="absolute left-0 bottom-0  z-10 max-w-[5rem] md:max-w-[9rem]">
           <PrismicNextImage field={slice.items[3].image} />
         </div>
-        <div className="absolute left-8 bottom-8 max-w-[9rem] md:max-w-[10rem]">
+        <div className="absolute left-8 bottom-20 max-w-[12rem] md:max-w-[16rem]">
           <PrismicNextImage field={slice.items[4].image} />
         </div>
-        <div className="absolute right-0 bottom-0 max-w-[9rem] md:max-w-[10rem]">
+        <div className="absolute right-0 bottom-0 max-w-[12rem] md:max-w-[16rem]">
           <PrismicNextImage field={slice.items[5].image} />
         </div>
       </div>
+      {/* Parallax */}
       <div className="hidden lg:block">
         <motion.div
-          className="absolute top-8 left-4 aspect-hyam-43 max-w-[13rem] xl:max-w-xs"
+          className="absolute top-8 left-4 aspect-hyam-43 max-w-[15rem] xl:max-w-xs"
           style={{ y: y1 }}
         >
           <PrismicNextImage field={slice.items[0].image} />
         </motion.div>
         <motion.div
-          className="absolute top-36 right-14 z-10 aspect-hyam-34 max-w-[13rem] xl:right-36 xl:max-w-xs"
+          className="absolute top-36 right-44 z-10 aspect-hyam-34 max-w-[8rem] xl:right-44 xl:max-w-[13rem]"
           style={{ translateY: y2 }}
         >
           <PrismicNextImage field={slice.items[1].image} />
         </motion.div>
         <motion.div
-          className="absolute top-0 right-4  aspect-hyam-34 max-w-[13rem] xl:max-w-xs"
+          className="absolute top-0 right-4  aspect-hyam-34 max-w-[15rem] xl:max-w-xs"
           style={{ translateY: y3 }}
         >
           <PrismicNextImage field={slice.items[2].image} />
         </motion.div>
 
         <motion.div
-          className="absolute bottom-8  left-4 z-10 aspect-hyam-43 max-w-[13rem] xl:max-w-xs"
+          className="absolute bottom-8  left-4 z-10 aspect-hyam-43 max-w-[8rem] xl:max-w-[13rem]"
           style={{ translateY: y4 }}
         >
           <PrismicNextImage field={slice.items[3].image} />
         </motion.div>
         <motion.div
-          className="absolute bottom-36 left-24  aspect-hyam-43 max-w-[13rem] xl:max-w-xs"
+          className="absolute bottom-36 left-24  aspect-hyam-43 max-w-[15rem] xl:max-w-xs"
           style={{ translateY: y5 }}
         >
           <PrismicNextImage field={slice.items[4].image} />
         </motion.div>
         <motion.div
-          className="absolute right-4 bottom-8  aspect-hyam-43 max-w-[13rem] xl:max-w-xs"
+          className="absolute right-4 bottom-8  aspect-hyam-43 max-w-[15rem] xl:max-w-xs"
           style={{ translateY: y6 }}
         >
           <PrismicNextImage field={slice.items[5].image} />
