@@ -29,7 +29,7 @@ export const styles = {
     "text-hyam-primary-600",
     "hover:text-hyam-primary-800",
   ),
-  chevron_icon: "ml-2 inline-block",
+
   right_icon_container: "",
   prismic_link_wrapper: "",
   container_contained_secondary: cn(

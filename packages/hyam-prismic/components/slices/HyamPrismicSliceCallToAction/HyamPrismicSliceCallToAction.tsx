@@ -1,6 +1,10 @@
 import { CallToActionSlice } from ".slicemachine/prismicio";
 import { styles as moduleStyles, HyamPrismicSliceCallToActionStyles } from "./styles";
-import { HyamPrismicHeadlines, HyamPrismicButton } from "hyam-prismic/components";
+import {
+  HyamPrismicHeadlines,
+  HyamPrismicButton,
+  HyamPrismicButtonProps,
+} from "hyam-prismic/components";
 import { withConfigure } from "hyam-core/utils/withConfigure";
 
 export type HyamPrismicSliceCallToActionProps = {
@@ -8,10 +12,11 @@ export type HyamPrismicSliceCallToActionProps = {
   styles?: Partial<HyamPrismicSliceCallToActionStyles>;
   stylesReplace?: Partial<HyamPrismicSliceCallToActionStyles>;
   headlinesLayout?: "Left" | "Center8Columns";
+  buttonProps?: Partial<HyamPrismicButtonProps>;
 };
 
 const _HyamPrismicSliceCallToAction = (props: HyamPrismicSliceCallToActionProps) => {
-  const { slice, headlinesLayout } = props;
+  const { slice, headlinesLayout, buttonProps } = props;
   const styles = props.styles as HyamPrismicSliceCallToActionStyles;
 
   return (
@@ -28,7 +33,7 @@ const _HyamPrismicSliceCallToAction = (props: HyamPrismicSliceCallToActionProps)
         }}
       />
       <div className={styles.button_container}>
-        <HyamPrismicButton field={slice.primary.button_link}>
+        <HyamPrismicButton field={slice.primary.button_link} {...buttonProps}>
           {slice.primary.button_label}
         </HyamPrismicButton>
       </div>

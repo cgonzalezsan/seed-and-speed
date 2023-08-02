@@ -27,7 +27,7 @@ export const componentsConfig: ComponentsConfig =
       },
       styles: {
         container: "pt-0",
-        item_heading: "border-none",
+        item_heading: "border-none gap-4 ",
         item_question:
           "hyam-text-h5 font-medium",
         item_answer: "visible",
@@ -86,6 +86,22 @@ export const componentsConfig: ComponentsConfig =
       styles: {
         headline:
           "hyam-text-body font-medium uppercase",
+      },
+      buttonProps: {
+        customIcon: (
+          <svg
+            className="h-4 w-4 rotate-45"
+            xmlns="http://www.w3.org/2000/svg"
+            width="32"
+            height="32"
+            viewBox="0 0 32 32"
+          >
+            <path
+              fill="currentColor"
+              d="M16 4L6 14l1.41 1.41L15 7.83V28h2V7.83l7.59 7.58L26 14L16 4z"
+            />
+          </svg>
+        ),
       },
     },
     HyamPrismicDocumentNavBar_Drawer: {
