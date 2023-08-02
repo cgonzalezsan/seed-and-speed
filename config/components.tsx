@@ -17,7 +17,7 @@ export const componentsConfig: ComponentsConfig =
       },
       styles: {
         container: "pt-0",
-        item_heading: "border-hyam-light-grey",
+        item_heading: "border-none",
         item_question:
           "hyam-text-h5 font-medium",
         item_answer: "visible",
@@ -26,13 +26,16 @@ export const componentsConfig: ComponentsConfig =
           "xl:col-start-4",
           "col-span-6",
         ),
+        item_container:
+          "border-b border-hyam-light-grey",
         item_answer_open:
-          "h-auto opacity-100 hyam-text-h5 font-light",
+          "h-auto opacity-100 hyam-text-h5 font-light border-none mt-2",
       },
       icon: (
         <>
-          <span className="close block w-fit rounded-full border-2 border-hyam-black bg-hyam-primary-600 p-2">
+          <span className="close block w-fit rounded-full border-[1px] border-hyam-black bg-hyam-primary-600 fill-current stroke-none p-2 hover:bg-hyam-black hover:fill-hyam-primary-600">
             <svg
+              className="fill-inherit"
               xmlns="http://www.w3.org/2000/svg"
               width="16"
               height="17"
@@ -40,14 +43,8 @@ export const componentsConfig: ComponentsConfig =
               fill="none"
             >
               <g clip-path="url(#clip0_4384_1874)">
-                <path
-                  d="M7.2 0.984375H8.8V16.9944H7.2V0.984375Z"
-                  fill="#111111"
-                />
-                <path
-                  d="M16 8.18888V9.78988H0L8.74228e-08 8.18888H16Z"
-                  fill="#111111"
-                />
+                <path d="M7.2 0.984375H8.8V16.9944H7.2V0.984375Z" />
+                <path d="M16 8.18888V9.78988H0L8.74228e-08 8.18888H16Z" />
               </g>
               <defs>
                 <clipPath id="clip0_4384_1874">
@@ -61,18 +58,15 @@ export const componentsConfig: ComponentsConfig =
               </defs>
             </svg>
           </span>
-          <span className="open hidden w-fit rounded-full border-2 border-hyam-black bg-hyam-primary-600 p-2">
+          <span className="open hidden w-fit rounded-full border-[1px] border-hyam-black bg-hyam-primary-600 p-2  hover:bg-hyam-black hover:fill-hyam-primary-600">
             <svg
               xmlns="http://www.w3.org/2000/svg"
               width="16"
               height="17"
               viewBox="0 0 16 17"
-              fill="none"
+              fill="current"
             >
-              <path
-                d="M16 8.1875V9.7885H0L8.74228e-08 8.1875H16Z"
-                fill="#111111"
-              />
+              <path d="M16 8.1875V9.7885H0L8.74228e-08 8.1875H16Z" />
             </svg>
           </span>
         </>
