@@ -23,7 +23,7 @@ export const componentsConfig: ComponentsConfig =
         ),
         icon: "",
         icon_open:
-          "[&>.close]:hidden [&>.open]:block",
+          "[&>span>.close]:hidden [&>span>.open]:block",
       },
       styles: {
         container: "pt-0",
@@ -43,9 +43,9 @@ export const componentsConfig: ComponentsConfig =
       },
       icon: (
         <>
-          <span className="close block w-fit rounded-full border-[1px] border-hyam-black bg-hyam-primary-600 fill-current stroke-none p-2 hover:bg-hyam-black hover:fill-hyam-primary-600">
+          <span className="block w-fit rounded-full border-[1px] border-hyam-black bg-hyam-primary-600 fill-current stroke-none p-2 transition hover:bg-hyam-black hover:fill-hyam-primary-600">
             <svg
-              className="fill-inherit"
+              className="close fill-inherit"
               xmlns="http://www.w3.org/2000/svg"
               width="16"
               height="17"
@@ -67,9 +67,8 @@ export const componentsConfig: ComponentsConfig =
                 </clipPath>
               </defs>
             </svg>
-          </span>
-          <span className="open hidden w-fit rounded-full border-[1px] border-hyam-black bg-hyam-primary-600 p-2  hover:bg-hyam-black hover:fill-hyam-primary-600">
             <svg
+              className="open hidden"
               xmlns="http://www.w3.org/2000/svg"
               width="16"
               height="17"
