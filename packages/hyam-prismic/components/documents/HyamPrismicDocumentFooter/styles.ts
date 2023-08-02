@@ -2,7 +2,8 @@ import cn from "classnames";
 
 export const styles = {
   container: "w-full hyam-layout-container",
-  layout_container: "hyam-slice-container hyam-layout",
+  layout_container:
+    "hyam-slice-container hyam-layout",
 
   top_container: "hyam-cols",
   brand_container: cn(
@@ -14,15 +15,16 @@ export const styles = {
   ),
   brand_logo: "mb-6",
   brand_description: "text-hyam-gray-500",
-  social_icons_container: "flex mt-6 mb-12 xl:mb-0",
+  social_icons_container:
+    "flex mt-6 mb-12 xl:mb-0",
   social_media_icon: "mr-8 cursor-pointer",
   links_container: cn(
     //
     "hyam-cols",
     "gap-y-8",
-    "col-start-1 col-span-2 grid-cols-2",
-    "md:col-start-1 md:col-span-6 md:grid-cols-6",
-    "xl:col-start-5 xl:col-span-8 xl:grid-cols-8",
+    "col-span-2 col-start-1 grid-cols-2",
+    "md:col-span-6 md:col-start-1 md:grid-cols-6",
+    "xl:col-span-8 xl:col-start-5 xl:grid-cols-8",
     "xl:gap-y-0",
   ),
   link_col_container: cn(
@@ -55,4 +57,5 @@ export const constants = {
   social_media_icon_width: 18,
 };
 
-export type HyamPrismicFooterDocumentStyles = typeof styles;
+export type HyamPrismicDocumentFooterStyles =
+  typeof styles;

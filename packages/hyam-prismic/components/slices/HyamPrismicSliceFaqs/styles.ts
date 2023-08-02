@@ -60,9 +60,9 @@ export const styles = {
     "border-b-grey border-b",
   ),
 
-  icon: "shrink-0",
+  chevron: "shrink-0",
 
-  icon_open: "-scale-y-100",
+  flip: "-scale-y-100",
 };
 
 export type HyamPrismicSliceFaqsStyles =

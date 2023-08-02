@@ -13,7 +13,6 @@ export type HyamPrismicSliceFaqsProps = {
   slice: FaqsSlice;
   styles?: Partial<HyamPrismicSliceFaqsStyles>;
   stylesReplace?: Partial<HyamPrismicSliceFaqsStyles>;
-  icon?: JSX.Element;
 };
 
 type FaqsSplitProps = {
@@ -83,10 +82,8 @@ export const _HyamPrismicSliceFaqs = ({
             <div className={styles.item_container} onClick={() => handleAccordion(index)}>
               <div className={styles.item_heading}>
                 <h6 className={styles.item_question}>{item.question}</h6>
-                <div
-                  className={cn(styles.icon, { [styles.icon_open]: index === current })}
-                >
-                  {props.icon}
+                <div className={cn(styles.chevron, { [styles.flip]: index === current })}>
+                  <ChevronDown />
                 </div>
               </div>
               <div

@@ -1,32 +1,8 @@
 import _ from "lodash";
 import { FooterLinkColumnSlice } from ".slicemachine/prismicio";
 import { styles as moduleStyles, HyamPrismicSliceFooterLinkColumnStyles } from "./styles";
-import { mergeStyles } from "hyam-core/utils";
 import { HyamPrismicRichText, HyamPrismicLink } from "hyam-prismic/components";
-
-type Defaults = {};
-type ConfigureProps = {
-  styles?: Partial<HyamPrismicSliceFooterLinkColumnStyles>;
-  stylesReplace?: Partial<HyamPrismicSliceFooterLinkColumnStyles>;
-  defaults?: Defaults;
-};
-const config = {
-  styles: moduleStyles,
-  defaults: {} as Defaults,
-};
-const configure = ({
-  styles = {},
-  stylesReplace = {},
-  defaults = {},
-}: ConfigureProps) => {
-  config.styles = mergeStyles(
-    moduleStyles,
-    styles,
-    stylesReplace,
-    "HyamPrismicSliceFooterLinkColumn",
-  );
-  config.defaults = { ...config.defaults, ...defaults };
-};
+import { withConfigure } from "hyam-core/utils/withConfigure";
 
 export type HyamPrismicSliceFooterLinkColumnProps = {
   slice: FooterLinkColumnSlice;
@@ -34,21 +10,12 @@ export type HyamPrismicSliceFooterLinkColumnProps = {
   stylesReplace?: Partial<HyamPrismicSliceFooterLinkColumnStyles>;
 };
 
-export const HyamPrismicSliceFooterLinkColumn = (
+const _HyamPrismicSliceFooterLinkColumn = (
   props: HyamPrismicSliceFooterLinkColumnProps,
 ) => {
-  const {
-    styles: propsStyles = {},
-    slice,
-    stylesReplace: propsStylesReplace = {},
-  } = props;
+  const { slice } = props;
   const { primary, items } = slice;
-  const styles = mergeStyles(
-    config.styles,
-    propsStyles,
-    propsStylesReplace,
-    "HyamPrismicSliceFooterLinkColumn",
-  );
+  const styles = props.styles as HyamPrismicSliceFooterLinkColumnStyles;
 
   return (
     <div className={styles.container}>
@@ -67,4 +34,11 @@ export const HyamPrismicSliceFooterLinkColumn = (
   );
 };
 
-HyamPrismicSliceFooterLinkColumn.configure = configure;
+export const HyamPrismicSliceFooterLinkColumn = withConfigure<
+  HyamPrismicSliceFooterLinkColumnProps,
+  HyamPrismicSliceFooterLinkColumnStyles
+>({
+  componentName: "HyamPrismicSliceFooterLinkColumn",
+  Component: _HyamPrismicSliceFooterLinkColumn,
+  moduleStyles,
+});

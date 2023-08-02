@@ -3,9 +3,8 @@ import { FooterDocument } from ".slicemachine/prismicio";
 import {
   styles as moduleStyles,
   constants,
-  HyamPrismicFooterDocumentStyles,
+  HyamPrismicDocumentFooterStyles,
 } from "./styles";
-import { mergeStyles } from "hyam-core/utils";
 import { PrismicNextImage } from "@prismicio/next";
 import {
   HyamPrismicRichText,
@@ -13,46 +12,19 @@ import {
   HyamPrismicLink,
   HyamPrismicLangSwitchButton,
 } from "hyam-prismic/components";
-
-type Defaults = {};
-type ConfigureProps = {
-  styles?: Partial<HyamPrismicFooterDocumentStyles>;
-  stylesReplace?: Partial<HyamPrismicFooterDocumentStyles>;
-  defaults?: Defaults;
-};
-const config = {
-  styles: moduleStyles,
-  defaults: {} as Defaults,
-};
-const configure = ({
-  styles = {},
-  stylesReplace = {},
-  defaults = {},
-}: ConfigureProps) => {
-  config.styles = mergeStyles(
-    moduleStyles,
-    styles,
-    stylesReplace,
-    "HyamPrismicDocumentFooter",
-  );
-  config.defaults = { ...config.defaults, ...defaults };
-};
+import { withConfigure } from "hyam-core/utils/withConfigure";
 
 export type HyamPrismicDocumentFooterProps = {
   document: FooterDocument;
   styles?: Record<string, string>;
 };
 
-export const HyamPrismicDocumentFooter = ({
+const _HyamPrismicDocumentFooter = ({
   document,
-  styles: propsStyles = {},
+  ...props
 }: HyamPrismicDocumentFooterProps) => {
-  const styles = mergeStyles(
-    moduleStyles,
-    propsStyles,
-    config.styles,
-    "HyamPrismicDocumentFooter",
-  );
+  const styles = props.styles as HyamPrismicDocumentFooterStyles;
+
   if (!document?.data) return <div>HyamPrismicDocumentFooter: Missing data</div>;
 
   const { data } = document;
@@ -108,4 +80,11 @@ export const HyamPrismicDocumentFooter = ({
   );
 };
 
-HyamPrismicDocumentFooter.configure = configure;
+export const HyamPrismicDocumentFooter = withConfigure<
+  HyamPrismicDocumentFooterProps,
+  HyamPrismicDocumentFooterStyles
+>({
+  componentName: "HyamPrismicDocumentFooter",
+  Component: _HyamPrismicDocumentFooter,
+  moduleStyles,
+});
