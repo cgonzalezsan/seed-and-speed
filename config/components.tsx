@@ -6,6 +6,7 @@ import HamburgerClose from "src/svg/hamburger-close-36px.svg";
 export const componentsConfig: ComponentsConfig =
   {
     HyamPrismicDocumentFooter: {
+      socialMediaLinksPosition: "bottom",
       styles: {
         container: "bg-hyam-white",
       },

@@ -17,18 +17,39 @@ import { withConfigure } from "hyam-core/utils/withConfigure";
 export type HyamPrismicDocumentFooterProps = {
   document: FooterDocument;
   styles?: Record<string, string>;
+  socialMediaLinksPosition?: "top" | "bottom";
 };
 
-const _HyamPrismicDocumentFooter = ({
-  document,
-  ...props
-}: HyamPrismicDocumentFooterProps) => {
+const SocialMediaLinks = (props: HyamPrismicDocumentFooterProps) => {
   const styles = props.styles as HyamPrismicDocumentFooterStyles;
+  const data = props.document.data;
+
+  return (
+    <div className={styles.social_icons_container}>
+      {_.map(data.social_media_links, ({ social_media_icon, social_media_link }, i) => (
+        <HyamPrismicLink key={i} field={social_media_link}>
+          <PrismicNextImage
+            className={styles.social_media_icon}
+            field={social_media_icon}
+            width={constants.social_media_icon_width}
+            height={constants.social_media_icon_width}
+          />
+        </HyamPrismicLink>
+      ))}
+    </div>
+  );
+};
+
+const _HyamPrismicDocumentFooter = (props: HyamPrismicDocumentFooterProps) => {
+  const styles = props.styles as HyamPrismicDocumentFooterStyles;
+
+  const document = props.document;
 
   if (!document?.data) return <div>HyamPrismicDocumentFooter: Missing data</div>;
 
   const { data } = document;
   const { slices } = data;
+  const { socialMediaLinksPosition = "top" } = props;
 
   return (
     <div className={styles.container}>
@@ -40,22 +61,8 @@ const _HyamPrismicDocumentFooter = ({
               styles={{ all: styles.brand_description }}
               field={data.description}
             />
-            <div className={styles.social_icons_container}>
-              {_.map(
-                data.social_media_links,
-                ({ social_media_icon, social_media_link }, i) => (
-                  <HyamPrismicLink key={i} field={social_media_link}>
-                    <PrismicNextImage
-                      className={styles.social_media_icon}
-                      field={social_media_icon}
-                      width={constants.social_media_icon_width}
-                      height={constants.social_media_icon_width}
-                    />
-                  </HyamPrismicLink>
-                ),
-              )}
-            </div>
           </div>
+          {socialMediaLinksPosition === "top" && <SocialMediaLinks {...props} />}
           <div className={styles.links_container}>
             {renderSlicesToArray({
               slices,
@@ -64,6 +71,7 @@ const _HyamPrismicDocumentFooter = ({
           </div>
         </div>
         <div className={styles.bottom_container}>
+          {socialMediaLinksPosition === "bottom" && <SocialMediaLinks {...props} />}
           <HyamPrismicRichText
             styles={{ all: styles.copyright_information }}
             field={data.copyright_information}
