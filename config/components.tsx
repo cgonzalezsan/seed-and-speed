@@ -17,7 +17,7 @@ export const componentsConfig: ComponentsConfig =
       },
       styles: {
         container: "pt-0",
-        item_heading: "border-none",
+        item_heading: "border-none gap-4 ",
         item_question:
           "hyam-text-h5 font-medium",
         item_answer: "visible",
