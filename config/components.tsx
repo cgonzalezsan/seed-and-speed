@@ -5,6 +5,16 @@ import HamburgerClose from "src/svg/hamburger-close-36px.svg";
 
 export const componentsConfig: ComponentsConfig =
   {
+    HyamPrismicDocumentFooter: {
+      styles: {
+        container: "bg-hyam-white",
+      },
+    },
+    HyamPrismicSliceFooterLinkColumn: {
+      styles: {
+        item_link: "text-hyam-black",
+      },
+    },
     HyamPrismicSliceFaqs: {
       stylesReplace: {
         item_answer: cn(
