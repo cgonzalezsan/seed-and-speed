@@ -35,7 +35,7 @@ export const _HyamPrismicSliceHeroSimple = (props: HyamPrismicSliceHeroSimplePro
     Left: styles.container,
     Center: styles.container,
     Full: styles.container_full,
-    "Full Colored Background": styles.content_full_colored,
+    "Full Colored Background": styles.container_full_colored,
   }[layout];
 
   const styles_headline = {
@@ -43,7 +43,7 @@ export const _HyamPrismicSliceHeroSimple = (props: HyamPrismicSliceHeroSimplePro
     Left: styles.headline,
     Center: styles.headline,
     Full: styles.headline_full,
-    "Full Colored Background": styles.content_full_colored,
+    "Full Colored Background": styles.headline_full_colored,
   }[layout];
 
   const styles_subheadline = {
@@ -51,7 +51,7 @@ export const _HyamPrismicSliceHeroSimple = (props: HyamPrismicSliceHeroSimplePro
     Left: styles.subheadline,
     Center: styles.subheadline,
     Full: styles.subheadline_full,
-    "Full Colored Background": styles.content_full_colored,
+    "Full Colored Background": styles.subheadline_full_colored,
   }[layout];
 
   const isLongHeadline = hasLongWord(slice.primary.headline);

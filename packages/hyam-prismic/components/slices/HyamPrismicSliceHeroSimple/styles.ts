@@ -7,7 +7,12 @@ export const styles = {
   container: cn(
     "hyam-slice-container hyam-cols",
   ),
-  container_full: cn("hyam-slice-container"),
+  container_full: cn(
+    "hyam-slice-container hyam-layout-full-width  ml-0 -translate-x-1/2",
+  ),
+  container_full_colored: cn(
+    "hyam-slice-container hyam-layout-full-width  ml-0 -translate-x-1/2",
+  ),
 
   content_flex_left: cn(
     content_flex,
@@ -23,12 +28,12 @@ export const styles = {
   ),
   content_full: cn(
     content_flex,
-    "hyam-layout-full-width ml-0 flex max-w-5xl -translate-x-1/2 items-center px-8 text-center",
+    "mx-auto flex max-w-5xl items-center px-8 text-center",
   ),
 
   content_full_colored: cn(
     content_flex,
-    "hyam-layout-full-width ml-0 flex max-w-5xl -translate-x-1/2 items-center px-8 text-center",
+    " mx-auto flex max-w-5xl items-center px-8 text-center",
   ),
 
   headline: "hyam-text-h1 text-black mb-4",
