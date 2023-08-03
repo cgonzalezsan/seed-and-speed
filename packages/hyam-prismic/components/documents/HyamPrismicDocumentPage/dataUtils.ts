@@ -50,6 +50,48 @@ export const hyamPrismicDocumentPageGetStaticProps: GetStaticProps = async ({
               }
             }
           }
+          ...on portfolio_company_overview {
+            variation {
+              ...on default {
+                primary {
+                  ...primaryFields
+                  sorting {
+                    ...on portfolio_company_sorting {
+                      portfolio_companies {
+                        portfolio_company {
+                          ...portfolio_companyFields
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+          ...on portfolio_company_featured {
+            variation {
+              ...on rows {
+                primary {
+                  ...primaryFields
+                }
+                items {
+                  portfolio_company {
+                    ...portfolio_companyFields
+                  }
+                }
+              }
+              ...on carousel {
+                primary {
+                  ...primaryFields
+                }
+                items {
+                  portfolio_company {
+                    ...portfolio_companyFields
+                  }
+                }
+              }
+            }
+          }
           ...on blog_post_overview {
             variation {
               ...on default {

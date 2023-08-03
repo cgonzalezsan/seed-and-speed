@@ -7,9 +7,7 @@ export const styles = {
   container: cn(
     "hyam-slice-container hyam-cols",
   ),
-  container_full: cn(
-    "hyam-slice-container",
-  ),
+  container_full: cn("hyam-slice-container"),
 
   content_flex_left: cn(
     content_flex,
@@ -17,15 +15,20 @@ export const styles = {
   ),
   content_flex_right: cn(
     content_flex,
-    "xl:col-start-7 items-start",
+    "items-start xl:col-start-7",
   ),
   content_flex_center: cn(
     content_flex,
-    "xl:col-start-3 text-center items-center",
+    "items-center text-center xl:col-start-3",
   ),
   content_full: cn(
     content_flex,
-    "hyam-layout-full-width flex text-center max-w-5xl items-center -translate-x-1/2 ml-0 px-8",
+    "hyam-layout-full-width ml-0 flex max-w-5xl -translate-x-1/2 items-center px-8 text-center",
+  ),
+
+  content_full_colored: cn(
+    content_flex,
+    "hyam-layout-full-width ml-0 flex max-w-5xl -translate-x-1/2 items-center px-8 text-center",
   ),
 
   headline: "hyam-text-h1 text-black mb-4",
@@ -35,6 +38,10 @@ export const styles = {
   subheadline_full:
     "hyam-text-h5 text-black mb-8 md:mb-6",
   headline_full: "hyam-text-h1 text-black mb-4",
+  subheadline_full_colored:
+    "hyam-text-h5 text-black mb-8 md:mb-6",
+  headline_full_colored:
+    "hyam-text-h1 text-black mb-4",
 };
 
 export type HyamPrismicSliceHeroSimpleStyles =

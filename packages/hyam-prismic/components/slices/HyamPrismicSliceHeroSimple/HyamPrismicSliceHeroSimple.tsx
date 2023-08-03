@@ -6,7 +6,6 @@ import { mergeStyles } from "hyam-core/utils";
 import { hasLongWord } from "hyam-prismic/utils/richText";
 import { withConfigure } from "hyam-core/utils/withConfigure";
 
-
 export type HyamPrismicSliceHeroSimpleProps = {
   slice: HeroSimpleSlice;
   styles?: Partial<HyamPrismicSliceHeroSimpleStyles>;
@@ -27,28 +26,32 @@ export const _HyamPrismicSliceHeroSimple = (props: HyamPrismicSliceHeroSimplePro
     Right: styles.content_flex_right,
     Left: styles.content_flex_left,
     Center: styles.content_flex_center,
-    Full: styles.content_full, 
+    Full: styles.content_full,
+    "Full Colored Background": styles.content_full_colored,
   }[layout];
 
   const styles_container = {
     Right: styles.container,
     Left: styles.container,
     Center: styles.container,
-    Full: styles.container_full, 
+    Full: styles.container_full,
+    "Full Colored Background": styles.content_full_colored,
   }[layout];
 
   const styles_headline = {
     Right: styles.headline,
     Left: styles.headline,
     Center: styles.headline,
-    Full: styles.headline_full, 
+    Full: styles.headline_full,
+    "Full Colored Background": styles.content_full_colored,
   }[layout];
 
   const styles_subheadline = {
     Right: styles.subheadline,
     Left: styles.subheadline,
     Center: styles.subheadline,
-    Full: styles.subheadline_full, 
+    Full: styles.subheadline_full,
+    "Full Colored Background": styles.content_full_colored,
   }[layout];
 
   const isLongHeadline = hasLongWord(slice.primary.headline);
@@ -77,8 +80,8 @@ export const _HyamPrismicSliceHeroSimple = (props: HyamPrismicSliceHeroSimplePro
 };
 
 export const HyamPrismicSliceHeroSimple = withConfigure<
-HyamPrismicSliceHeroSimpleProps,
-HyamPrismicSliceHeroSimpleStyles
+  HyamPrismicSliceHeroSimpleProps,
+  HyamPrismicSliceHeroSimpleStyles
 >({
   componentName: "HyamPrismicSliceHeroSimple",
   Component: _HyamPrismicSliceHeroSimple,

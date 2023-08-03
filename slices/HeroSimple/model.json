@@ -15,7 +15,9 @@
           "type": "StructuredText",
           "config": {
             "label": "Headline",
-            "labels": ["underline"],
+            "labels": [
+              "underline"
+            ],
             "placeholder": "",
             "allowTargetBlank": true,
             "multi": "strong,em,hyperlink,heading1"
@@ -50,7 +52,11 @@
           "config": {
             "label": "Button Style",
             "placeholder": "",
-            "options": ["Contained Button", "Outline Button", "Text Button"]
+            "options": [
+              "Contained Button",
+              "Outline Button",
+              "Text Button"
+            ]
           }
         },
         "layout": {
@@ -58,7 +64,13 @@
           "config": {
             "label": "Layout",
             "placeholder": "",
-            "options": ["Left", "Center", "Right", "Full"]
+            "options": [
+              "Left",
+              "Center",
+              "Right",
+              "Full",
+              "Full Colored Background"
+            ]
           }
         }
       },
