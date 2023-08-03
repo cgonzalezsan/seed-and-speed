@@ -22,6 +22,8 @@ import ImageGallery from './ImageGallery';
 import IubendaDocument from './IubendaDocument';
 import JobsOverview from './JobsOverview';
 import LogoSlider from './LogoSlider';
+import PortfolioCompanyFeatured from './PortfolioCompanyFeatured';
+import PortfolioCompanyOverview from './PortfolioCompanyOverview';
 import RichText from './RichText';
 import Showcase from './Showcase';
 import SocialProof from './SocialProof';
@@ -51,6 +53,8 @@ export {
 	IubendaDocument,
 	JobsOverview,
 	LogoSlider,
+	PortfolioCompanyFeatured,
+	PortfolioCompanyOverview,
 	RichText,
 	Showcase,
 	SocialProof,
@@ -81,6 +85,8 @@ export const components = {
 	iubenda_document: IubendaDocument,
 	jobs_overview: JobsOverview,
 	logo_slider: LogoSlider,
+	portfolio_company_featured: PortfolioCompanyFeatured,
+	portfolio_company_overview: PortfolioCompanyOverview,
 	rich_text: RichText,
 	showcase: Showcase,
 	social_proof: SocialProof,

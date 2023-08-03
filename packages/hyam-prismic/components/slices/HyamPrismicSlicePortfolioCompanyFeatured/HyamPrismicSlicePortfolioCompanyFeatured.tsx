@@ -13,16 +13,16 @@ export type HyamPrismicSlicePortfolioCompanyFeaturedProps = {
 };
 
 const _HyamPrismicSlicePortfolioCompanyFeatured = (
-  props: HyamPrismicSlicePortfolioCompanyFeaturedProps
+  props: HyamPrismicSlicePortfolioCompanyFeaturedProps,
 ) => {
   const { slice } = props;
   const styles = props.styles as HyamPrismicSlicePortfolioCompanyFeaturedStyles;
 
-  console.log("___ HyamPrismicSlicePortfolioCompanyFeatured", slice);
+  console.log("___ HyamPrismicSlicePortfolioCompanyFeatured", slice.variation, slice);
 
   return (
     <div className={styles.container}>
-      PortfolioCompanyFeatured
+      PortfolioCompanyFeatured variation = {slice.variation}
     </div>
   );
 };

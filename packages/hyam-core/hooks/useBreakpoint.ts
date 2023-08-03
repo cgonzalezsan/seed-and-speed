@@ -23,7 +23,6 @@ export const useBreakpoint: () => BreakpointName = () => {
   useEffect(() => {
     const newBreakpoint = getNewBreakpoint(width);
     if (newBreakpoint !== breakpoint) {
-      console.log("___ useBreakpoint", newBreakpoint);
       setBreakpoint(newBreakpoint);
     }
   }, [width, breakpoint]);
