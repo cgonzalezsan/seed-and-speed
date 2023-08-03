@@ -71,7 +71,10 @@ export const _HyamPrismicSliceHeroSimple = (props: HyamPrismicSliceHeroSimplePro
           styles={{ all: styles_subheadline }}
           field={slice.primary.subheadline}
         />
-        <HyamPrismicButton field={slice.primary.button_link}>
+        <HyamPrismicButton
+          field={slice.primary.button_link}
+          variant={slice.primary.button_style}
+        >
           {slice.primary.button_label}
         </HyamPrismicButton>
       </div>
