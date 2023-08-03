@@ -28,6 +28,39 @@
       },
       "items": {},
       "imageUrl": "https://images.prismic.io/slice-machine/621a5ec4-0387-4bc5-9860-2dd46cbc07cd_default_ss.png?auto=compress,format"
+    },
+    {
+      "id": "fullScreen",
+      "name": "Full Screen",
+      "docURL": "...",
+      "version": "sktwi1xtmkfgx8626",
+      "description": "IFrame",
+      "primary": {
+        "iframe_url": {
+          "type": "Text",
+          "config": {
+            "label": "IFrame Url",
+            "placeholder": ""
+          }
+        },
+        "iframe_title": {
+          "type": "Text",
+          "config": {
+            "label": "IFrame Title",
+            "placeholder": ""
+          }
+        },
+        "close_button_link": {
+          "type": "Link",
+          "config": {
+            "label": "Close Button Link",
+            "placeholder": "",
+            "select": null
+          }
+        }
+      },
+      "items": {},
+      "imageUrl": "https://images.prismic.io/slice-machine/621a5ec4-0387-4bc5-9860-2dd46cbc07cd_default_ss.png?auto=compress,format"
     }
   ]
 }

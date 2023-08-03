@@ -20,5 +20,34 @@
         "value": []
       }
     ]
+  },
+  {
+    "__TYPE__": "SharedSliceContent",
+    "variation": "fullScreen",
+    "primary": {
+      "iframe_url": {
+        "__TYPE__": "FieldContent",
+        "value": "kept",
+        "type": "Text"
+      },
+      "iframe_title": {
+        "__TYPE__": "FieldContent",
+        "value": "mathematics",
+        "type": "Text"
+      },
+      "close_button_link": {
+        "__TYPE__": "LinkContent",
+        "value": {
+          "__TYPE__": "ExternalLink",
+          "url": "http://twitter.com"
+        }
+      }
+    },
+    "items": [
+      {
+        "__TYPE__": "GroupItemContent",
+        "value": []
+      }
+    ]
   }
 ]
