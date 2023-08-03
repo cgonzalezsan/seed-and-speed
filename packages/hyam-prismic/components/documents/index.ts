@@ -5,4 +5,4 @@ export * from "./HyamPrismicDocumentNavBar_Drawer";
 export * from "./HyamPrismicDocumentFooterSimple";
 export * from "./HyamPrismicDocumentBlogPost";
 export * from "./HyamPrismicDocumentJobPost";
-export * from "./HyamPrismicDocumentCaseStudy";
+export * from "./HyamPrismicDocumentPortfolioCompany";
