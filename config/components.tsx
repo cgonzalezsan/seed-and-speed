@@ -394,6 +394,15 @@ export const componentsConfig: ComponentsConfig =
           "mx-8 max-w-2xl text-left ",
           "mt-8 sm:mt-14 md:mt-32",
         ),
+        headline_full_colored:
+          "[&>span]:whitespace-nowrap [&>span]:decoration-hyam-primary-600 [&>span]:underline-offset-[10px] md:[&>span]:underline-offset-[15px]",
+        content_full_colored: "",
+        subheadline_full_colored: cn(
+          "max-w-2xl px-8 font-light lg:px-24",
+          "mt-12 mb-6 sm:mt-14 md:mt-16 md:mb-6",
+        ),
+        container_full_colored:
+          "bg-hyam-primary-600 mt-4 pb-0 h-screen flex items-center sm:m-0 pt-0 overflow-hidden",
       },
     },
     HyamPrismicSliceRichText: {
