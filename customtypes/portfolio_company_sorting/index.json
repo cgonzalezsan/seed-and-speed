@@ -1,0 +1,28 @@
+{
+  "id": "portfolio_company_sorting",
+  "label": "Portfolio Company Sorting",
+  "repeatable": false,
+  "status": true,
+  "json": {
+    "Main": {
+      "portfolio_companies": {
+        "type": "Group",
+        "config": {
+          "label": "Portfolio Companies",
+          "fields": {
+            "portfolio_company": {
+              "type": "Link",
+              "config": {
+                "label": "Portfolio Company",
+                "select": "document",
+                "customtypes": [
+                  "portfolio_company"
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

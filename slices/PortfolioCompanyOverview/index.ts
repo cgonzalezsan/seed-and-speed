@@ -1,0 +1,2 @@
+import { HyamPrismicSlicePortfolioCompanyOverview } from "hyam-prismic/components/slices/HyamPrismicSlicePortfolioCompanyOverview";
+export default HyamPrismicSlicePortfolioCompanyOverview;
