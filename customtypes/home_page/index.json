@@ -67,6 +67,9 @@
             },
             "animated_video_hero": {
               "type": "SharedSlice"
+            },
+            "portfolio_company_featured": {
+              "type": "SharedSlice"
             }
           }
         }

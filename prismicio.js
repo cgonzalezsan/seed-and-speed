@@ -30,8 +30,8 @@ const routesPaths = [
     path: "/jobs/:uid",
   },
   {
-    type: "case_study",
-    path: "/case-studies/:uid",
+    type: "portfolio_company",
+    path: "/portfolio/:uid",
   },
 ];
 

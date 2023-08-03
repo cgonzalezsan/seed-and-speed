@@ -215,10 +215,10 @@ type BlogPostDocumentDataSlicesSlice = RichTextSlice | BlogPostOverviewSlice | C
  * @typeParam Lang - Language API ID of the document.
  */
 export type BlogPostDocument<Lang extends string = string> = prismicT.PrismicDocumentWithUID<Simplify<BlogPostDocumentData>, "blog_post", Lang>;
-/** Content for Case Study documents */
+/** Content for Case Study DELETEME documents */
 interface CaseStudyDocumentData {
     /**
-     * Slice Zone field in *Case Study*
+     * Slice Zone field in *Case Study DELETEME*
      *
      * - **Field Type**: Slice Zone
      * - **Placeholder**: *None*
@@ -229,7 +229,7 @@ interface CaseStudyDocumentData {
      */
     slices: prismicT.SliceZone<CaseStudyDocumentDataSlicesSlice>;
     /**
-     * Meta Title field in *Case Study*
+     * Meta Title field in *Case Study DELETEME*
      *
      * - **Field Type**: Text
      * - **Placeholder**: *None*
@@ -240,7 +240,7 @@ interface CaseStudyDocumentData {
      */
     meta_title: prismicT.KeyTextField;
     /**
-     * Meta Description field in *Case Study*
+     * Meta Description field in *Case Study DELETEME*
      *
      * - **Field Type**: Text
      * - **Placeholder**: *None*
@@ -251,7 +251,7 @@ interface CaseStudyDocumentData {
      */
     meta_description: prismicT.KeyTextField;
     /**
-     * Meta Image field in *Case Study*
+     * Meta Image field in *Case Study DELETEME*
      *
      * - **Field Type**: Image
      * - **Placeholder**: *None*
@@ -263,12 +263,12 @@ interface CaseStudyDocumentData {
     meta_image: prismicT.ImageField<never>;
 }
 /**
- * Slice for *Case Study → Slice Zone*
+ * Slice for *Case Study DELETEME → Slice Zone*
  *
  */
 type CaseStudyDocumentDataSlicesSlice = RichTextSlice | BlogPostOverviewSlice | CallToActionSlice | FeaturesSlice | FaqsSlice | ContentSlice | HeroBackgroundMediaSlice | HeroSimpleSlice | JobsOverviewSlice | HeroSplitSlice | LogoSliderSlice | ShowcaseSlice | TestimonialsSlice | SuccessStoriesSlice | SocialProofSlice | HorizontalDividerSlice;
 /**
- * Case Study document from Prismic
+ * Case Study DELETEME document from Prismic
  *
  * - **API ID**: `case_study`
  * - **Repeatable**: `true`
@@ -574,7 +574,7 @@ interface HomePageDocumentData {
  * Slice for *Home Page → Slice Zone*
  *
  */
-type HomePageDocumentDataSlicesSlice = LogoSliderSlice | RichTextSlice | HeroBackgroundMediaSlice | SocialProofSlice | SuccessStoriesSlice | TestimonialsSlice | ShowcaseSlice | JobsOverviewSlice | HeroSplitSlice | HeroSimpleSlice | ContentSlice | FaqsSlice | FeaturesSlice | CallToActionSlice | BlogPostOverviewSlice | HorizontalDividerSlice | AnimatedVideoHeroSlice;
+type HomePageDocumentDataSlicesSlice = LogoSliderSlice | RichTextSlice | HeroBackgroundMediaSlice | SocialProofSlice | SuccessStoriesSlice | TestimonialsSlice | ShowcaseSlice | JobsOverviewSlice | HeroSplitSlice | HeroSimpleSlice | ContentSlice | FaqsSlice | FeaturesSlice | CallToActionSlice | BlogPostOverviewSlice | HorizontalDividerSlice | AnimatedVideoHeroSlice | PortfolioCompanyFeaturedSlice;
 /**
  * Home Page document from Prismic
  *
