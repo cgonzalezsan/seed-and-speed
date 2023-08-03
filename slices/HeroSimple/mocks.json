@@ -29,6 +29,11 @@
         "__TYPE__": "FieldContent",
         "value": "Full",
         "type": "Select"
+      },
+      "button_style": {
+        "__TYPE__": "FieldContent",
+        "value": "Contained Secondary Button",
+        "type": "Select"
       }
     },
     "items": [
