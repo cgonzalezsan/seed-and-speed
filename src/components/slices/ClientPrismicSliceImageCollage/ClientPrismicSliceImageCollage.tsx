@@ -51,23 +51,23 @@ const _ClientPrismicSliceImageCollage = (props: ClientPrismicSliceImageCollagePr
       </div>
       {/* Static image */}
       <div className="block lg:hidden">
-        <div className="absolute top-0 left-0 max-w-[12rem] md:max-w-[16rem]">
+        <div className="absolute top-0 left-0 max-w-[9rem] md:max-w-[16rem]">
           <PrismicNextImage field={slice.items[0].image} />
         </div>
-        <div className="absolute right-32 top-32 z-10 max-w-[5rem] md:right-36 md:max-w-[9rem]">
+        <div className="absolute right-32 top-24 z-10 max-w-[4rem] md:right-36 md:max-w-[9rem]">
           <PrismicNextImage field={slice.items[1].image} />
         </div>
 
-        <div className="absolute top-6 right-0 max-w-[12rem] md:right-2 md:max-w-[16rem]">
+        <div className="absolute top-6 right-0 max-w-[9rem] md:right-2 md:max-w-[16rem]">
           <PrismicNextImage field={slice.items[2].image} />
         </div>
-        <div className="absolute left-0 bottom-0  z-10 max-w-[5rem] md:max-w-[9rem]">
+        <div className="absolute left-0 bottom-0  z-10 max-w-[4rem] md:max-w-[9rem]">
           <PrismicNextImage field={slice.items[3].image} />
         </div>
-        <div className="absolute left-8 bottom-20 max-w-[12rem] md:max-w-[16rem]">
+        <div className="absolute left-8 bottom-20 max-w-[9rem] md:max-w-[16rem]">
           <PrismicNextImage field={slice.items[4].image} />
         </div>
-        <div className="absolute right-0 bottom-0 max-w-[12rem] md:max-w-[16rem]">
+        <div className="absolute right-0 bottom-0 max-w-[9rem] md:max-w-[16rem]">
           <PrismicNextImage field={slice.items[5].image} />
         </div>
       </div>
