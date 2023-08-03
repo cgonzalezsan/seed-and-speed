@@ -1,4 +1,5 @@
 import _ from "lodash";
+import { PortfolioCompanyDocument } from ".slicemachine/prismicio";
 import { GetStaticProps, GetStaticPaths } from "next";
 import { createClient } from "root/prismicio";
 import { getAllMultiLang, getPathsMultiLang } from "hyam-prismic/utils/prismicData";
@@ -24,7 +25,52 @@ export const hyamPrismicDocumentPortfolioCompanyGetStaticProps: GetStaticProps =
     lang: locale,
   });
 
+  const portfolio_company_sorting = await client.getSingle("portfolio_company_sorting", {
+    lang: locale,
+    graphQuery: `
+    {
+      portfolio_company_sorting {
+        portfolio_companies {
+          portfolio_company {
+            ...portfolio_companyFields
+          }
+        }
+      }
+    }
+    `,
+  });
+
+  const sortedCompanies = _.map(
+    portfolio_company_sorting.data.portfolio_companies,
+    (c) => {
+      const company = (c as any)?.portfolio_company as PortfolioCompanyDocument;
+
+      return {
+        url: company.url,
+        uid: company.uid,
+        hero_image: company.data.hero_image,
+        id: company.id,
+        type: company.type,
+        tags: company.tags,
+        lang: company.lang,
+        link_type: (company as any).link_type,
+      };
+    },
+  );
+
+  const index = _.findIndex(sortedCompanies, (c) => c.uid === uid);
+
+  const indexPrev = (index - 1 + sortedCompanies.length) % sortedCompanies.length;
+  const indexNext = (index + 1) % sortedCompanies.length;
+
+  const prevCompany = sortedCompanies[indexPrev];
+  const nextCompany = sortedCompanies[indexNext];
+
   return {
-    props: { document: portfolio_company || null },
+    props: {
+      document: portfolio_company || null,
+      nextCompany,
+      prevCompany,
+    },
   };
 };

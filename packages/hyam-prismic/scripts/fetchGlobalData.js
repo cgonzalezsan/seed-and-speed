@@ -1,7 +1,29 @@
 const { createClient } = require("../../../prismicio");
 const _ = require("lodash");
 const fs = require("fs");
-const hardCodedLocale = require("../../hyam-core/data/hardCodedLocale.json");
+const csvtojson = require("csvtojson");
+
+const getLocaleCsv = async () => {
+  return new Promise((resolve, reject) => {
+    csvtojson()
+      .fromFile("./packages/hyam-core/data/locale.csv")
+      .then((jsonObj) => {
+        const localeJson = { en: {}, de: {} };
+        _.each(jsonObj, (entry) => {
+          if (entry.EN) {
+            localeJson.en[entry.ID] = entry.EN;
+          }
+          if (entry.DE) {
+            localeJson.de[entry.ID] = entry.DE;
+          }
+          if (entry.ES) {
+            localeJson.es[entry.ID] = entry.ES;
+          }
+        });
+        resolve(localeJson);
+      });
+  });
+};
 
 const getSingle = async (client, documentType) => {
   try {
@@ -36,8 +58,10 @@ const getSingleMultiLang = async (client, documentType, all_languages) => {
 const fetchLocaleConfig = async (client, all_languages) => {
   const locale_config = await getSingleMultiLang(client, "locale_config", all_languages);
 
+  const localeCsv = await getLocaleCsv();
+
   return _.merge(
-    hardCodedLocale,
+    localeCsv,
     _.mapValues(locale_config, (l) => l.data),
   );
 };
