@@ -1,0 +1,54 @@
+{
+  "id": "portfolio_company_overview",
+  "type": "SharedSlice",
+  "name": "PortfolioCompanyOverview",
+  "description": "PortfolioCompanyOverview",
+  "variations": [
+    {
+      "id": "default",
+      "name": "Default",
+      "docURL": "...",
+      "version": "sktwi1xtmkfgx8626",
+      "description": "PortfolioCompanyOverview",
+      "primary": {
+        "eyebrow_headline": {
+          "type": "Text",
+          "config": {
+            "label": "Eyebrow Headline",
+            "placeholder": ""
+          }
+        },
+        "headline": {
+          "type": "StructuredText",
+          "config": {
+            "label": "Headline",
+            "placeholder": "",
+            "allowTargetBlank": true,
+            "multi": "hyperlink,heading2,heading3,strong,em"
+          }
+        },
+        "subheadline": {
+          "type": "StructuredText",
+          "config": {
+            "label": "Subheadline",
+            "placeholder": "",
+            "allowTargetBlank": true,
+            "multi": "strong,em,hyperlink,heading5"
+          }
+        },
+        "sorting": {
+          "type": "Link",
+          "config": {
+            "label": "Sorting",
+            "select": "document",
+            "customtypes": [
+              "portfolio_company_sorting"
+            ]
+          }
+        }
+      },
+      "items": {},
+      "imageUrl": "https://images.prismic.io/slice-machine/621a5ec4-0387-4bc5-9860-2dd46cbc07cd_default_ss.png?auto=compress,format"
+    }
+  ]
+}

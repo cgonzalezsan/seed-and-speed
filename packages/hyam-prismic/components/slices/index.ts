@@ -42,3 +42,7 @@ export * from "./HyamPrismicSliceHorizontalDivider";
 
 export * from "./HyamPrismicSliceImageGallery";
 
+export * from "./HyamPrismicSlicePortfolioCompanyOverview";
+
+export * from "./HyamPrismicSlicePortfolioCompanyFeatured";
+

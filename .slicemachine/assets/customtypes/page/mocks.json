@@ -1,14 +1,14 @@
 {
   "footer": {
     "__TYPE__": "FieldContent",
-    "value": "Footer Full",
+    "value": "Footer Simple",
     "type": "Select"
   },
   "slices": {
     "__TYPE__": "SliceContentType",
     "value": [
       {
-        "key": "success_stories$73e188fb-104e-484f-81ce-6542490092c9",
+        "key": "success_stories$e5dd3de7-8736-4f39-b61d-d6c4eb4ab492",
         "name": "success_stories",
         "widget": {
           "__TYPE__": "SharedSliceContent",
@@ -16,7 +16,7 @@
           "primary": {
             "eyebrow_headline": {
               "__TYPE__": "FieldContent",
-              "value": "hollow",
+              "value": "solve",
               "type": "Text"
             },
             "headline": {
@@ -25,7 +25,7 @@
                 {
                   "type": "heading2",
                   "content": {
-                    "text": "Church"
+                    "text": "Pattern"
                   }
                 }
               ]
@@ -36,26 +36,26 @@
                 {
                   "type": "heading5",
                   "content": {
-                    "text": "Music"
+                    "text": "Refer"
                   }
                 }
               ]
             },
             "button_label": {
               "__TYPE__": "FieldContent",
-              "value": "whose",
+              "value": "unusual",
               "type": "Text"
             },
             "button_link": {
               "__TYPE__": "LinkContent",
               "value": {
                 "__TYPE__": "ExternalLink",
-                "url": "https://slicemachine.dev"
+                "url": "https://prismic.io"
               }
             },
             "button_style": {
               "__TYPE__": "FieldContent",
-              "value": "Contained Button",
+              "value": "Text Button",
               "type": "Select"
             }
           },
@@ -69,13 +69,13 @@
                     "__TYPE__": "ImageContent",
                     "origin": {
                       "id": "main",
-                      "url": "https://images.unsplash.com/photo-1493119508027-2b584f234d6c",
-                      "width": 3424,
-                      "height": 3424
+                      "url": "https://images.unsplash.com/photo-1494173853739-c21f58b16055",
+                      "width": 3277,
+                      "height": 4092
                     },
-                    "url": "https://images.unsplash.com/photo-1493119508027-2b584f234d6c",
-                    "width": 3424,
-                    "height": 3424,
+                    "url": "https://images.unsplash.com/photo-1494173853739-c21f58b16055",
+                    "width": 3277,
+                    "height": 4092,
                     "edit": {
                       "zoom": 1,
                       "crop": {
@@ -91,7 +91,7 @@
                   "eyebrow_headline",
                   {
                     "__TYPE__": "FieldContent",
-                    "value": "piano",
+                    "value": "dust",
                     "type": "Text"
                   }
                 ],
@@ -103,7 +103,7 @@
                       {
                         "type": "heading4",
                         "content": {
-                          "text": "Plant"
+                          "text": "Effect"
                         }
                       }
                     ]
@@ -117,7 +117,7 @@
                       {
                         "type": "heading5",
                         "content": {
-                          "text": "Coming"
+                          "text": "Before"
                         }
                       }
                     ]
@@ -127,7 +127,7 @@
                   "button_label",
                   {
                     "__TYPE__": "FieldContent",
-                    "value": "news",
+                    "value": "root",
                     "type": "Text"
                   }
                 ],
@@ -137,7 +137,7 @@
                     "__TYPE__": "LinkContent",
                     "value": {
                       "__TYPE__": "ExternalLink",
-                      "url": "https://prismic.io"
+                      "url": "https://slicemachine.dev"
                     }
                   }
                 ],
@@ -145,7 +145,7 @@
                   "button_style",
                   {
                     "__TYPE__": "FieldContent",
-                    "value": "Text Button",
+                    "value": "Contained Button",
                     "type": "Select"
                   }
                 ]
@@ -155,7 +155,7 @@
         }
       },
       {
-        "key": "testimonials$d62cceba-76af-40d3-9a3a-f46246769c2f",
+        "key": "testimonials$d940b4de-dbda-4988-9ecf-1838aa612254",
         "name": "testimonials",
         "widget": {
           "__TYPE__": "SharedSliceContent",
@@ -163,7 +163,7 @@
           "primary": {
             "eyebrow_headline": {
               "__TYPE__": "FieldContent",
-              "value": "finally",
+              "value": "mysterious",
               "type": "Text"
             },
             "headline": {
@@ -172,7 +172,7 @@
                 {
                   "type": "heading2",
                   "content": {
-                    "text": "Direct"
+                    "text": "Seldom"
                   }
                 }
               ]
@@ -183,7 +183,7 @@
                 {
                   "type": "heading5",
                   "content": {
-                    "text": "Price"
+                    "text": "Telephone"
                   }
                 }
               ]
@@ -201,7 +201,7 @@
                       {
                         "type": "paragraph",
                         "content": {
-                          "text": "Laboris magna officia irure."
+                          "text": "Amet eiusmod pariatur esse id exercitation ad laborum. Fugiat amet anim enim."
                         }
                       }
                     ]
@@ -213,13 +213,13 @@
                     "__TYPE__": "ImageContent",
                     "origin": {
                       "id": "main",
-                      "url": "https://images.unsplash.com/photo-1587614295999-6c1c13675117",
-                      "width": 3810,
-                      "height": 5715
+                      "url": "https://images.unsplash.com/photo-1560762484-813fc97650a0",
+                      "width": 3344,
+                      "height": 2509
                     },
-                    "url": "https://images.unsplash.com/photo-1587614295999-6c1c13675117",
-                    "width": 3810,
-                    "height": 5715,
+                    "url": "https://images.unsplash.com/photo-1560762484-813fc97650a0",
+                    "width": 3344,
+                    "height": 2509,
                     "edit": {
                       "zoom": 1,
                       "crop": {
@@ -235,7 +235,7 @@
                   "name",
                   {
                     "__TYPE__": "FieldContent",
-                    "value": "search",
+                    "value": "south",
                     "type": "Text"
                   }
                 ],
@@ -243,7 +243,7 @@
                   "role",
                   {
                     "__TYPE__": "FieldContent",
-                    "value": "scene",
+                    "value": "determine",
                     "type": "Text"
                   }
                 ]
@@ -253,7 +253,7 @@
         }
       },
       {
-        "key": "logo_slider$2bded946-0edc-443f-9299-5cd80fac517b",
+        "key": "logo_slider$65e8856c-4284-4071-84d6-66dba685bdbc",
         "name": "logo_slider",
         "widget": {
           "__TYPE__": "SharedSliceContent",
@@ -261,7 +261,7 @@
           "primary": {
             "eyebrow_headline": {
               "__TYPE__": "FieldContent",
-              "value": "pink",
+              "value": "mean",
               "type": "Text"
             },
             "headline": {
@@ -270,7 +270,7 @@
                 {
                   "type": "heading2",
                   "content": {
-                    "text": "Telephone"
+                    "text": "Largest"
                   }
                 }
               ]
@@ -281,7 +281,7 @@
                 {
                   "type": "heading5",
                   "content": {
-                    "text": "Laugh"
+                    "text": "Whenever"
                   }
                 }
               ]
@@ -293,7 +293,7 @@
             },
             "button_label": {
               "__TYPE__": "FieldContent",
-              "value": "direct",
+              "value": "drink",
               "type": "Text"
             },
             "button_link": {
@@ -314,13 +314,13 @@
                     "__TYPE__": "ImageContent",
                     "origin": {
                       "id": "main",
-                      "url": "https://images.unsplash.com/photo-1576662712957-9c79ae1280f8",
-                      "width": 3456,
-                      "height": 3456
+                      "url": "https://images.unsplash.com/photo-1593642633279-1796119d5482",
+                      "width": 4016,
+                      "height": 6016
                     },
-                    "url": "https://images.unsplash.com/photo-1576662712957-9c79ae1280f8",
-                    "width": 3456,
-                    "height": 3456,
+                    "url": "https://images.unsplash.com/photo-1593642633279-1796119d5482",
+                    "width": 4016,
+                    "height": 6016,
                     "edit": {
                       "zoom": 1,
                       "crop": {
@@ -338,7 +338,7 @@
                     "__TYPE__": "LinkContent",
                     "value": {
                       "__TYPE__": "ExternalLink",
-                      "url": "http://google.com"
+                      "url": "https://prismic.io"
                     }
                   }
                 ]
@@ -348,7 +348,7 @@
         }
       },
       {
-        "key": "hero_split$34d41b19-b382-467a-8f27-c03e94edd97b",
+        "key": "hero_split$9000384a-7e10-45ad-94f9-79b885a9bdc5",
         "name": "hero_split",
         "widget": {
           "__TYPE__": "SharedSliceContent",
@@ -360,7 +360,7 @@
                 {
                   "type": "heading1",
                   "content": {
-                    "text": "Fought"
+                    "text": "Steep"
                   }
                 }
               ]
@@ -371,155 +371,14 @@
                 {
                   "type": "heading5",
                   "content": {
-                    "text": "Definition"
+                    "text": "Silver"
                   }
                 }
               ]
             },
             "button_label": {
               "__TYPE__": "FieldContent",
-              "value": "orbit",
-              "type": "Text"
-            },
-            "button_link": {
-              "__TYPE__": "LinkContent",
-              "value": {
-                "__TYPE__": "ExternalLink",
-                "url": "http://google.com"
-              }
-            },
-            "button_style": {
-              "__TYPE__": "FieldContent",
-              "value": "Outline Button",
-              "type": "Select"
-            },
-            "image": {
-              "__TYPE__": "ImageContent",
-              "origin": {
-                "id": "main",
-                "url": "https://images.unsplash.com/photo-1587905069134-008460d7a636",
-                "width": 3935,
-                "height": 5894
-              },
-              "url": "https://images.unsplash.com/photo-1587905069134-008460d7a636",
-              "width": 3935,
-              "height": 5894,
-              "edit": {
-                "zoom": 1,
-                "crop": {
-                  "x": 0,
-                  "y": 0
-                },
-                "background": "transparent"
-              },
-              "thumbnails": {}
-            },
-            "layout": {
-              "__TYPE__": "FieldContent",
-              "value": "Left",
-              "type": "Select"
-            }
-          },
-          "items": [
-            {
-              "__TYPE__": "GroupItemContent",
-              "value": []
-            }
-          ]
-        }
-      },
-      {
-        "key": "hero_simple$61da6e70-2757-4cad-b640-874996ec40ba",
-        "name": "hero_simple",
-        "widget": {
-          "__TYPE__": "SharedSliceContent",
-          "variation": "default",
-          "primary": {
-            "headline": {
-              "__TYPE__": "StructuredTextContent",
-              "value": [
-                {
-                  "type": "heading1",
-                  "content": {
-                    "text": "Speech"
-                  }
-                }
-              ]
-            },
-            "subheadline": {
-              "__TYPE__": "StructuredTextContent",
-              "value": [
-                {
-                  "type": "heading5",
-                  "content": {
-                    "text": "Slave"
-                  }
-                }
-              ]
-            },
-            "button_label": {
-              "__TYPE__": "FieldContent",
-              "value": "tight",
-              "type": "Text"
-            },
-            "button_link": {
-              "__TYPE__": "LinkContent",
-              "value": {
-                "__TYPE__": "ExternalLink",
-                "url": "http://twitter.com"
-              }
-            },
-            "button_style": {
-              "__TYPE__": "FieldContent",
-              "value": "Contained Button",
-              "type": "Select"
-            },
-            "layout": {
-              "__TYPE__": "FieldContent",
-              "value": "Center",
-              "type": "Select"
-            }
-          },
-          "items": [
-            {
-              "__TYPE__": "GroupItemContent",
-              "value": []
-            }
-          ]
-        }
-      },
-      {
-        "key": "hero_background_media$4e194e58-c107-46f4-88d1-6f3c79b936bd",
-        "name": "hero_background_media",
-        "widget": {
-          "__TYPE__": "SharedSliceContent",
-          "variation": "fullscreen_image_background",
-          "primary": {
-            "headline": {
-              "__TYPE__": "StructuredTextContent",
-              "value": [
-                {
-                  "type": "heading1",
-                  "content": {
-                    "text": "Disappear"
-                  }
-                }
-              ]
-            },
-            "subheadline": {
-              "__TYPE__": "StructuredTextContent",
-              "value": [
-                {
-                  "type": "heading5",
-                  "content": {
-                    "text": "Nature"
-                  }
-                }
-              ]
-            },
-            "button_label": {
-              "__TYPE__": "FieldContent",
-              "value": "orbit",
+              "value": "move",
               "type": "Text"
             },
             "button_link": {
@@ -531,7 +390,7 @@
             },
             "button_style": {
               "__TYPE__": "FieldContent",
-              "value": "Outline Button",
+              "value": "Text Button",
               "type": "Select"
             },
             "image": {
@@ -570,24 +429,19 @@
         }
       },
       {
-        "key": "features$7889403f-9420-4dc7-9403-56e5be72c262",
-        "name": "features",
+        "key": "hero_simple$ac5fb0eb-d330-45a7-9157-a5f3199ce0bd",
+        "name": "hero_simple",
         "widget": {
           "__TYPE__": "SharedSliceContent",
           "variation": "default",
           "primary": {
-            "eyebrow_headline": {
-              "__TYPE__": "FieldContent",
-              "value": "husband",
-              "type": "Text"
-            },
             "headline": {
               "__TYPE__": "StructuredTextContent",
               "value": [
                 {
-                  "type": "heading2",
+                  "type": "heading1",
                   "content": {
-                    "text": "Means"
+                    "text": "Printed"
                   }
                 }
               ]
@@ -598,120 +452,14 @@
                 {
                   "type": "heading5",
                   "content": {
-                    "text": "Locate"
+                    "text": "Learn"
                   }
                 }
               ]
             },
             "button_label": {
               "__TYPE__": "FieldContent",
-              "value": "slope",
-              "type": "Text"
-            },
-            "button_link": {
-              "__TYPE__": "LinkContent",
-              "value": {
-                "__TYPE__": "ExternalLink",
-                "url": "http://google.com"
-              }
-            },
-            "button_style": {
-              "__TYPE__": "FieldContent",
-              "value": "Outline Button",
-              "type": "Select"
-            },
-            "layout": {
-              "__TYPE__": "FieldContent",
-              "value": "Center",
-              "type": "Select"
-            }
-          },
-          "items": [
-            {
-              "__TYPE__": "GroupItemContent",
-              "value": [
-                [
-                  "icon",
-                  {
-                    "__TYPE__": "ImageContent",
-                    "origin": {
-                      "id": "main",
-                      "url": "https://images.unsplash.com/photo-1589652717521-10c0d092dea9",
-                      "width": 4752,
-                      "height": 3168
-                    },
-                    "url": "https://images.unsplash.com/photo-1589652717521-10c0d092dea9",
-                    "width": 4752,
-                    "height": 3168,
-                    "edit": {
-                      "zoom": 1,
-                      "crop": {
-                        "x": 0,
-                        "y": 0
-                      },
-                      "background": "transparent"
-                    },
-                    "thumbnails": {}
-                  }
-                ],
-                [
-                  "headline",
-                  {
-                    "__TYPE__": "FieldContent",
-                    "value": "crowd",
-                    "type": "Text"
-                  }
-                ],
-                [
-                  "description",
-                  {
-                    "__TYPE__": "FieldContent",
-                    "value": "difficulty",
-                    "type": "Text"
-                  }
-                ]
-              ]
-            }
-          ]
-        }
-      },
-      {
-        "key": "content$4e617f3f-d5c9-41fe-977a-f99da3e2a8bd",
-        "name": "content",
-        "widget": {
-          "__TYPE__": "SharedSliceContent",
-          "variation": "split_with_image",
-          "primary": {
-            "eyebrow_headline": {
-              "__TYPE__": "FieldContent",
-              "value": "impossible",
-              "type": "Text"
-            },
-            "headline": {
-              "__TYPE__": "StructuredTextContent",
-              "value": [
-                {
-                  "type": "heading2",
-                  "content": {
-                    "text": "Beyond"
-                  }
-                }
-              ]
-            },
-            "subheadline": {
-              "__TYPE__": "StructuredTextContent",
-              "value": [
-                {
-                  "type": "paragraph",
-                  "content": {
-                    "text": "Cillum consequat do duis dolor magna non anim et mollit eiusmod amet."
-                  }
-                }
-              ]
-            },
-            "button_label": {
-              "__TYPE__": "FieldContent",
-              "value": "route",
+              "value": "television",
               "type": "Text"
             },
             "button_link": {
@@ -723,33 +471,12 @@
             },
             "button_style": {
               "__TYPE__": "FieldContent",
-              "value": "Text Button",
+              "value": "Contained Button",
               "type": "Select"
-            },
-            "image": {
-              "__TYPE__": "ImageContent",
-              "origin": {
-                "id": "main",
-                "url": "https://images.unsplash.com/photo-1504198070170-4ca53bb1c1fa",
-                "width": 2747,
-                "height": 4120
-              },
-              "url": "https://images.unsplash.com/photo-1504198070170-4ca53bb1c1fa",
-              "width": 2747,
-              "height": 4120,
-              "edit": {
-                "zoom": 1,
-                "crop": {
-                  "x": 0,
-                  "y": 0
-                },
-                "background": "transparent"
-              },
-              "thumbnails": {}
             },
             "layout": {
               "__TYPE__": "FieldContent",
-              "value": "Left",
+              "value": "Right",
               "type": "Select"
             }
           },
@@ -762,24 +489,19 @@
         }
       },
       {
-        "key": "call_to_action$d4632fe1-14d6-4331-a7a2-9a1922b7f71d",
-        "name": "call_to_action",
+        "key": "hero_background_media$33df53a9-e4a9-4237-a274-52c847f1fd6e",
+        "name": "hero_background_media",
         "widget": {
           "__TYPE__": "SharedSliceContent",
-          "variation": "default",
+          "variation": "fullscreen_image_background",
           "primary": {
-            "eyebrow_headline": {
-              "__TYPE__": "FieldContent",
-              "value": "move",
-              "type": "Text"
-            },
             "headline": {
               "__TYPE__": "StructuredTextContent",
               "value": [
                 {
-                  "type": "heading2",
+                  "type": "heading1",
                   "content": {
-                    "text": "Growth"
+                    "text": "Strong"
                   }
                 }
               ]
@@ -790,602 +512,26 @@
                 {
                   "type": "heading5",
                   "content": {
-                    "text": "Extra"
+                    "text": "Season"
                   }
                 }
               ]
             },
             "button_label": {
-              "__TYPE__": "FieldContent",
-              "value": "ability",
-              "type": "Text"
-            },
-            "button_link": {
-              "__TYPE__": "LinkContent",
-              "value": {
-                "__TYPE__": "ExternalLink",
-                "url": "http://twitter.com"
-              }
-            },
-            "button_style": {
-              "__TYPE__": "FieldContent",
-              "value": "Outline Button",
-              "type": "Select"
-            },
-            "email": {
-              "__TYPE__": "FieldContent",
-              "value": "jack",
-              "type": "Text"
-            }
-          },
-          "items": [
-            {
-              "__TYPE__": "GroupItemContent",
-              "value": []
-            }
-          ]
-        }
-      },
-      {
-        "key": "social_proof$633acda5-32c0-473f-a4f8-9e6ba7eece02",
-        "name": "social_proof",
-        "widget": {
-          "__TYPE__": "SharedSliceContent",
-          "variation": "default",
-          "primary": {
-            "eyebrow_headline": {
-              "__TYPE__": "FieldContent",
-              "value": "willing",
-              "type": "Text"
-            },
-            "headline": {
-              "__TYPE__": "StructuredTextContent",
-              "value": [
-                {
-                  "type": "heading2",
-                  "content": {
-                    "text": "Forth"
-                  }
-                }
-              ]
-            },
-            "subheadline": {
-              "__TYPE__": "StructuredTextContent",
-              "value": [
-                {
-                  "type": "heading5",
-                  "content": {
-                    "text": "Check"
-                  }
-                }
-              ]
-            },
-            "button_label": {
-              "__TYPE__": "FieldContent",
-              "value": "clothes",
-              "type": "Text"
-            },
-            "button_link": {
-              "__TYPE__": "FieldContent",
-              "value": "afternoon",
-              "type": "Text"
-            }
-          },
-          "items": [
-            {
-              "__TYPE__": "GroupItemContent",
-              "value": [
-                [
-                  "icon",
-                  {
-                    "__TYPE__": "ImageContent",
-                    "origin": {
-                      "id": "main",
-                      "url": "https://images.unsplash.com/photo-1589321599763-d66926c29613",
-                      "width": 3168,
-                      "height": 4752
-                    },
-                    "url": "https://images.unsplash.com/photo-1589321599763-d66926c29613",
-                    "width": 3168,
-                    "height": 4752,
-                    "edit": {
-                      "zoom": 1,
-                      "crop": {
-                        "x": 0,
-                        "y": 0
-                      },
-                      "background": "transparent"
-                    },
-                    "thumbnails": {}
-                  }
-                ],
-                [
-                  "headline",
-                  {
-                    "__TYPE__": "FieldContent",
-                    "value": "gravity",
-                    "type": "Text"
-                  }
-                ],
-                [
-                  "subheadline",
-                  {
-                    "__TYPE__": "FieldContent",
-                    "value": "apartment",
-                    "type": "Text"
-                  }
-                ],
-                [
-                  "description",
-                  {
-                    "__TYPE__": "FieldContent",
-                    "value": "least",
-                    "type": "Text"
-                  }
-                ]
-              ]
-            }
-          ]
-        }
-      },
-      {
-        "key": "showcase$ec8a7593-01a9-4aa1-8e75-2b976ff09556",
-        "name": "showcase",
-        "widget": {
-          "__TYPE__": "SharedSliceContent",
-          "variation": "default",
-          "primary": {
-            "image": {
-              "__TYPE__": "ImageContent",
-              "origin": {
-                "id": "main",
-                "url": "https://images.unsplash.com/photo-1493119508027-2b584f234d6c",
-                "width": 3424,
-                "height": 3424
-              },
-              "url": "https://images.unsplash.com/photo-1493119508027-2b584f234d6c",
-              "width": 3424,
-              "height": 3424,
-              "edit": {
-                "zoom": 1,
-                "crop": {
-                  "x": 0,
-                  "y": 0
-                },
-                "background": "transparent"
-              },
-              "thumbnails": {}
-            },
-            "eyebrow_headline": {
-              "__TYPE__": "FieldContent",
-              "value": "pond",
-              "type": "Text"
-            },
-            "headline": {
-              "__TYPE__": "StructuredTextContent",
-              "value": [
-                {
-                  "type": "heading2",
-                  "content": {
-                    "text": "Machinery"
-                  }
-                }
-              ]
-            },
-            "subheadline": {
-              "__TYPE__": "StructuredTextContent",
-              "value": [
-                {
-                  "type": "heading5",
-                  "content": {
-                    "text": "Oxygen"
-                  }
-                }
-              ]
-            }
-          },
-          "items": [
-            {
-              "__TYPE__": "GroupItemContent",
-              "value": [
-                [
-                  "icon",
-                  {
-                    "__TYPE__": "ImageContent",
-                    "origin": {
-                      "id": "main",
-                      "url": "https://images.unsplash.com/photo-1601933973783-43cf8a7d4c5f",
-                      "width": 6597,
-                      "height": 4398
-                    },
-                    "url": "https://images.unsplash.com/photo-1601933973783-43cf8a7d4c5f",
-                    "width": 6597,
-                    "height": 4398,
-                    "edit": {
-                      "zoom": 1,
-                      "crop": {
-                        "x": 0,
-                        "y": 0
-                      },
-                      "background": "transparent"
-                    },
-                    "thumbnails": {}
-                  }
-                ],
-                [
-                  "headline",
-                  {
-                    "__TYPE__": "StructuredTextContent",
-                    "value": [
-                      {
-                        "type": "heading6",
-                        "content": {
-                          "text": "Another"
-                        }
-                      }
-                    ]
-                  }
-                ],
-                [
-                  "description",
-                  {
-                    "__TYPE__": "StructuredTextContent",
-                    "value": [
-                      {
-                        "type": "paragraph",
-                        "content": {
-                          "text": "Voluptate officia excepteur ea officia cupidatat culpa labore ullamco non commodo cupidatat deserunt minim qui ad."
-                        }
-                      }
-                    ]
-                  }
-                ]
-              ]
-            }
-          ]
-        }
-      },
-      {
-        "key": "rich_text$e4a95e45-692e-449d-9136-aa604fa2392a",
-        "name": "rich_text",
-        "widget": {
-          "__TYPE__": "SharedSliceContent",
-          "variation": "default",
-          "primary": {
-            "content": {
-              "__TYPE__": "StructuredTextContent",
-              "value": [
-                {
-                  "type": "paragraph",
-                  "content": {
-                    "text": "Nostrud consectetur deserunt pariatur irure. Labore occaecat incididunt amet sunt esse pariatur velit ipsum occaecat duis nisi."
-                  }
-                }
-              ]
-            }
-          },
-          "items": [
-            {
-              "__TYPE__": "GroupItemContent",
-              "value": []
-            }
-          ]
-        }
-      },
-      {
-        "key": "blog_post_overview$272916c7-65fe-4ef3-9dc0-f2201a13f81d",
-        "name": "blog_post_overview",
-        "widget": {
-          "__TYPE__": "SharedSliceContent",
-          "variation": "default",
-          "primary": {
-            "eyebrow_headline": {
-              "__TYPE__": "FieldContent",
-              "value": "eaten",
-              "type": "Text"
-            },
-            "headline": {
-              "__TYPE__": "StructuredTextContent",
-              "value": [
-                {
-                  "type": "heading2",
-                  "content": {
-                    "text": "Owner"
-                  }
-                }
-              ]
-            },
-            "subheadline": {
-              "__TYPE__": "StructuredTextContent",
-              "value": [
-                {
-                  "type": "heading5",
-                  "content": {
-                    "text": "Nature"
-                  }
-                }
-              ]
-            },
-            "button_label": {
-              "__TYPE__": "FieldContent",
-              "value": "sun",
-              "type": "Text"
-            },
-            "button_link": {
-              "__TYPE__": "LinkContent",
-              "value": {
-                "__TYPE__": "ExternalLink",
-                "url": "http://twitter.com"
-              }
-            }
-          },
-          "items": [
-            {
-              "__TYPE__": "GroupItemContent",
-              "value": [
-                [
-                  "blog_post",
-                  {
-                    "__TYPE__": "LinkContent",
-                    "value": {
-                      "__TYPE__": "DocumentLink",
-                      "id": "mock_document_id"
-                    }
-                  }
-                ]
-              ]
-            }
-          ]
-        }
-      },
-      {
-        "key": "faqs$c55b96c3-38b3-4cd6-ae2c-bc872ae7e390",
-        "name": "faqs",
-        "widget": {
-          "__TYPE__": "SharedSliceContent",
-          "variation": "split",
-          "primary": {
-            "eyebrow_headline": {
               "__TYPE__": "FieldContent",
               "value": "apartment",
               "type": "Text"
             },
-            "headline": {
-              "__TYPE__": "StructuredTextContent",
-              "value": [
-                {
-                  "type": "heading2",
-                  "content": {
-                    "text": "Zebra"
-                  }
-                }
-              ]
-            },
-            "subheadline": {
-              "__TYPE__": "StructuredTextContent",
-              "value": [
-                {
-                  "type": "heading5",
-                  "content": {
-                    "text": "These"
-                  }
-                }
-              ]
-            },
-            "button_label": {
-              "__TYPE__": "FieldContent",
-              "value": "cannot",
-              "type": "Text"
-            },
             "button_link": {
               "__TYPE__": "LinkContent",
               "value": {
                 "__TYPE__": "ExternalLink",
-                "url": "http://twitter.com"
+                "url": "https://prismic.io"
               }
             },
             "button_style": {
               "__TYPE__": "FieldContent",
               "value": "Contained Button",
-              "type": "Select"
-            }
-          },
-          "items": [
-            {
-              "__TYPE__": "GroupItemContent",
-              "value": [
-                [
-                  "question",
-                  {
-                    "__TYPE__": "FieldContent",
-                    "value": "listen",
-                    "type": "Text"
-                  }
-                ],
-                [
-                  "answer",
-                  {
-                    "__TYPE__": "FieldContent",
-                    "value": "shall",
-                    "type": "Text"
-                  }
-                ]
-              ]
-            }
-          ]
-        }
-      },
-      {
-        "key": "jobs_overview$61c5ea85-2f52-43cb-aa71-44fe2bd6fda8",
-        "name": "jobs_overview",
-        "widget": {
-          "__TYPE__": "SharedSliceContent",
-          "variation": "default",
-          "primary": {
-            "eyebrow_headline": {
-              "__TYPE__": "FieldContent",
-              "value": "height",
-              "type": "Text"
-            },
-            "headline": {
-              "__TYPE__": "StructuredTextContent",
-              "value": [
-                {
-                  "type": "heading2",
-                  "content": {
-                    "text": "Youth"
-                  }
-                }
-              ]
-            },
-            "subheadline": {
-              "__TYPE__": "StructuredTextContent",
-              "value": [
-                {
-                  "type": "heading5",
-                  "content": {
-                    "text": "Twenty"
-                  }
-                }
-              ]
-            },
-            "job_post_button_label": {
-              "__TYPE__": "FieldContent",
-              "value": "slipped",
-              "type": "Text"
-            }
-          },
-          "items": [
-            {
-              "__TYPE__": "GroupItemContent",
-              "value": [
-                [
-                  "job_post",
-                  {
-                    "__TYPE__": "LinkContent",
-                    "value": {
-                      "__TYPE__": "DocumentLink",
-                      "id": "mock_document_id"
-                    }
-                  }
-                ]
-              ]
-            }
-          ]
-        }
-      },
-      {
-        "key": "i_frame$fe47a6bd-17ec-49a7-a763-cc36fa8a9b74",
-        "name": "i_frame",
-        "widget": {
-          "__TYPE__": "SharedSliceContent",
-          "variation": "default",
-          "primary": {
-            "iframe_url": {
-              "__TYPE__": "FieldContent",
-              "value": "material",
-              "type": "Text"
-            },
-            "iframe_title": {
-              "__TYPE__": "FieldContent",
-              "value": "smooth",
-              "type": "Text"
-            }
-          },
-          "items": [
-            {
-              "__TYPE__": "GroupItemContent",
-              "value": []
-            }
-          ]
-        }
-      },
-      {
-        "key": "form_link$339016c4-9de1-4878-ae2c-3bbf21fb2b86",
-        "name": "form_link",
-        "widget": {
-          "__TYPE__": "SharedSliceContent",
-          "variation": "default",
-          "primary": {
-            "form_document": {
-              "__TYPE__": "LinkContent",
-              "value": {
-                "__TYPE__": "DocumentLink",
-                "id": "mock_document_id"
-              }
-            }
-          },
-          "items": [
-            {
-              "__TYPE__": "GroupItemContent",
-              "value": []
-            }
-          ]
-        }
-      },
-      {
-        "key": "iubenda_document$dfb86b4b-7f97-4fff-a870-17c8e6267a7f",
-        "name": "iubenda_document",
-        "widget": {
-          "__TYPE__": "SharedSliceContent",
-          "variation": "default",
-          "primary": {
-            "document_type": {
-              "__TYPE__": "FieldContent",
-              "value": "Privacy Policy",
-              "type": "Select"
-            }
-          },
-          "items": [
-            {
-              "__TYPE__": "GroupItemContent",
-              "value": []
-            }
-          ]
-        }
-      },
-      {
-        "key": "contact$bbd24b1a-6009-41dd-b482-7a03c0c9bff8",
-        "name": "contact",
-        "widget": {
-          "__TYPE__": "SharedSliceContent",
-          "variation": "default",
-          "primary": {
-            "eyebrow_headline": {
-              "__TYPE__": "FieldContent",
-              "value": "continent",
-              "type": "Text"
-            },
-            "headline": {
-              "__TYPE__": "StructuredTextContent",
-              "value": [
-                {
-                  "type": "heading2",
-                  "content": {
-                    "text": "Carried"
-                  }
-                }
-              ]
-            },
-            "subheadline": {
-              "__TYPE__": "StructuredTextContent",
-              "value": [
-                {
-                  "type": "heading5",
-                  "content": {
-                    "text": "Coffee"
-                  }
-                }
-              ]
-            },
-            "button_label": {
-              "__TYPE__": "FieldContent",
-              "value": "fed",
-              "type": "Text"
-            },
-            "button_style": {
-              "__TYPE__": "FieldContent",
-              "value": "Text Button",
               "type": "Select"
             },
             "image": {
@@ -1409,9 +555,863 @@
               },
               "thumbnails": {}
             },
+            "layout": {
+              "__TYPE__": "FieldContent",
+              "value": "Center",
+              "type": "Select"
+            }
+          },
+          "items": [
+            {
+              "__TYPE__": "GroupItemContent",
+              "value": []
+            }
+          ]
+        }
+      },
+      {
+        "key": "features$16845bb6-df7b-47d3-862d-8e272b6b49a8",
+        "name": "features",
+        "widget": {
+          "__TYPE__": "SharedSliceContent",
+          "variation": "default",
+          "primary": {
+            "eyebrow_headline": {
+              "__TYPE__": "FieldContent",
+              "value": "funny",
+              "type": "Text"
+            },
+            "headline": {
+              "__TYPE__": "StructuredTextContent",
+              "value": [
+                {
+                  "type": "heading2",
+                  "content": {
+                    "text": "Family"
+                  }
+                }
+              ]
+            },
+            "subheadline": {
+              "__TYPE__": "StructuredTextContent",
+              "value": [
+                {
+                  "type": "heading5",
+                  "content": {
+                    "text": "Metal"
+                  }
+                }
+              ]
+            },
+            "button_label": {
+              "__TYPE__": "FieldContent",
+              "value": "plenty",
+              "type": "Text"
+            },
+            "button_link": {
+              "__TYPE__": "LinkContent",
+              "value": {
+                "__TYPE__": "ExternalLink",
+                "url": "https://slicemachine.dev"
+              }
+            },
+            "button_style": {
+              "__TYPE__": "FieldContent",
+              "value": "Text Button",
+              "type": "Select"
+            },
+            "layout": {
+              "__TYPE__": "FieldContent",
+              "value": "Center",
+              "type": "Select"
+            }
+          },
+          "items": [
+            {
+              "__TYPE__": "GroupItemContent",
+              "value": [
+                [
+                  "icon",
+                  {
+                    "__TYPE__": "ImageContent",
+                    "origin": {
+                      "id": "main",
+                      "url": "https://images.unsplash.com/photo-1576662712957-9c79ae1280f8",
+                      "width": 3456,
+                      "height": 3456
+                    },
+                    "url": "https://images.unsplash.com/photo-1576662712957-9c79ae1280f8",
+                    "width": 3456,
+                    "height": 3456,
+                    "edit": {
+                      "zoom": 1,
+                      "crop": {
+                        "x": 0,
+                        "y": 0
+                      },
+                      "background": "transparent"
+                    },
+                    "thumbnails": {}
+                  }
+                ],
+                [
+                  "headline",
+                  {
+                    "__TYPE__": "FieldContent",
+                    "value": "greatest",
+                    "type": "Text"
+                  }
+                ],
+                [
+                  "description",
+                  {
+                    "__TYPE__": "FieldContent",
+                    "value": "fall",
+                    "type": "Text"
+                  }
+                ]
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "key": "content$053ed1c9-7cff-41cf-b225-7df59e0e2e52",
+        "name": "content",
+        "widget": {
+          "__TYPE__": "SharedSliceContent",
+          "variation": "split_with_image",
+          "primary": {
+            "eyebrow_headline": {
+              "__TYPE__": "FieldContent",
+              "value": "captain",
+              "type": "Text"
+            },
+            "headline": {
+              "__TYPE__": "StructuredTextContent",
+              "value": [
+                {
+                  "type": "heading2",
+                  "content": {
+                    "text": "Instance"
+                  }
+                }
+              ]
+            },
+            "subheadline": {
+              "__TYPE__": "StructuredTextContent",
+              "value": [
+                {
+                  "type": "paragraph",
+                  "content": {
+                    "text": "Velit elit ex voluptate duis dolore do reprehenderit veniam ad adipisicing ipsum amet velit in. Magna eiusmod dolor deserunt eu minim exercitation. Enim exercitation nostrud eu proident dolore nostrud ad esse labore consectetur ex proident consequat irure labore."
+                  }
+                }
+              ]
+            },
+            "button_label": {
+              "__TYPE__": "FieldContent",
+              "value": "highway",
+              "type": "Text"
+            },
+            "button_link": {
+              "__TYPE__": "LinkContent",
+              "value": {
+                "__TYPE__": "ExternalLink",
+                "url": "https://prismic.io"
+              }
+            },
+            "button_style": {
+              "__TYPE__": "FieldContent",
+              "value": "Outline Button",
+              "type": "Select"
+            },
+            "image": {
+              "__TYPE__": "ImageContent",
+              "origin": {
+                "id": "main",
+                "url": "https://images.unsplash.com/photo-1589652717521-10c0d092dea9",
+                "width": 4752,
+                "height": 3168
+              },
+              "url": "https://images.unsplash.com/photo-1589652717521-10c0d092dea9",
+              "width": 4752,
+              "height": 3168,
+              "edit": {
+                "zoom": 1,
+                "crop": {
+                  "x": 0,
+                  "y": 0
+                },
+                "background": "transparent"
+              },
+              "thumbnails": {}
+            },
+            "layout": {
+              "__TYPE__": "FieldContent",
+              "value": "Right",
+              "type": "Select"
+            }
+          },
+          "items": [
+            {
+              "__TYPE__": "GroupItemContent",
+              "value": []
+            }
+          ]
+        }
+      },
+      {
+        "key": "call_to_action$bc6e9e56-b490-4d47-ab22-9302685bff92",
+        "name": "call_to_action",
+        "widget": {
+          "__TYPE__": "SharedSliceContent",
+          "variation": "default",
+          "primary": {
+            "eyebrow_headline": {
+              "__TYPE__": "FieldContent",
+              "value": "far",
+              "type": "Text"
+            },
+            "headline": {
+              "__TYPE__": "StructuredTextContent",
+              "value": [
+                {
+                  "type": "heading2",
+                  "content": {
+                    "text": "Using"
+                  }
+                }
+              ]
+            },
+            "subheadline": {
+              "__TYPE__": "StructuredTextContent",
+              "value": [
+                {
+                  "type": "heading5",
+                  "content": {
+                    "text": "Green"
+                  }
+                }
+              ]
+            },
+            "button_label": {
+              "__TYPE__": "FieldContent",
+              "value": "pack",
+              "type": "Text"
+            },
+            "button_link": {
+              "__TYPE__": "LinkContent",
+              "value": {
+                "__TYPE__": "ExternalLink",
+                "url": "https://slicemachine.dev"
+              }
+            },
+            "button_style": {
+              "__TYPE__": "FieldContent",
+              "value": "Text Button",
+              "type": "Select"
+            },
+            "email": {
+              "__TYPE__": "FieldContent",
+              "value": "told",
+              "type": "Text"
+            }
+          },
+          "items": [
+            {
+              "__TYPE__": "GroupItemContent",
+              "value": []
+            }
+          ]
+        }
+      },
+      {
+        "key": "social_proof$7c0ac3cf-6d2e-44af-b435-d30bb377a09b",
+        "name": "social_proof",
+        "widget": {
+          "__TYPE__": "SharedSliceContent",
+          "variation": "default",
+          "primary": {
+            "eyebrow_headline": {
+              "__TYPE__": "FieldContent",
+              "value": "trick",
+              "type": "Text"
+            },
+            "headline": {
+              "__TYPE__": "StructuredTextContent",
+              "value": [
+                {
+                  "type": "heading2",
+                  "content": {
+                    "text": "Equipment"
+                  }
+                }
+              ]
+            },
+            "subheadline": {
+              "__TYPE__": "StructuredTextContent",
+              "value": [
+                {
+                  "type": "heading5",
+                  "content": {
+                    "text": "Scientific"
+                  }
+                }
+              ]
+            },
+            "button_label": {
+              "__TYPE__": "FieldContent",
+              "value": "along",
+              "type": "Text"
+            },
+            "button_link": {
+              "__TYPE__": "FieldContent",
+              "value": "aid",
+              "type": "Text"
+            }
+          },
+          "items": [
+            {
+              "__TYPE__": "GroupItemContent",
+              "value": [
+                [
+                  "icon",
+                  {
+                    "__TYPE__": "ImageContent",
+                    "origin": {
+                      "id": "main",
+                      "url": "https://images.unsplash.com/photo-1607582278043-57198ac8da43",
+                      "width": 4024,
+                      "height": 4024
+                    },
+                    "url": "https://images.unsplash.com/photo-1607582278043-57198ac8da43",
+                    "width": 4024,
+                    "height": 4024,
+                    "edit": {
+                      "zoom": 1,
+                      "crop": {
+                        "x": 0,
+                        "y": 0
+                      },
+                      "background": "transparent"
+                    },
+                    "thumbnails": {}
+                  }
+                ],
+                [
+                  "headline",
+                  {
+                    "__TYPE__": "FieldContent",
+                    "value": "proud",
+                    "type": "Text"
+                  }
+                ],
+                [
+                  "subheadline",
+                  {
+                    "__TYPE__": "FieldContent",
+                    "value": "unit",
+                    "type": "Text"
+                  }
+                ],
+                [
+                  "description",
+                  {
+                    "__TYPE__": "FieldContent",
+                    "value": "contrast",
+                    "type": "Text"
+                  }
+                ]
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "key": "showcase$97cb513f-45bd-4728-af1c-d54b224dfb25",
+        "name": "showcase",
+        "widget": {
+          "__TYPE__": "SharedSliceContent",
+          "variation": "default",
+          "primary": {
+            "image": {
+              "__TYPE__": "ImageContent",
+              "origin": {
+                "id": "main",
+                "url": "https://images.unsplash.com/photo-1571126770897-2d612d1f7b89",
+                "width": 3456,
+                "height": 3456
+              },
+              "url": "https://images.unsplash.com/photo-1571126770897-2d612d1f7b89",
+              "width": 3456,
+              "height": 3456,
+              "edit": {
+                "zoom": 1,
+                "crop": {
+                  "x": 0,
+                  "y": 0
+                },
+                "background": "transparent"
+              },
+              "thumbnails": {}
+            },
+            "eyebrow_headline": {
+              "__TYPE__": "FieldContent",
+              "value": "satisfied",
+              "type": "Text"
+            },
+            "headline": {
+              "__TYPE__": "StructuredTextContent",
+              "value": [
+                {
+                  "type": "heading2",
+                  "content": {
+                    "text": "Birds"
+                  }
+                }
+              ]
+            },
+            "subheadline": {
+              "__TYPE__": "StructuredTextContent",
+              "value": [
+                {
+                  "type": "heading5",
+                  "content": {
+                    "text": "Shaking"
+                  }
+                }
+              ]
+            }
+          },
+          "items": [
+            {
+              "__TYPE__": "GroupItemContent",
+              "value": [
+                [
+                  "icon",
+                  {
+                    "__TYPE__": "ImageContent",
+                    "origin": {
+                      "id": "main",
+                      "url": "https://images.unsplash.com/photo-1576662712957-9c79ae1280f8",
+                      "width": 3456,
+                      "height": 3456
+                    },
+                    "url": "https://images.unsplash.com/photo-1576662712957-9c79ae1280f8",
+                    "width": 3456,
+                    "height": 3456,
+                    "edit": {
+                      "zoom": 1,
+                      "crop": {
+                        "x": 0,
+                        "y": 0
+                      },
+                      "background": "transparent"
+                    },
+                    "thumbnails": {}
+                  }
+                ],
+                [
+                  "headline",
+                  {
+                    "__TYPE__": "StructuredTextContent",
+                    "value": [
+                      {
+                        "type": "heading6",
+                        "content": {
+                          "text": "Atomic"
+                        }
+                      }
+                    ]
+                  }
+                ],
+                [
+                  "description",
+                  {
+                    "__TYPE__": "StructuredTextContent",
+                    "value": [
+                      {
+                        "type": "paragraph",
+                        "content": {
+                          "text": "Sit enim ipsum tempor occaecat proident cillum aliquip magna quis Lorem aute esse. Ut sint fugiat laboris anim duis excepteur excepteur enim do quis excepteur."
+                        }
+                      }
+                    ]
+                  }
+                ]
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "key": "rich_text$3bc2a7d5-dd97-4fe1-aee6-fcbb41605af1",
+        "name": "rich_text",
+        "widget": {
+          "__TYPE__": "SharedSliceContent",
+          "variation": "default",
+          "primary": {
+            "content": {
+              "__TYPE__": "StructuredTextContent",
+              "value": [
+                {
+                  "type": "paragraph",
+                  "content": {
+                    "text": "Eiusmod exercitation proident id. Elit laborum consectetur tempor velit ea ut est laboris ex qui consequat qui excepteur labore. Proident commodo dolore ullamco ad proident aliquip ad ipsum ut incididunt amet."
+                  }
+                }
+              ]
+            }
+          },
+          "items": [
+            {
+              "__TYPE__": "GroupItemContent",
+              "value": []
+            }
+          ]
+        }
+      },
+      {
+        "key": "blog_post_overview$0068c914-f71e-449b-a5de-d08a1c750d26",
+        "name": "blog_post_overview",
+        "widget": {
+          "__TYPE__": "SharedSliceContent",
+          "variation": "default",
+          "primary": {
+            "eyebrow_headline": {
+              "__TYPE__": "FieldContent",
+              "value": "poetry",
+              "type": "Text"
+            },
+            "headline": {
+              "__TYPE__": "StructuredTextContent",
+              "value": [
+                {
+                  "type": "heading2",
+                  "content": {
+                    "text": "Concerned"
+                  }
+                }
+              ]
+            },
+            "subheadline": {
+              "__TYPE__": "StructuredTextContent",
+              "value": [
+                {
+                  "type": "heading5",
+                  "content": {
+                    "text": "Lungs"
+                  }
+                }
+              ]
+            },
+            "button_label": {
+              "__TYPE__": "FieldContent",
+              "value": "chest",
+              "type": "Text"
+            },
+            "button_link": {
+              "__TYPE__": "LinkContent",
+              "value": {
+                "__TYPE__": "ExternalLink",
+                "url": "http://google.com"
+              }
+            }
+          },
+          "items": [
+            {
+              "__TYPE__": "GroupItemContent",
+              "value": [
+                [
+                  "blog_post",
+                  {
+                    "__TYPE__": "LinkContent",
+                    "value": {
+                      "__TYPE__": "DocumentLink",
+                      "id": "mock_document_id"
+                    }
+                  }
+                ]
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "key": "faqs$dbd047f9-b2d5-49c4-9d76-9db961836aad",
+        "name": "faqs",
+        "widget": {
+          "__TYPE__": "SharedSliceContent",
+          "variation": "split",
+          "primary": {
+            "eyebrow_headline": {
+              "__TYPE__": "FieldContent",
+              "value": "living",
+              "type": "Text"
+            },
+            "headline": {
+              "__TYPE__": "StructuredTextContent",
+              "value": [
+                {
+                  "type": "heading2",
+                  "content": {
+                    "text": "Against"
+                  }
+                }
+              ]
+            },
+            "subheadline": {
+              "__TYPE__": "StructuredTextContent",
+              "value": [
+                {
+                  "type": "heading5",
+                  "content": {
+                    "text": "Neighbor"
+                  }
+                }
+              ]
+            },
+            "button_label": {
+              "__TYPE__": "FieldContent",
+              "value": "extra",
+              "type": "Text"
+            },
+            "button_link": {
+              "__TYPE__": "LinkContent",
+              "value": {
+                "__TYPE__": "ExternalLink",
+                "url": "http://google.com"
+              }
+            },
+            "button_style": {
+              "__TYPE__": "FieldContent",
+              "value": "Outline Button",
+              "type": "Select"
+            }
+          },
+          "items": [
+            {
+              "__TYPE__": "GroupItemContent",
+              "value": [
+                [
+                  "question",
+                  {
+                    "__TYPE__": "FieldContent",
+                    "value": "finally",
+                    "type": "Text"
+                  }
+                ],
+                [
+                  "answer",
+                  {
+                    "__TYPE__": "FieldContent",
+                    "value": "history",
+                    "type": "Text"
+                  }
+                ]
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "key": "jobs_overview$3de37b04-3adb-408d-8224-df19f743ae32",
+        "name": "jobs_overview",
+        "widget": {
+          "__TYPE__": "SharedSliceContent",
+          "variation": "default",
+          "primary": {
+            "eyebrow_headline": {
+              "__TYPE__": "FieldContent",
+              "value": "furniture",
+              "type": "Text"
+            },
+            "headline": {
+              "__TYPE__": "StructuredTextContent",
+              "value": [
+                {
+                  "type": "heading2",
+                  "content": {
+                    "text": "Wrong"
+                  }
+                }
+              ]
+            },
+            "subheadline": {
+              "__TYPE__": "StructuredTextContent",
+              "value": [
+                {
+                  "type": "heading5",
+                  "content": {
+                    "text": "Being"
+                  }
+                }
+              ]
+            },
+            "job_post_button_label": {
+              "__TYPE__": "FieldContent",
+              "value": "held",
+              "type": "Text"
+            }
+          },
+          "items": [
+            {
+              "__TYPE__": "GroupItemContent",
+              "value": [
+                [
+                  "job_post",
+                  {
+                    "__TYPE__": "LinkContent",
+                    "value": {
+                      "__TYPE__": "DocumentLink",
+                      "id": "mock_document_id"
+                    }
+                  }
+                ]
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "key": "i_frame$c7863211-1c46-4e38-8247-535160a03ef7",
+        "name": "i_frame",
+        "widget": {
+          "__TYPE__": "SharedSliceContent",
+          "variation": "default",
+          "primary": {
+            "iframe_url": {
+              "__TYPE__": "FieldContent",
+              "value": "forest",
+              "type": "Text"
+            },
+            "iframe_title": {
+              "__TYPE__": "FieldContent",
+              "value": "verb",
+              "type": "Text"
+            }
+          },
+          "items": [
+            {
+              "__TYPE__": "GroupItemContent",
+              "value": []
+            }
+          ]
+        }
+      },
+      {
+        "key": "form_link$129e7126-2551-480f-b952-73072f185ad5",
+        "name": "form_link",
+        "widget": {
+          "__TYPE__": "SharedSliceContent",
+          "variation": "default",
+          "primary": {
+            "form_document": {
+              "__TYPE__": "LinkContent",
+              "value": {
+                "__TYPE__": "DocumentLink",
+                "id": "mock_document_id"
+              }
+            }
+          },
+          "items": [
+            {
+              "__TYPE__": "GroupItemContent",
+              "value": []
+            }
+          ]
+        }
+      },
+      {
+        "key": "iubenda_document$9360c73a-93f5-4dff-9a33-13e1bfaa74a3",
+        "name": "iubenda_document",
+        "widget": {
+          "__TYPE__": "SharedSliceContent",
+          "variation": "default",
+          "primary": {
+            "document_type": {
+              "__TYPE__": "FieldContent",
+              "value": "Privacy Policy",
+              "type": "Select"
+            }
+          },
+          "items": [
+            {
+              "__TYPE__": "GroupItemContent",
+              "value": []
+            }
+          ]
+        }
+      },
+      {
+        "key": "contact$744c5c16-fdfd-4706-a093-e53f2d6c6eee",
+        "name": "contact",
+        "widget": {
+          "__TYPE__": "SharedSliceContent",
+          "variation": "default",
+          "primary": {
+            "eyebrow_headline": {
+              "__TYPE__": "FieldContent",
+              "value": "what",
+              "type": "Text"
+            },
+            "headline": {
+              "__TYPE__": "StructuredTextContent",
+              "value": [
+                {
+                  "type": "heading2",
+                  "content": {
+                    "text": "Seems"
+                  }
+                }
+              ]
+            },
+            "subheadline": {
+              "__TYPE__": "StructuredTextContent",
+              "value": [
+                {
+                  "type": "heading5",
+                  "content": {
+                    "text": "Average"
+                  }
+                }
+              ]
+            },
+            "button_label": {
+              "__TYPE__": "FieldContent",
+              "value": "poem",
+              "type": "Text"
+            },
+            "button_style": {
+              "__TYPE__": "FieldContent",
+              "value": "Outline Button",
+              "type": "Select"
+            },
+            "image": {
+              "__TYPE__": "ImageContent",
+              "origin": {
+                "id": "main",
+                "url": "https://images.unsplash.com/photo-1591012911207-0dbac31f37da",
+                "width": 4000,
+                "height": 4000
+              },
+              "url": "https://images.unsplash.com/photo-1591012911207-0dbac31f37da",
+              "width": 4000,
+              "height": 4000,
+              "edit": {
+                "zoom": 1,
+                "crop": {
+                  "x": 0,
+                  "y": 0
+                },
+                "background": "transparent"
+              },
+              "thumbnails": {}
+            },
             "image_aspect_ratio": {
               "__TYPE__": "FieldContent",
-              "value": "3:4",
+              "value": "16:9",
               "type": "Select"
             }
           },
@@ -1451,7 +1451,7 @@
                       {
                         "type": "heading4",
                         "content": {
-                          "text": "Shoulder"
+                          "text": "Refused"
                         }
                       }
                     ]
@@ -1465,7 +1465,7 @@
                       {
                         "type": "paragraph",
                         "content": {
-                          "text": "Ex elit non voluptate excepteur minim adipisicing sint. Dolor enim incididunt fugiat elit voluptate cillum non minim ex esse tempor."
+                          "text": "Cillum dolor Lorem cupidatat anim deserunt ut duis ad magna aliqua voluptate reprehenderit mollit reprehenderit do."
                         }
                       }
                     ]
@@ -1477,7 +1477,7 @@
                     "__TYPE__": "LinkContent",
                     "value": {
                       "__TYPE__": "ExternalLink",
-                      "url": "http://google.com"
+                      "url": "https://slicemachine.dev"
                     }
                   }
                 ]
@@ -1487,7 +1487,7 @@
         }
       },
       {
-        "key": "horizontal_divider$65bb8b12-7d99-442b-a46c-5a56ccc69f12",
+        "key": "horizontal_divider$b6f56fe4-dcd4-47ca-a0bc-d004843310c3",
         "name": "horizontal_divider",
         "widget": {
           "__TYPE__": "SharedSliceContent",
@@ -1502,7 +1502,7 @@
         }
       },
       {
-        "key": "image_gallery$7378b2f3-81ae-44b5-90da-c3c30401a7bf",
+        "key": "image_gallery$ff1aee65-66c6-42c2-b9f1-3f1aec42a0ab",
         "name": "image_gallery",
         "widget": {
           "__TYPE__": "SharedSliceContent",
@@ -1518,13 +1518,13 @@
                     "__TYPE__": "ImageContent",
                     "origin": {
                       "id": "main",
-                      "url": "https://images.unsplash.com/photo-1589321599763-d66926c29613",
-                      "width": 3168,
-                      "height": 4752
+                      "url": "https://images.unsplash.com/photo-1499951360447-b19be8fe80f5",
+                      "width": 5848,
+                      "height": 3899
                     },
-                    "url": "https://images.unsplash.com/photo-1589321599763-d66926c29613",
-                    "width": 3168,
-                    "height": 4752,
+                    "url": "https://images.unsplash.com/photo-1499951360447-b19be8fe80f5",
+                    "width": 5848,
+                    "height": 3899,
                     "edit": {
                       "zoom": 1,
                       "crop": {
@@ -1542,33 +1542,21 @@
         }
       },
       {
-        "key": "image_collage$e0668ca3-88f4-4eb2-a773-9d21ec4105f1",
+        "key": "image_collage$bdc69576-62b6-4a0e-99c8-f865e7aa09c2",
         "name": "image_collage",
         "widget": {
           "__TYPE__": "SharedSliceContent",
           "variation": "default",
           "primary": {
-            "title": {
-              "__TYPE__": "StructuredTextContent",
-              "value": [
-                {
-                  "type": "heading1",
-                  "content": {
-                    "text": "Group"
-                  }
-                }
-              ]
+            "headline": {
+              "__TYPE__": "FieldContent",
+              "value": "foreign",
+              "type": "Text"
             },
-            "description": {
-              "__TYPE__": "StructuredTextContent",
-              "value": [
-                {
-                  "type": "paragraph",
-                  "content": {
-                    "text": "Occaecat deserunt non exercitation. Duis mollit eiusmod mollit sunt ex velit elit."
-                  }
-                }
-              ]
+            "subheadline": {
+              "__TYPE__": "FieldContent",
+              "value": "brought",
+              "type": "Text"
             }
           },
           "items": [
@@ -1581,13 +1569,13 @@
                     "__TYPE__": "ImageContent",
                     "origin": {
                       "id": "main",
-                      "url": "https://images.unsplash.com/photo-1593642532973-d31b6557fa68",
-                      "width": 8640,
-                      "height": 8640
+                      "url": "https://images.unsplash.com/photo-1587653915936-5623ea0b949a",
+                      "width": 4000,
+                      "height": 4000
                     },
-                    "url": "https://images.unsplash.com/photo-1593642532973-d31b6557fa68",
-                    "width": 8640,
-                    "height": 8640,
+                    "url": "https://images.unsplash.com/photo-1587653915936-5623ea0b949a",
+                    "width": 4000,
+                    "height": 4000,
                     "edit": {
                       "zoom": 1,
                       "crop": {
@@ -1603,34 +1591,110 @@
             }
           ]
         }
+      },
+      {
+        "key": "portfolio_company_overview$9235aa94-9d1c-4a94-9759-ccf66b9c4bd1",
+        "name": "portfolio_company_overview",
+        "widget": {
+          "__TYPE__": "SharedSliceContent",
+          "variation": "default",
+          "primary": {
+            "eyebrow_headline": {
+              "__TYPE__": "FieldContent",
+              "value": "within",
+              "type": "Text"
+            },
+            "headline": {
+              "__TYPE__": "StructuredTextContent",
+              "value": [
+                {
+                  "type": "heading2",
+                  "content": {
+                    "text": "Elephant"
+                  }
+                }
+              ]
+            },
+            "subheadline": {
+              "__TYPE__": "StructuredTextContent",
+              "value": [
+                {
+                  "type": "heading5",
+                  "content": {
+                    "text": "Earth"
+                  }
+                }
+              ]
+            },
+            "sorting": {
+              "__TYPE__": "LinkContent",
+              "value": {
+                "__TYPE__": "DocumentLink",
+                "id": "mock_document_id"
+              }
+            }
+          },
+          "items": [
+            {
+              "__TYPE__": "GroupItemContent",
+              "value": []
+            }
+          ]
+        }
+      },
+      {
+        "key": "portfolio_company_featured$9fa721e2-c144-4e05-bf4c-1c6fa02e3132",
+        "name": "portfolio_company_featured",
+        "widget": {
+          "__TYPE__": "SharedSliceContent",
+          "variation": "rows",
+          "primary": {},
+          "items": [
+            {
+              "__TYPE__": "GroupItemContent",
+              "value": [
+                [
+                  "portfolio_company",
+                  {
+                    "__TYPE__": "LinkContent",
+                    "value": {
+                      "__TYPE__": "DocumentLink",
+                      "id": "mock_document_id"
+                    }
+                  }
+                ]
+              ]
+            }
+          ]
+        }
       }
     ]
   },
   "uid": {
     "__TYPE__": "UIDContent",
-    "value": "opinion"
+    "value": "visit"
   },
   "meta_title": {
     "__TYPE__": "FieldContent",
-    "value": "silly",
+    "value": "usually",
     "type": "Text"
   },
   "meta_description": {
     "__TYPE__": "FieldContent",
-    "value": "himself",
+    "value": "plane",
     "type": "Text"
   },
   "meta_image": {
     "__TYPE__": "ImageContent",
     "origin": {
       "id": "main",
-      "url": "https://images.unsplash.com/photo-1547082299-de196ea013d6",
-      "width": 4272,
-      "height": 2848
+      "url": "https://images.unsplash.com/photo-1515378791036-0648a3ef77b2",
+      "width": 5616,
+      "height": 3744
     },
-    "url": "https://images.unsplash.com/photo-1547082299-de196ea013d6",
-    "width": 4272,
-    "height": 2848,
+    "url": "https://images.unsplash.com/photo-1515378791036-0648a3ef77b2",
+    "width": 5616,
+    "height": 3744,
     "edit": {
       "zoom": 1,
       "crop": {

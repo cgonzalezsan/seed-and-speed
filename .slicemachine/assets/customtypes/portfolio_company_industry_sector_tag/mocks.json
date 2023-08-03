@@ -1,0 +1,11 @@
+{
+  "uid": {
+    "__TYPE__": "UIDContent",
+    "value": "friendly"
+  },
+  "tag_label": {
+    "__TYPE__": "FieldContent",
+    "value": "battle",
+    "type": "Text"
+  }
+}

@@ -1,0 +1,137 @@
+{
+  "id": "portfolio_company",
+  "label": "Portfolio Company",
+  "repeatable": true,
+  "status": true,
+  "json": {
+    "Main": {
+      "company_name": {
+        "type": "Text",
+        "config": {
+          "label": "Company Name",
+          "placeholder": ""
+        }
+      },
+      "company_one_liner": {
+        "type": "Text",
+        "config": {
+          "label": "Company One Liner",
+          "placeholder": ""
+        }
+      },
+      "company_abstract": {
+        "type": "Text",
+        "config": {
+          "label": "Company Abstract",
+          "placeholder": ""
+        }
+      },
+      "company_description": {
+        "type": "StructuredText",
+        "config": {
+          "label": "Company Description",
+          "placeholder": "",
+          "allowTargetBlank": true,
+          "multi": "paragraph,preformatted,heading1,heading2,heading3,heading4,heading5,heading6,strong,em,hyperlink,image,embed,list-item,o-list-item,rtl"
+        }
+      },
+      "company_logo": {
+        "type": "Image",
+        "config": {
+          "label": "Company Logo",
+          "constraint": {},
+          "thumbnails": []
+        }
+      },
+      "hero_image": {
+        "type": "Image",
+        "config": {
+          "label": "Hero Image",
+          "constraint": {},
+          "thumbnails": []
+        }
+      },
+      "featured_image": {
+        "type": "Image",
+        "config": {
+          "label": "Featured Image",
+          "constraint": {},
+          "thumbnails": []
+        }
+      },
+      "founders": {
+        "type": "StructuredText",
+        "config": {
+          "label": "Founders",
+          "placeholder": "",
+          "allowTargetBlank": true,
+          "multi": "paragraph,preformatted,heading1,heading2,heading3,heading4,heading5,heading6,strong,em,hyperlink,image,embed,list-item,o-list-item,rtl"
+        }
+      },
+      "website": {
+        "type": "Link",
+        "config": {
+          "label": "Website",
+          "placeholder": "",
+          "allowTargetBlank": true,
+          "select": null
+        }
+      },
+      "year_founded": {
+        "type": "Number",
+        "config": {
+          "label": "Year Founded",
+          "placeholder": ""
+        }
+      },
+      "invested_in": {
+        "type": "Number",
+        "config": {
+          "label": "Invested In",
+          "placeholder": ""
+        }
+      },
+      "co_investor": {
+        "type": "StructuredText",
+        "config": {
+          "label": "Co-Investor",
+          "placeholder": "",
+          "allowTargetBlank": true,
+          "multi": "paragraph,preformatted,heading1,heading2,heading3,heading4,heading5,heading6,strong,em,hyperlink,image,embed,list-item,o-list-item,rtl"
+        }
+      }
+    },
+    "SEO": {
+      "uid": {
+        "type": "UID",
+        "config": {
+          "label": "Slug",
+          "placeholder": ""
+        }
+      },
+      "meta_title": {
+        "type": "Text",
+        "config": {
+          "label": "Meta Title",
+          "placeholder": ""
+        }
+      },
+      "meta_description": {
+        "type": "Text",
+        "config": {
+          "label": "Meta Description",
+          "placeholder": ""
+        }
+      },
+      "meta_image": {
+        "type": "Image",
+        "config": {
+          "label": "Meta Image",
+          "constraint": {},
+          "thumbnails": []
+        }
+      }
+    }
+  }
+}
+
