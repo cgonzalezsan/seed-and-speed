@@ -19,7 +19,7 @@ export const componentsConfig: ComponentsConfig =
     HyamPrismicSliceIFrame: {
       styles: {
         container_fulll_screen:
-          "z-40 top-0 -translate-y-2 bg-inherit fixed",
+          "z-40 top-0 -translate-y-2 bg-inherit fixed bg-hyam-beige",
         close_button: "-mt-10",
       },
     },
