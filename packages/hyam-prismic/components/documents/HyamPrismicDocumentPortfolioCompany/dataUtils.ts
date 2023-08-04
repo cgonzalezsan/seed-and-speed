@@ -22,23 +22,6 @@ export const hyamPrismicDocumentPortfolioCompanyGetStaticProps: GetStaticProps<
 
   const portfolio_company = await client.getByUID("portfolio_company", uid, {
     lang: locale,
-    graphQuery: `
-    {
-      portfolio_company {
-        ...portfolio_companyFields
-        phase_tags {
-          phase_tag {
-            ...phase_tagFields
-          }
-        }
-        industry_sector_tags {
-          industry_sector_tag {
-            ...industry_sector_tagFields
-          }
-        }
-      }
-    }
-    `,
   });
 
   const portfolio_company_sorting = await client.getSingle("portfolio_company_sorting", {

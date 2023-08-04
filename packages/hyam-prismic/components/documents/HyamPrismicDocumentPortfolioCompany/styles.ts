@@ -28,7 +28,7 @@ export const styles = {
     "mb-4",
   ),
 
-  body_metadata_badges: "flex gap-2",
+  body_metadata_badges: "",
 
   // HERO ------------------------------------------------
   hero_container: cn(
