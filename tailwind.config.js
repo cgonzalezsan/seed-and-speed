@@ -83,6 +83,7 @@ module.exports = {
       screens: {
         "md-only": { min: defaultTheme.screens.md, max: defaultTheme.screens.lg },
         "md-less": { min: "0px", max: defaultTheme.screens.md },
+        "xl-less": { min: "0px", max: defaultTheme.screens.xl },
       },
       aspectRatio: {
         "hyam-169": "16 / 9",

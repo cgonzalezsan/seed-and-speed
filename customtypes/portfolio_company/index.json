@@ -77,6 +77,13 @@
           "select": null
         }
       },
+      "website_button_label": {
+        "type": "Text",
+        "config": {
+          "label": "Website Button Label",
+          "placeholder": ""
+        }
+      },
       "year_founded": {
         "type": "Number",
         "config": {
@@ -134,4 +141,3 @@
     }
   }
 }
-

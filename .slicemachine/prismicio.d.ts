@@ -1168,6 +1168,17 @@ interface PortfolioCompanyDocumentData {
      */
     website: prismicT.LinkField;
     /**
+     * Website Button Label field in *Portfolio Company*
+     *
+     * - **Field Type**: Text
+     * - **Placeholder**: *None*
+     * - **API ID Path**: portfolio_company.website_button_label
+     * - **Tab**: Main
+     * - **Documentation**: https://prismic.io/docs/core-concepts/key-text
+     *
+     */
+    website_button_label: prismicT.KeyTextField;
+    /**
      * Year Founded field in *Portfolio Company*
      *
      * - **Field Type**: Number

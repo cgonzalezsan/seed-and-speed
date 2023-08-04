@@ -138,7 +138,7 @@ export const componentsConfig: ComponentsConfig =
           "items-center",
           "justify-between",
           "drop-shadow-none xl:drop-shadow-xl",
-          "bg-hyam-beige",
+          // "bg-hyam-beige",
         ),
         logo: cn("h-[29px] w-[152px]"),
       },
