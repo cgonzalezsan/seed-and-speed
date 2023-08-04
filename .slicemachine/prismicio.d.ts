@@ -1001,7 +1001,7 @@ interface PortfolioCompanyIndustrySectorTagDocumentData {
  *
  * @typeParam Lang - Language API ID of the document.
  */
-export type PortfolioCompanyIndustrySectorTagDocument<Lang extends string = string> = prismicT.PrismicDocumentWithUID<Simplify<PortfolioCompanyIndustrySectorTagDocumentData>, "portfolio_company_industry_sector_tag", Lang>;
+export type PortfolioCompanyIndustrySectorTagDocument<Lang extends string = string> = prismicT.PrismicDocumentWithoutUID<Simplify<PortfolioCompanyIndustrySectorTagDocumentData>, "portfolio_company_industry_sector_tag", Lang>;
 /** Content for Portfolio Company Phase Tag documents */
 interface PortfolioCompanyPhaseTagDocumentData {
     /**
@@ -1025,7 +1025,7 @@ interface PortfolioCompanyPhaseTagDocumentData {
  *
  * @typeParam Lang - Language API ID of the document.
  */
-export type PortfolioCompanyPhaseTagDocument<Lang extends string = string> = prismicT.PrismicDocumentWithUID<Simplify<PortfolioCompanyPhaseTagDocumentData>, "portfolio_company_phase_tag", Lang>;
+export type PortfolioCompanyPhaseTagDocument<Lang extends string = string> = prismicT.PrismicDocumentWithoutUID<Simplify<PortfolioCompanyPhaseTagDocumentData>, "portfolio_company_phase_tag", Lang>;
 /** Content for Portfolio Company Sorting documents */
 interface PortfolioCompanySortingDocumentData {
     /**
@@ -1151,7 +1151,7 @@ interface PortfolioCompanyDocumentData {
      * - **Field Type**: Rich Text
      * - **Placeholder**: *None*
      * - **API ID Path**: portfolio_company.founders
-     * - **Tab**: Main
+     * - **Tab**: Meta
      * - **Documentation**: https://prismic.io/docs/core-concepts/rich-text-title
      *
      */
@@ -1160,9 +1160,9 @@ interface PortfolioCompanyDocumentData {
      * Website field in *Portfolio Company*
      *
      * - **Field Type**: Link
-     * - **Placeholder**: *None*
+     * - **Placeholder**: Website
      * - **API ID Path**: portfolio_company.website
-     * - **Tab**: Main
+     * - **Tab**: Meta
      * - **Documentation**: https://prismic.io/docs/core-concepts/link-content-relationship
      *
      */
@@ -1173,7 +1173,7 @@ interface PortfolioCompanyDocumentData {
      * - **Field Type**: Text
      * - **Placeholder**: *None*
      * - **API ID Path**: portfolio_company.website_button_label
-     * - **Tab**: Main
+     * - **Tab**: Meta
      * - **Documentation**: https://prismic.io/docs/core-concepts/key-text
      *
      */
@@ -1184,7 +1184,7 @@ interface PortfolioCompanyDocumentData {
      * - **Field Type**: Number
      * - **Placeholder**: *None*
      * - **API ID Path**: portfolio_company.year_founded
-     * - **Tab**: Main
+     * - **Tab**: Meta
      * - **Documentation**: https://prismic.io/docs/core-concepts/number
      *
      */
@@ -1195,7 +1195,7 @@ interface PortfolioCompanyDocumentData {
      * - **Field Type**: Number
      * - **Placeholder**: *None*
      * - **API ID Path**: portfolio_company.invested_in
-     * - **Tab**: Main
+     * - **Tab**: Meta
      * - **Documentation**: https://prismic.io/docs/core-concepts/number
      *
      */
@@ -1206,11 +1206,33 @@ interface PortfolioCompanyDocumentData {
      * - **Field Type**: Rich Text
      * - **Placeholder**: *None*
      * - **API ID Path**: portfolio_company.co_investor
-     * - **Tab**: Main
+     * - **Tab**: Meta
      * - **Documentation**: https://prismic.io/docs/core-concepts/rich-text-title
      *
      */
     co_investor: prismicT.RichTextField;
+    /**
+     * Industry Sector Tags field in *Portfolio Company*
+     *
+     * - **Field Type**: Group
+     * - **Placeholder**: *None*
+     * - **API ID Path**: portfolio_company.industry_sector_tags[]
+     * - **Tab**: Meta
+     * - **Documentation**: https://prismic.io/docs/core-concepts/group
+     *
+     */
+    industry_sector_tags: prismicT.GroupField<Simplify<PortfolioCompanyDocumentDataIndustrySectorTagsItem>>;
+    /**
+     * Phase Tags field in *Portfolio Company*
+     *
+     * - **Field Type**: Group
+     * - **Placeholder**: *None*
+     * - **API ID Path**: portfolio_company.phase_tags[]
+     * - **Tab**: Meta
+     * - **Documentation**: https://prismic.io/docs/core-concepts/group
+     *
+     */
+    phase_tags: prismicT.GroupField<Simplify<PortfolioCompanyDocumentDataPhaseTagsItem>>;
     /**
      * Meta Title field in *Portfolio Company*
      *
@@ -1244,6 +1266,38 @@ interface PortfolioCompanyDocumentData {
      *
      */
     meta_image: prismicT.ImageField<never>;
+}
+/**
+ * Item in Portfolio Company → Industry Sector Tags
+ *
+ */
+export interface PortfolioCompanyDocumentDataIndustrySectorTagsItem {
+    /**
+     * Industry Sector Tag field in *Portfolio Company → Industry Sector Tags*
+     *
+     * - **Field Type**: Content Relationship
+     * - **Placeholder**: *None*
+     * - **API ID Path**: portfolio_company.industry_sector_tags[].industry_sector_tag
+     * - **Documentation**: https://prismic.io/docs/core-concepts/link-content-relationship
+     *
+     */
+    industry_sector_tag: prismicT.RelationField<"portfolio_company_industry_sector_tag">;
+}
+/**
+ * Item in Portfolio Company → Phase Tags
+ *
+ */
+export interface PortfolioCompanyDocumentDataPhaseTagsItem {
+    /**
+     * Phase Tag field in *Portfolio Company → Phase Tags*
+     *
+     * - **Field Type**: Content Relationship
+     * - **Placeholder**: *None*
+     * - **API ID Path**: portfolio_company.phase_tags[].phase_tag
+     * - **Documentation**: https://prismic.io/docs/core-concepts/link-content-relationship
+     *
+     */
+    phase_tag: prismicT.RelationField<"portfolio_company_phase_tag">;
 }
 /**
  * Portfolio Company document from Prismic
@@ -4581,6 +4635,6 @@ declare module "@prismicio/client" {
         (repositoryNameOrEndpoint: string, options?: prismic.ClientConfig): prismic.Client<AllDocumentTypes>;
     }
     namespace Content {
-        export type { AuthorDocumentData, AuthorDocument, BlogCategoryDocumentData, BlogCategoryDocument, BlogPostDocumentData, BlogPostDocumentDataSlicesSlice, BlogPostDocument, CaseStudyDocumentData, CaseStudyDocumentDataSlicesSlice, CaseStudyDocument, DepartmentDocumentData, DepartmentDocument, FooterSimpleDocumentData, FooterSimpleDocumentDataLinksItem, FooterSimpleDocument, FooterDocumentData, FooterDocumentDataSocialMediaLinksItem, FooterDocumentDataSlicesSlice, FooterDocument, FormDocumentData, FormDocumentDataSlicesSlice, FormDocument, HomePageDocumentData, HomePageDocumentDataSlicesSlice, HomePageDocument, JobPostDocumentData, JobPostDocumentDataSlicesSlice, JobPostDocument, LocaleConfigDocumentData, LocaleConfigDocument, NavBarDocumentData, NavBarDocumentDataNavLinksItem, NavBarDocumentDataButtonsItem, NavBarDocumentDataSlicesSlice, NavBarDocument, PageDocumentData, PageDocumentDataSlicesSlice, PageDocument, PortfolioCompanyIndustrySectorTagDocumentData, PortfolioCompanyIndustrySectorTagDocument, PortfolioCompanyPhaseTagDocumentData, PortfolioCompanyPhaseTagDocument, PortfolioCompanySortingDocumentData, PortfolioCompanySortingDocumentDataPortfolioCompaniesItem, PortfolioCompanySortingDocument, PortfolioCompanyDocumentData, PortfolioCompanyDocument, SiteConfigDocumentData, SiteConfigDocument, AllDocumentTypes, AnimatedVideoHeroSliceDefaultPrimary, AnimatedVideoHeroSliceDefaultItem, AnimatedVideoHeroSliceDefault, AnimatedVideoHeroSliceVariation, AnimatedVideoHeroSlice, BlogPostOverviewSliceDefaultPrimary, BlogPostOverviewSliceDefaultItem, BlogPostOverviewSliceDefault, BlogPostOverviewSliceVariation, BlogPostOverviewSlice, CallToActionSliceDefaultPrimary, CallToActionSliceDefault, CallToActionSliceVariation, CallToActionSlice, ContactSliceDefaultPrimary, ContactSliceDefaultItem, ContactSliceDefault, ContactSliceVariation, ContactSlice, ContentSliceSplitWithImagePrimary, ContentSliceSplitWithImage, ContentSliceCroppedImageBackgroundPrimary, ContentSliceCroppedImageBackground, ContentSliceVideoBackgroundPrimary, ContentSliceVideoBackground, ContentSliceVariation, ContentSlice, EmbedSliceDefaultPrimary, EmbedSliceDefault, EmbedSliceVariation, EmbedSlice, FaqsSliceSplitPrimary, FaqsSliceSplitItem, FaqsSliceSplit, FaqsSliceWithImagePrimary, FaqsSliceWithImageItem, FaqsSliceWithImage, FaqsSliceVariation, FaqsSlice, FeaturesSliceDefaultPrimary, FeaturesSliceDefaultItem, FeaturesSliceDefault, FeaturesSliceVariation, FeaturesSlice, FooterLinkColumnSliceDefaultPrimary, FooterLinkColumnSliceDefaultItem, FooterLinkColumnSliceDefault, FooterLinkColumnSliceVariation, FooterLinkColumnSlice, FormElementSliceEmailPrimary, FormElementSliceEmail, FormElementSliceTextInputPrimary, FormElementSliceTextInput, FormElementSliceTextAreaPrimary, FormElementSliceTextArea, FormElementSliceRadioButtonsPrimary, FormElementSliceRadioButtonsItem, FormElementSliceRadioButtons, FormElementSliceNumericSliderPrimary, FormElementSliceNumericSlider, FormElementSliceTogglePrimary, FormElementSliceToggle, FormElementSliceVariation, FormElementSlice, FormLinkSliceDefaultPrimary, FormLinkSliceDefault, FormLinkSliceVariation, FormLinkSlice, HeroBackgroundMediaSliceFullscreenImageBackgroundPrimary, HeroBackgroundMediaSliceFullscreenImageBackground, HeroBackgroundMediaSliceCroppedImageBackgroundPrimary, HeroBackgroundMediaSliceCroppedImageBackground, HeroBackgroundMediaSliceVariation, HeroBackgroundMediaSlice, HeroSimpleSliceDefaultPrimary, HeroSimpleSliceDefault, HeroSimpleSliceVariation, HeroSimpleSlice, HeroSplitSliceSplitWithImagePrimary, HeroSplitSliceSplitWithImage, HeroSplitSliceVariation, HeroSplitSlice, HorizontalDividerSliceDefault, HorizontalDividerSliceVariation, HorizontalDividerSlice, IFrameSliceDefaultPrimary, IFrameSliceDefault, IFrameSliceFullScreenPrimary, IFrameSliceFullScreen, IFrameSliceVariation, IFrameSlice, ImageSliceDefaultPrimary, ImageSliceDefault, ImageSliceVariation, ImageSlice, ImageCollageSliceDefaultPrimary, ImageCollageSliceDefaultItem, ImageCollageSliceDefault, ImageCollageSliceVariation, ImageCollageSlice, ImageGallerySliceDefaultItem, ImageGallerySliceDefault, ImageGallerySliceVariation, ImageGallerySlice, IubendaDocumentSliceDefaultPrimary, IubendaDocumentSliceDefault, IubendaDocumentSliceVariation, IubendaDocumentSlice, JobsOverviewSliceDefaultPrimary, JobsOverviewSliceDefaultItem, JobsOverviewSliceDefault, JobsOverviewSliceVariation, JobsOverviewSlice, LogoSliderSliceDefaultPrimary, LogoSliderSliceDefaultItem, LogoSliderSliceDefault, LogoSliderSliceVariation, LogoSliderSlice, PortfolioCompanyFeaturedSliceRowsItem, PortfolioCompanyFeaturedSliceRows, PortfolioCompanyFeaturedSliceCarouselPrimary, PortfolioCompanyFeaturedSliceCarouselItem, PortfolioCompanyFeaturedSliceCarousel, PortfolioCompanyFeaturedSliceVariation, PortfolioCompanyFeaturedSlice, PortfolioCompanyOverviewSliceDefaultPrimary, PortfolioCompanyOverviewSliceDefault, PortfolioCompanyOverviewSliceVariation, PortfolioCompanyOverviewSlice, RichTextSliceDefaultPrimary, RichTextSliceDefault, RichTextSliceVariation, RichTextSlice, ShowcaseSliceDefaultPrimary, ShowcaseSliceDefaultItem, ShowcaseSliceDefault, ShowcaseSliceVariation, ShowcaseSlice, SocialProofSliceDefaultPrimary, SocialProofSliceDefaultItem, SocialProofSliceDefault, SocialProofSliceSecondaryPrimary, SocialProofSliceSecondaryItem, SocialProofSliceSecondary, SocialProofSliceVariation, SocialProofSlice, SuccessStoriesSliceDefaultPrimary, SuccessStoriesSliceDefaultItem, SuccessStoriesSliceDefault, SuccessStoriesSliceVariation, SuccessStoriesSlice, TestimonialsSliceDefaultPrimary, TestimonialsSliceDefaultItem, TestimonialsSliceDefault, TestimonialsSliceVariation, TestimonialsSlice };
+        export type { AuthorDocumentData, AuthorDocument, BlogCategoryDocumentData, BlogCategoryDocument, BlogPostDocumentData, BlogPostDocumentDataSlicesSlice, BlogPostDocument, CaseStudyDocumentData, CaseStudyDocumentDataSlicesSlice, CaseStudyDocument, DepartmentDocumentData, DepartmentDocument, FooterSimpleDocumentData, FooterSimpleDocumentDataLinksItem, FooterSimpleDocument, FooterDocumentData, FooterDocumentDataSocialMediaLinksItem, FooterDocumentDataSlicesSlice, FooterDocument, FormDocumentData, FormDocumentDataSlicesSlice, FormDocument, HomePageDocumentData, HomePageDocumentDataSlicesSlice, HomePageDocument, JobPostDocumentData, JobPostDocumentDataSlicesSlice, JobPostDocument, LocaleConfigDocumentData, LocaleConfigDocument, NavBarDocumentData, NavBarDocumentDataNavLinksItem, NavBarDocumentDataButtonsItem, NavBarDocumentDataSlicesSlice, NavBarDocument, PageDocumentData, PageDocumentDataSlicesSlice, PageDocument, PortfolioCompanyIndustrySectorTagDocumentData, PortfolioCompanyIndustrySectorTagDocument, PortfolioCompanyPhaseTagDocumentData, PortfolioCompanyPhaseTagDocument, PortfolioCompanySortingDocumentData, PortfolioCompanySortingDocumentDataPortfolioCompaniesItem, PortfolioCompanySortingDocument, PortfolioCompanyDocumentData, PortfolioCompanyDocumentDataIndustrySectorTagsItem, PortfolioCompanyDocumentDataPhaseTagsItem, PortfolioCompanyDocument, SiteConfigDocumentData, SiteConfigDocument, AllDocumentTypes, AnimatedVideoHeroSliceDefaultPrimary, AnimatedVideoHeroSliceDefaultItem, AnimatedVideoHeroSliceDefault, AnimatedVideoHeroSliceVariation, AnimatedVideoHeroSlice, BlogPostOverviewSliceDefaultPrimary, BlogPostOverviewSliceDefaultItem, BlogPostOverviewSliceDefault, BlogPostOverviewSliceVariation, BlogPostOverviewSlice, CallToActionSliceDefaultPrimary, CallToActionSliceDefault, CallToActionSliceVariation, CallToActionSlice, ContactSliceDefaultPrimary, ContactSliceDefaultItem, ContactSliceDefault, ContactSliceVariation, ContactSlice, ContentSliceSplitWithImagePrimary, ContentSliceSplitWithImage, ContentSliceCroppedImageBackgroundPrimary, ContentSliceCroppedImageBackground, ContentSliceVideoBackgroundPrimary, ContentSliceVideoBackground, ContentSliceVariation, ContentSlice, EmbedSliceDefaultPrimary, EmbedSliceDefault, EmbedSliceVariation, EmbedSlice, FaqsSliceSplitPrimary, FaqsSliceSplitItem, FaqsSliceSplit, FaqsSliceWithImagePrimary, FaqsSliceWithImageItem, FaqsSliceWithImage, FaqsSliceVariation, FaqsSlice, FeaturesSliceDefaultPrimary, FeaturesSliceDefaultItem, FeaturesSliceDefault, FeaturesSliceVariation, FeaturesSlice, FooterLinkColumnSliceDefaultPrimary, FooterLinkColumnSliceDefaultItem, FooterLinkColumnSliceDefault, FooterLinkColumnSliceVariation, FooterLinkColumnSlice, FormElementSliceEmailPrimary, FormElementSliceEmail, FormElementSliceTextInputPrimary, FormElementSliceTextInput, FormElementSliceTextAreaPrimary, FormElementSliceTextArea, FormElementSliceRadioButtonsPrimary, FormElementSliceRadioButtonsItem, FormElementSliceRadioButtons, FormElementSliceNumericSliderPrimary, FormElementSliceNumericSlider, FormElementSliceTogglePrimary, FormElementSliceToggle, FormElementSliceVariation, FormElementSlice, FormLinkSliceDefaultPrimary, FormLinkSliceDefault, FormLinkSliceVariation, FormLinkSlice, HeroBackgroundMediaSliceFullscreenImageBackgroundPrimary, HeroBackgroundMediaSliceFullscreenImageBackground, HeroBackgroundMediaSliceCroppedImageBackgroundPrimary, HeroBackgroundMediaSliceCroppedImageBackground, HeroBackgroundMediaSliceVariation, HeroBackgroundMediaSlice, HeroSimpleSliceDefaultPrimary, HeroSimpleSliceDefault, HeroSimpleSliceVariation, HeroSimpleSlice, HeroSplitSliceSplitWithImagePrimary, HeroSplitSliceSplitWithImage, HeroSplitSliceVariation, HeroSplitSlice, HorizontalDividerSliceDefault, HorizontalDividerSliceVariation, HorizontalDividerSlice, IFrameSliceDefaultPrimary, IFrameSliceDefault, IFrameSliceFullScreenPrimary, IFrameSliceFullScreen, IFrameSliceVariation, IFrameSlice, ImageSliceDefaultPrimary, ImageSliceDefault, ImageSliceVariation, ImageSlice, ImageCollageSliceDefaultPrimary, ImageCollageSliceDefaultItem, ImageCollageSliceDefault, ImageCollageSliceVariation, ImageCollageSlice, ImageGallerySliceDefaultItem, ImageGallerySliceDefault, ImageGallerySliceVariation, ImageGallerySlice, IubendaDocumentSliceDefaultPrimary, IubendaDocumentSliceDefault, IubendaDocumentSliceVariation, IubendaDocumentSlice, JobsOverviewSliceDefaultPrimary, JobsOverviewSliceDefaultItem, JobsOverviewSliceDefault, JobsOverviewSliceVariation, JobsOverviewSlice, LogoSliderSliceDefaultPrimary, LogoSliderSliceDefaultItem, LogoSliderSliceDefault, LogoSliderSliceVariation, LogoSliderSlice, PortfolioCompanyFeaturedSliceRowsItem, PortfolioCompanyFeaturedSliceRows, PortfolioCompanyFeaturedSliceCarouselPrimary, PortfolioCompanyFeaturedSliceCarouselItem, PortfolioCompanyFeaturedSliceCarousel, PortfolioCompanyFeaturedSliceVariation, PortfolioCompanyFeaturedSlice, PortfolioCompanyOverviewSliceDefaultPrimary, PortfolioCompanyOverviewSliceDefault, PortfolioCompanyOverviewSliceVariation, PortfolioCompanyOverviewSlice, RichTextSliceDefaultPrimary, RichTextSliceDefault, RichTextSliceVariation, RichTextSlice, ShowcaseSliceDefaultPrimary, ShowcaseSliceDefaultItem, ShowcaseSliceDefault, ShowcaseSliceVariation, ShowcaseSlice, SocialProofSliceDefaultPrimary, SocialProofSliceDefaultItem, SocialProofSliceDefault, SocialProofSliceSecondaryPrimary, SocialProofSliceSecondaryItem, SocialProofSliceSecondary, SocialProofSliceVariation, SocialProofSlice, SuccessStoriesSliceDefaultPrimary, SuccessStoriesSliceDefaultItem, SuccessStoriesSliceDefault, SuccessStoriesSliceVariation, SuccessStoriesSlice, TestimonialsSliceDefaultPrimary, TestimonialsSliceDefaultItem, TestimonialsSliceDefault, TestimonialsSliceVariation, TestimonialsSlice };
     }
 }

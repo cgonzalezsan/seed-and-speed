@@ -32,7 +32,7 @@
           "label": "Company Description",
           "placeholder": "",
           "allowTargetBlank": true,
-          "multi": "paragraph,preformatted,heading1,heading2,heading3,heading4,heading5,heading6,strong,em,hyperlink,image,embed,list-item,o-list-item,rtl"
+          "multi": "paragraph,preformatted,heading1,heading2,heading3,heading4,heading5,heading6,strong,em,hyperlink,image,embed,list-item,o-list-item"
         }
       },
       "company_logo": {
@@ -58,7 +58,9 @@
           "constraint": {},
           "thumbnails": []
         }
-      },
+      }
+    },
+    "Meta": {
       "founders": {
         "type": "StructuredText",
         "config": {
@@ -72,7 +74,7 @@
         "type": "Link",
         "config": {
           "label": "Website",
-          "placeholder": "",
+          "placeholder": "Website",
           "allowTargetBlank": true,
           "select": null
         }
@@ -105,6 +107,42 @@
           "placeholder": "",
           "allowTargetBlank": true,
           "multi": "paragraph,preformatted,heading1,heading2,heading3,heading4,heading5,heading6,strong,em,hyperlink,image,embed,list-item,o-list-item,rtl"
+        }
+      },
+      "industry_sector_tags": {
+        "type": "Group",
+        "config": {
+          "label": "Industry Sector Tags",
+          "fields": {
+            "industry_sector_tag": {
+              "type": "Link",
+              "config": {
+                "label": "Industry Sector Tag",
+                "select": "document",
+                "customtypes": [
+                  "portfolio_company_industry_sector_tag"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "phase_tags": {
+        "type": "Group",
+        "config": {
+          "label": "Phase Tags",
+          "fields": {
+            "phase_tag": {
+              "type": "Link",
+              "config": {
+                "label": "Phase Tag",
+                "select": "document",
+                "customtypes": [
+                  "portfolio_company_phase_tag"
+                ]
+              }
+            }
+          }
         }
       }
     },

@@ -1,17 +1,17 @@
 {
   "company_name": {
     "__TYPE__": "FieldContent",
-    "value": "four",
+    "value": "younger",
     "type": "Text"
   },
   "company_one_liner": {
     "__TYPE__": "FieldContent",
-    "value": "gasoline",
+    "value": "office",
     "type": "Text"
   },
   "company_abstract": {
     "__TYPE__": "FieldContent",
-    "value": "work",
+    "value": "song",
     "type": "Text"
   },
   "company_description": {
@@ -20,7 +20,7 @@
       {
         "type": "paragraph",
         "content": {
-          "text": "Labore commodo sunt ea quis incididunt Lorem ex nostrud dolore."
+          "text": "Aliquip reprehenderit sunt aute id id eu. Elit dolor eu laboris."
         }
       }
     ]
@@ -29,13 +29,13 @@
     "__TYPE__": "ImageContent",
     "origin": {
       "id": "main",
-      "url": "https://images.unsplash.com/photo-1541807084-5c52b6b3adef",
-      "width": 4000,
-      "height": 6000
+      "url": "https://images.unsplash.com/photo-1601933973783-43cf8a7d4c5f",
+      "width": 6597,
+      "height": 4398
     },
-    "url": "https://images.unsplash.com/photo-1541807084-5c52b6b3adef",
-    "width": 4000,
-    "height": 6000,
+    "url": "https://images.unsplash.com/photo-1601933973783-43cf8a7d4c5f",
+    "width": 6597,
+    "height": 4398,
     "edit": {
       "zoom": 1,
       "crop": {
@@ -50,13 +50,13 @@
     "__TYPE__": "ImageContent",
     "origin": {
       "id": "main",
-      "url": "https://images.unsplash.com/photo-1498050108023-c5249f4df085",
-      "width": 3882,
-      "height": 2584
+      "url": "https://images.unsplash.com/photo-1586952518485-11b180e92764",
+      "width": 4172,
+      "height": 4000
     },
-    "url": "https://images.unsplash.com/photo-1498050108023-c5249f4df085",
-    "width": 3882,
-    "height": 2584,
+    "url": "https://images.unsplash.com/photo-1586952518485-11b180e92764",
+    "width": 4172,
+    "height": 4000,
     "edit": {
       "zoom": 1,
       "crop": {
@@ -71,13 +71,13 @@
     "__TYPE__": "ImageContent",
     "origin": {
       "id": "main",
-      "url": "https://images.unsplash.com/photo-1587840171670-8b850147754e",
-      "width": 4480,
-      "height": 4480
+      "url": "https://images.unsplash.com/photo-1587905069134-008460d7a636",
+      "width": 3935,
+      "height": 5894
     },
-    "url": "https://images.unsplash.com/photo-1587840171670-8b850147754e",
-    "width": 4480,
-    "height": 4480,
+    "url": "https://images.unsplash.com/photo-1587905069134-008460d7a636",
+    "width": 3935,
+    "height": 5894,
     "edit": {
       "zoom": 1,
       "crop": {
@@ -94,7 +94,7 @@
       {
         "type": "paragraph",
         "content": {
-          "text": "Lorem exercitation sunt amet mollit consequat aute voluptate anim tempor voluptate eu pariatur."
+          "text": "Culpa voluptate anim nulla labore aliquip mollit occaecat aliquip elit voluptate. Minim dolor eu cillum est ad cillum voluptate amet amet fugiat. Labore occaecat ea est in enim ut ad elit ut irure irure ut sint."
         }
       }
     ]
@@ -103,22 +103,22 @@
     "__TYPE__": "LinkContent",
     "value": {
       "__TYPE__": "ExternalLink",
-      "url": "http://twitter.com"
+      "url": "https://prismic.io"
     }
   },
   "website_button_label": {
     "__TYPE__": "FieldContent",
-    "value": "slabs",
+    "value": "done",
     "type": "Text"
   },
   "year_founded": {
     "__TYPE__": "FieldContent",
-    "value": "50",
+    "value": "13",
     "type": "Number"
   },
   "invested_in": {
     "__TYPE__": "FieldContent",
-    "value": "74",
+    "value": "2",
     "type": "Number"
   },
   "co_investor": {
@@ -127,36 +127,76 @@
       {
         "type": "paragraph",
         "content": {
-          "text": "Fugiat irure consectetur ea. Qui tempor minim ut ipsum aliqua nulla ipsum."
+          "text": "Tempor mollit laboris laborum dolore."
         }
+      }
+    ]
+  },
+  "industry_sector_tags": {
+    "__TYPE__": "GroupContentType",
+    "value": [
+      {
+        "__TYPE__": "GroupItemContent",
+        "value": [
+          [
+            "industry_sector_tag",
+            {
+              "__TYPE__": "LinkContent",
+              "value": {
+                "__TYPE__": "DocumentLink",
+                "id": "mock_document_id"
+              }
+            }
+          ]
+        ]
+      }
+    ]
+  },
+  "phase_tags": {
+    "__TYPE__": "GroupContentType",
+    "value": [
+      {
+        "__TYPE__": "GroupItemContent",
+        "value": [
+          [
+            "phase_tag",
+            {
+              "__TYPE__": "LinkContent",
+              "value": {
+                "__TYPE__": "DocumentLink",
+                "id": "mock_document_id"
+              }
+            }
+          ]
+        ]
       }
     ]
   },
   "uid": {
     "__TYPE__": "UIDContent",
-    "value": "swimming"
+    "value": "identity"
   },
   "meta_title": {
     "__TYPE__": "FieldContent",
-    "value": "layers",
+    "value": "am",
     "type": "Text"
   },
   "meta_description": {
     "__TYPE__": "FieldContent",
-    "value": "familiar",
+    "value": "cent",
     "type": "Text"
   },
   "meta_image": {
     "__TYPE__": "ImageContent",
     "origin": {
       "id": "main",
-      "url": "https://images.unsplash.com/photo-1541807084-5c52b6b3adef",
-      "width": 4000,
-      "height": 6000
+      "url": "https://images.unsplash.com/photo-1448932223592-d1fc686e76ea",
+      "width": 3500,
+      "height": 2338
     },
-    "url": "https://images.unsplash.com/photo-1541807084-5c52b6b3adef",
-    "width": 4000,
-    "height": 6000,
+    "url": "https://images.unsplash.com/photo-1448932223592-d1fc686e76ea",
+    "width": 3500,
+    "height": 2338,
     "edit": {
       "zoom": 1,
       "crop": {
