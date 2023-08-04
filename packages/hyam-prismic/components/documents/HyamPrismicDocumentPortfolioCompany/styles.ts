@@ -8,22 +8,64 @@ export const styles = {
   nav_container: cn(
     "flex w-full justify-between",
     "md-less:hyam-layout-full-width",
-    "xl:mb-24",
+    "mb-16 xl:mb-24",
   ),
   nav_prevnext: cn("flex", "gap-6"),
-  nav_prev_text_container: cn(
+
+  nav_prev_text_container_xl: cn(
     "flex flex-col",
     "justify-between",
+    "xl-less:hidden",
   ),
-  nav_next_text_container: cn(
+  nav_next_text_container_xl: cn(
     "flex flex-col",
     "justify-between",
     "text-right",
+    "xl-less:hidden",
   ),
-  nav_prevnext_label: cn(
+
+  nav_prevnext_label_xl: cn(
     "hyam-text-h3",
-    "block",
+    "hidden: xl:block",
   ),
+
+  nav_prev_label_lg: cn(
+    "hyam-text-h3",
+    "block xl:hidden",
+    "md-less:ml-2",
+  ),
+  nav_next_label_lg: cn(
+    "hyam-text-h3",
+    "block xl:hidden",
+    "md-less:mr-2",
+    "text-right",
+  ),
+
+  nav_prevnext_company_name: "hyam-text-h5",
+
+  nav_prev_company_name_lg: cn(
+    "hyam-text-h5",
+    "md-less:ml-2",
+    "xl:hidden",
+  ),
+  nav_next_company_name_lg: cn(
+    "hyam-text-h5",
+    "text-right",
+    "md-less:mr-2",
+    "xl:hidden",
+  ),
+
+  nav_prev_image_container: cn(
+    "flex flex-col",
+    "gap-5",
+  ),
+  nav_next_image_container: cn(
+    "flex flex-col",
+    "items-end",
+    "text-right",
+    "gap-5",
+  ),
+
   nav_image: cn(
     "aspect-square",
     "object-cover",
@@ -34,8 +76,9 @@ export const styles = {
   body_container: cn(
     "hyam-cols",
     "gap-y-6",
-    "xl:mb-32",
+    "mb-16 xl:mb-32",
   ),
+  body_title: cn("hyam-text-h3", "mb-6"),
   body_description_container: cn(
     "col-start-1 xl:col-start-2",
     "col-span-2 md:col-span-6 xl:col-span-6",

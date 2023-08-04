@@ -15,7 +15,7 @@ import {
   HyamPrismicDocumentPortfolioCompanyStyles,
 } from "./styles";
 
-type PrevNextCompany = {
+type PrevNextPage = {
   url: string;
   uid: string;
   hero_image: ImageField;
@@ -24,15 +24,15 @@ type PrevNextCompany = {
   tags: string;
   lang: string;
   link_type: string;
-  company_name: string;
+  title: string;
 };
 
 export type HyamPrismicDocumentPortfolioCompanyProps = {
   document: PortfolioCompanyDocument;
   styles?: Partial<HyamPrismicDocumentPortfolioCompanyStyles>;
   stylesReplace?: Partial<HyamPrismicDocumentPortfolioCompanyStyles>;
-  nextCompany?: PrevNextCompany;
-  prevCompany?: PrevNextCompany;
+  nextCompany?: PrevNextPage;
+  prevCompany?: PrevNextPage;
 };
 
 const Hero = (props: HyamPrismicDocumentPortfolioCompanyProps) => {
@@ -87,6 +87,7 @@ const Body = (props: HyamPrismicDocumentPortfolioCompanyProps) => {
   return (
     <div className={styles.body_container}>
       <div className={styles.body_description_container}>
+        <h1 className={styles.body_title}>{data.company_name}</h1>
         <HyamPrismicRichText field={data.company_description} />
       </div>
       <div className={styles.body_metadata_container}>
@@ -112,36 +113,49 @@ const Body = (props: HyamPrismicDocumentPortfolioCompanyProps) => {
   );
 };
 
+// TODONEXT move to elements/PageNextPrevRow. rename *Company to *Page
 const Nav = (props: HyamPrismicDocumentPortfolioCompanyProps) => {
   const styles = props.styles as HyamPrismicDocumentPortfolioCompanyStyles;
   const { nextCompany, prevCompany } = props;
   return (
     <div className={styles.nav_container}>
       <HyamPrismicLink className={styles.nav_prevnext} field={prevCompany}>
-        <PrismicNextImage
-          className={styles.nav_image}
-          field={prevCompany?.hero_image}
-          height={constants.navImageHeight}
-        />
-        <div className={styles.nav_prev_text_container}>
-          <span className={styles.nav_prevnext_label}>
+        <div className={styles.nav_prev_image_container}>
+          <span className={styles.nav_prev_label_lg}>
             <FormattedMessage id="button_previous_label" />
           </span>
-          <span>{prevCompany?.company_name}</span>
+          <PrismicNextImage
+            className={styles.nav_image}
+            field={prevCompany?.hero_image}
+            height={constants.navImageHeight}
+          />
+          <span className={styles.nav_prev_company_name_lg}>{nextCompany?.title}</span>
+        </div>
+        <div className={styles.nav_prev_text_container_xl}>
+          <span className={styles.nav_prevnext_label_xl}>
+            <FormattedMessage id="button_previous_label" />
+          </span>
+          <span className={styles.nav_prevnext_company_name}>{prevCompany?.title}</span>
         </div>
       </HyamPrismicLink>
       <HyamPrismicLink className={styles.nav_prevnext} field={nextCompany}>
-        <div className={styles.nav_next_text_container}>
-          <span className={styles.nav_prevnext_label}>
+        <div className={styles.nav_next_text_container_xl}>
+          <span className={styles.nav_prevnext_label_xl}>
             <FormattedMessage id="button_next_label" />
           </span>
-          <span>{nextCompany?.company_name}</span>
+          <span className={styles.nav_prevnext_company_name}>{nextCompany?.title}</span>
         </div>
-        <PrismicNextImage
-          className={styles.nav_image}
-          field={prevCompany?.hero_image}
-          height={constants.navImageHeight}
-        />
+        <div className={styles.nav_next_image_container}>
+          <span className={styles.nav_next_label_lg}>
+            <FormattedMessage id="button_next_label" />
+          </span>
+          <PrismicNextImage
+            className={styles.nav_image}
+            field={prevCompany?.hero_image}
+            height={constants.navImageHeight}
+          />
+          <span className={styles.nav_next_company_name_lg}>{nextCompany?.title}</span>
+        </div>
       </HyamPrismicLink>
     </div>
   );
