@@ -4,7 +4,7 @@ export const styles = {
   container: "hyam-slice-container",
   gallery: cn(
     "px-2 xl:px-0",
-    "hyam-layout-full-width flex gap-2 overflow-auto",
+    "hyam-layout-full-width flex gap-2 overflow-auto scrollbar-hide",
     "xl:hyam-cols xl:relative  xl:ml-0 xl:w-full xl:-translate-x-1/2",
   ),
   image_container: cn(
