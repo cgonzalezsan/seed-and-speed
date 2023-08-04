@@ -16,6 +16,7 @@ import {
   HyamPrismicSliceFaqsProps,
   HyamPrismicDocumentFooterProps,
   HyamPrismicSliceFooterLinkColumnProps,
+  HyamPrismicBadgeProps,
   HyamPrismicSliceIFrameProps,
 } from "hyam-prismic/components";
 
@@ -42,6 +43,7 @@ export type ComponentsConfig = {
   HyamPrismicSliceIFrame?: Partial<HyamPrismicSliceIFrameProps>;
   // hyam-prismic/elements
   HyamPrismicButton?: Partial<HyamPrismicButtonProps>;
+  HyamPrismicBadge?: Partial<HyamPrismicBadgeProps>;
 
   // hyam-core/components
   HyamLayout?: Partial<HyamLayoutProps>;
