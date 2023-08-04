@@ -5,6 +5,17 @@ import HamburgerClose from "src/svg/hamburger-close-36px.svg";
 
 export const componentsConfig: ComponentsConfig =
   {
+    HyamPrismicBadge: {
+      styles: {
+        container_primary: cn(
+          "py-1.5 px-6",
+          "rounded-full",
+          "border border-hyam-gray-500",
+          "bg-transparent",
+        ),
+        label_primary: "hyam-text-caption",
+      },
+    },
     HyamPrismicSliceIFrame: {
       styles: {
         container_fulll_screen: "z-40 top-0",
