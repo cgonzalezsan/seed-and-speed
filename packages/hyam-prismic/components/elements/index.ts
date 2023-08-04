@@ -21,3 +21,5 @@ export * from "./HyamPrismicLangSwitchDropdown";
 export * from "./HyamPrismicGlobalData";
 export * from "./HyamPrismicLangSwitchRow";
 
+export * from "./HyamPrismicPageNavRow";
+

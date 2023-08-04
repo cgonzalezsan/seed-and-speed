@@ -3,6 +3,7 @@ import { PortfolioCompanyDocument } from ".slicemachine/prismicio";
 import { GetStaticProps, GetStaticPaths } from "next";
 import { createClient } from "root/prismicio";
 import { getAllMultiLang, getPathsMultiLang } from "hyam-prismic/utils/prismicData";
+import { HyamPrismicDocumentPortfolioCompanyProps } from "./HyamPrismicDocumentPortfolioCompany";
 
 export const hyamPrismicDocumentPortfolioCompanyGetStaticPaths: GetStaticPaths =
   async () => {
@@ -12,11 +13,9 @@ export const hyamPrismicDocumentPortfolioCompanyGetStaticPaths: GetStaticPaths =
     return { paths, fallback: true };
   };
 
-export const hyamPrismicDocumentPortfolioCompanyGetStaticProps: GetStaticProps = async ({
-  previewData,
-  locale,
-  params,
-}) => {
+export const hyamPrismicDocumentPortfolioCompanyGetStaticProps: GetStaticProps<
+  HyamPrismicDocumentPortfolioCompanyProps
+> = async ({ previewData, locale, params }) => {
   const client = createClient({ previewData });
 
   const uid = params?.uid as any as string;
@@ -46,15 +45,15 @@ export const hyamPrismicDocumentPortfolioCompanyGetStaticProps: GetStaticProps =
       const company = (c as any)?.portfolio_company as PortfolioCompanyDocument;
 
       return {
-        url: company.url,
-        uid: company.uid,
-        hero_image: company.data.hero_image,
-        id: company.id,
-        type: company.type,
-        tags: company.tags,
-        lang: company.lang,
+        url: company.url || "",
+        uid: company.uid || "",
+        image: company.data.hero_image,
+        id: company.id || "",
+        type: company.type || "",
+        tags: company.tags || [],
+        lang: company.lang || "",
         link_type: (company as any).link_type,
-        title: company.data.company_name,
+        title: company.data.company_name || "",
       };
     },
   );
@@ -64,14 +63,14 @@ export const hyamPrismicDocumentPortfolioCompanyGetStaticProps: GetStaticProps =
   const indexPrev = (index - 1 + sortedCompanies.length) % sortedCompanies.length;
   const indexNext = (index + 1) % sortedCompanies.length;
 
-  const prevCompany = sortedCompanies[indexPrev];
-  const nextCompany = sortedCompanies[indexNext];
+  const prevPage = sortedCompanies[indexPrev];
+  const nextPage = sortedCompanies[indexNext];
 
   return {
     props: {
       document: portfolio_company || null,
-      nextCompany,
-      prevCompany,
+      nextPage,
+      prevPage,
     },
   };
 };

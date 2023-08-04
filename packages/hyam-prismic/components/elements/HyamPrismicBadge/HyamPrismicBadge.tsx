@@ -1,42 +1,18 @@
-import { mergeStyles } from "hyam-core/utils";
 import { styles as moduleStyles, HyamPrismicBadgeStyles } from "./styles";
-
-type Defaults = {};
-type ConfigureProps = {
-  styles?: Partial<HyamPrismicBadgeStyles>;
-  stylesReplace?: Partial<HyamPrismicBadgeStyles>;
-  defaults?: Defaults;
-};
-const config = {
-  styles: moduleStyles,
-  defaults: {} as Defaults,
-};
-const configure = ({
-  styles = {},
-  stylesReplace = {},
-  defaults = {},
-}: ConfigureProps) => {
-  config.styles = mergeStyles(moduleStyles, styles, stylesReplace);
-  config.defaults = { ...config.defaults, ...defaults };
-};
+import { withConfigure } from "hyam-core/utils/withConfigure";
 
 export type HyamPrismicBadgeProps = {
   styles?: Partial<HyamPrismicBadgeStyles>;
   stylesReplace?: Partial<HyamPrismicBadgeStyles>;
-  label: string | null;
+  label: string | number | null;
   color?: "Primary" | "Gray";
   onClick?: () => void;
 };
 
-export const HyamPrismicBadge = (props: HyamPrismicBadgeProps) => {
-  const {
-    styles: propsStyles = {},
-    stylesReplace: propsStylesReplace = {},
-    label,
-    color = "Primary",
-    onClick,
-  } = props;
-  const styles = mergeStyles(config.styles, propsStyles, propsStylesReplace);
+const _HyamPrismicBadge = (props: HyamPrismicBadgeProps) => {
+  const { label, color = "Primary", onClick } = props;
+
+  const styles = props.styles as HyamPrismicBadgeStyles;
 
   const styles_container = {
     Primary: styles.container_primary,
@@ -55,4 +31,11 @@ export const HyamPrismicBadge = (props: HyamPrismicBadgeProps) => {
   );
 };
 
-HyamPrismicBadge.configure = configure;
+export const HyamPrismicBadge = withConfigure<
+  HyamPrismicBadgeProps,
+  HyamPrismicBadgeStyles
+>({
+  componentName: "HyamPrismicBadge",
+  Component: _HyamPrismicBadge,
+  moduleStyles,
+});

@@ -1,38 +1,28 @@
-import { ImageField, RichTextField, LinkField } from "@prismicio/types";
+import _ from "lodash";
+import { RichTextField, LinkField } from "@prismicio/types";
 import { FormattedMessage } from "react-intl";
 import { PrismicNextImage } from "@prismicio/next";
 import { PortfolioCompanyDocument } from ".slicemachine/prismicio";
 import { withConfigure } from "hyam-core/utils/withConfigure";
 import {
-  HyamPrismicLink,
   HyamPrismicRichText,
   HyamPrismicButton,
+  HyamPrismicPageNavRow,
+  HyamPrismicPageNavRowPage,
+  HyamPrismicBadge,
 } from "hyam-prismic/components";
 import {
   styles as moduleStyles,
-  constants,
   // animationProps as moduleAnimationProps,
   HyamPrismicDocumentPortfolioCompanyStyles,
 } from "./styles";
-
-type PrevNextPage = {
-  url: string;
-  uid: string;
-  hero_image: ImageField;
-  id: string;
-  type: string;
-  tags: string;
-  lang: string;
-  link_type: string;
-  title: string;
-};
 
 export type HyamPrismicDocumentPortfolioCompanyProps = {
   document: PortfolioCompanyDocument;
   styles?: Partial<HyamPrismicDocumentPortfolioCompanyStyles>;
   stylesReplace?: Partial<HyamPrismicDocumentPortfolioCompanyStyles>;
-  nextCompany?: PrevNextPage;
-  prevCompany?: PrevNextPage;
+  nextPage?: HyamPrismicPageNavRowPage;
+  prevPage?: HyamPrismicPageNavRowPage;
 };
 
 const Hero = (props: HyamPrismicDocumentPortfolioCompanyProps) => {
@@ -64,9 +54,16 @@ type MetadataItemProps = {
   titleId: string;
   richTextField?: RichTextField;
   link?: { field: LinkField; label: string };
+  badges?: (string | number | null)[];
 };
 
-const MetadataItem = ({ styles, titleId, richTextField, link }: MetadataItemProps) => {
+const MetadataItem = ({
+  styles,
+  titleId,
+  richTextField,
+  link,
+  badges,
+}: MetadataItemProps) => {
   return (
     <div className={styles.body_metadata_item}>
       <p className={styles.body_metadata_item_title}>
@@ -74,6 +71,13 @@ const MetadataItem = ({ styles, titleId, richTextField, link }: MetadataItemProp
       </p>
       {richTextField && <HyamPrismicRichText field={richTextField} />}
       {link && <HyamPrismicButton field={link.field}>{link.label}</HyamPrismicButton>}
+      {badges?.[0] && (
+        <div className={styles.body_metadata_badges}>
+          {_.map(badges, (badge, key) => (
+            <HyamPrismicBadge key={key} label={badge} />
+          ))}
+        </div>
+      )}
     </div>
   );
 };
@@ -99,8 +103,16 @@ const Body = (props: HyamPrismicDocumentPortfolioCompanyProps) => {
             label: data.website_button_label || "MISSING DATA",
           }}
         />
-        <MetadataItem styles={styles} titleId="portfolio_company_year_founded" />
-        <MetadataItem styles={styles} titleId="portfolio_company_invested_in" />
+        <MetadataItem
+          styles={styles}
+          titleId="portfolio_company_year_founded"
+          badges={[data.year_founded]}
+        />
+        <MetadataItem
+          styles={styles}
+          titleId="portfolio_company_invested_in"
+          badges={[data.invested_in]}
+        />
         <MetadataItem styles={styles} titleId="portfolio_company_phase" />
         <MetadataItem styles={styles} titleId="portfolio_company_sector" />
         <MetadataItem
@@ -113,64 +125,19 @@ const Body = (props: HyamPrismicDocumentPortfolioCompanyProps) => {
   );
 };
 
-// TODONEXT move to elements/PageNextPrevRow. rename *Company to *Page
-const Nav = (props: HyamPrismicDocumentPortfolioCompanyProps) => {
-  const styles = props.styles as HyamPrismicDocumentPortfolioCompanyStyles;
-  const { nextCompany, prevCompany } = props;
-  return (
-    <div className={styles.nav_container}>
-      <HyamPrismicLink className={styles.nav_prevnext} field={prevCompany}>
-        <div className={styles.nav_prev_image_container}>
-          <span className={styles.nav_prev_label_lg}>
-            <FormattedMessage id="button_previous_label" />
-          </span>
-          <PrismicNextImage
-            className={styles.nav_image}
-            field={prevCompany?.hero_image}
-            height={constants.navImageHeight}
-          />
-          <span className={styles.nav_prev_company_name_lg}>{nextCompany?.title}</span>
-        </div>
-        <div className={styles.nav_prev_text_container_xl}>
-          <span className={styles.nav_prevnext_label_xl}>
-            <FormattedMessage id="button_previous_label" />
-          </span>
-          <span className={styles.nav_prevnext_company_name}>{prevCompany?.title}</span>
-        </div>
-      </HyamPrismicLink>
-      <HyamPrismicLink className={styles.nav_prevnext} field={nextCompany}>
-        <div className={styles.nav_next_text_container_xl}>
-          <span className={styles.nav_prevnext_label_xl}>
-            <FormattedMessage id="button_next_label" />
-          </span>
-          <span className={styles.nav_prevnext_company_name}>{nextCompany?.title}</span>
-        </div>
-        <div className={styles.nav_next_image_container}>
-          <span className={styles.nav_next_label_lg}>
-            <FormattedMessage id="button_next_label" />
-          </span>
-          <PrismicNextImage
-            className={styles.nav_image}
-            field={prevCompany?.hero_image}
-            height={constants.navImageHeight}
-          />
-          <span className={styles.nav_next_company_name_lg}>{nextCompany?.title}</span>
-        </div>
-      </HyamPrismicLink>
-    </div>
-  );
-};
-
 const _HyamPrismicDocumentPortfolioCompany = (
   props: HyamPrismicDocumentPortfolioCompanyProps,
 ) => {
   const styles = props.styles as HyamPrismicDocumentPortfolioCompanyStyles;
 
+  if (!props?.document?.data)
+    return <div>HyamPrismicDocumentPortfolioCompany: Missing data</div>;
+
   return (
     <div className={styles.container}>
       <Hero {...props} />
       <Body {...props} />
-      <Nav {...props} />
+      <HyamPrismicPageNavRow prevPage={props.prevPage} nextPage={props.nextPage} />
     </div>
   );
 };
