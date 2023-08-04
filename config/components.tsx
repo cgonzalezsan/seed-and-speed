@@ -16,6 +16,12 @@ export const componentsConfig: ComponentsConfig =
         label_primary: "hyam-text-caption",
       },
     },
+    HyamPrismicSliceIFrame: {
+      styles: {
+        container_fulll_screen: "z-40 top-0",
+        close_button: "-mt-10",
+      },
+    },
     HyamPrismicDocumentFooter: {
       socialMediaLinksPosition: "bottom",
       styles: {
