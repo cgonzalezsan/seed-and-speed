@@ -11,6 +11,7 @@ import {
   renderSlicesToArray,
   HyamPrismicLink,
   HyamPrismicLangSwitchButton,
+  HyamPrismicLangSwitchRow,
 } from "hyam-prismic/components";
 import { withConfigure } from "hyam-core/utils/withConfigure";
 
@@ -76,12 +77,7 @@ const _HyamPrismicDocumentFooter = (props: HyamPrismicDocumentFooterProps) => {
             styles={{ all: styles.copyright_information }}
             field={data.copyright_information}
           />
-          <HyamPrismicLangSwitchButton
-            styles={{
-              container: styles.lang_switch_container,
-              label: styles.lang_switch_label,
-            }}
-          />
+          <HyamPrismicLangSwitchRow />
         </div>
       </div>
     </div>

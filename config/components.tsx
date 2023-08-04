@@ -8,7 +8,17 @@ export const componentsConfig: ComponentsConfig =
     HyamPrismicDocumentFooter: {
       socialMediaLinksPosition: "bottom",
       styles: {
-        container: "bg-hyam-white",
+        container: "bg-hyam-white px-2",
+        brand_logo: "hidden",
+        brand_description: "hidden",
+        social_icons_container:
+          "[&_img]:w-8 m-0",
+        bottom_container: "hyam-cols columns-2",
+        links_container: "",
+        link_col_container:
+          "col-span-1 font-light last:hidden",
+        lang_switch_container: "col-start-auto",
+        copyright_information: "font-light",
       },
     },
     HyamPrismicSliceFooterLinkColumn: {
@@ -221,6 +231,7 @@ export const componentsConfig: ComponentsConfig =
 
     HyamPrismicLangSwitchRow: {
       styles: {
+        container: "items-end",
         button_label: cn(
           "hyam-text-body-normal text-hyam-black",
           "text-center leading-[28px]",
