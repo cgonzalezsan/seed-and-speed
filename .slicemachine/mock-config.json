@@ -243,6 +243,8 @@
     "locale_config": {},
     "site_config": {},
     "form": {},
-    "portfolio_company": {}
+    "portfolio_company": {},
+    "portfolio_company_industry_sector_tag": {},
+    "portfolio_company_phase_tag": {}
   }
 }

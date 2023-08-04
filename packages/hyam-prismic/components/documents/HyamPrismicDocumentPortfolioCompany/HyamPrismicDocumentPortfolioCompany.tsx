@@ -2,7 +2,11 @@ import _ from "lodash";
 import { RichTextField, LinkField } from "@prismicio/types";
 import { FormattedMessage } from "react-intl";
 import { PrismicNextImage } from "@prismicio/next";
-import { PortfolioCompanyDocument } from ".slicemachine/prismicio";
+import {
+  PortfolioCompanyDocument,
+  PortfolioCompanyPhaseTagDocument,
+  PortfolioCompanyIndustrySectorTagDocument,
+} from ".slicemachine/prismicio";
 import { withConfigure } from "hyam-core/utils/withConfigure";
 import {
   HyamPrismicRichText,
@@ -82,11 +86,20 @@ const MetadataItem = ({
   );
 };
 
+const getPhaseBadges = (tags: { phase_tag: PortfolioCompanyPhaseTagDocument }[]) =>
+  _.map(tags, (tag) => tag?.phase_tag?.data?.tag_label || "MISSING DATA");
+
+const getIndustrySectorBadges = (
+  tags: { industry_sector_tag: PortfolioCompanyIndustrySectorTagDocument }[],
+) => _.map(tags, (tag) => tag?.industry_sector_tag?.data?.tag_label || "MISSING DATA");
+
 const Body = (props: HyamPrismicDocumentPortfolioCompanyProps) => {
   const styles = props.styles as HyamPrismicDocumentPortfolioCompanyStyles;
   const {
     document: { data },
   } = props;
+
+  console.log("___ phase_tags", data.phase_tags);
 
   return (
     <div className={styles.body_container}>
@@ -113,8 +126,16 @@ const Body = (props: HyamPrismicDocumentPortfolioCompanyProps) => {
           titleId="portfolio_company_invested_in"
           badges={[data.invested_in]}
         />
-        <MetadataItem styles={styles} titleId="portfolio_company_phase" />
-        <MetadataItem styles={styles} titleId="portfolio_company_sector" />
+        <MetadataItem
+          styles={styles}
+          titleId="portfolio_company_phase"
+          badges={getPhaseBadges(data.phase_tags as any)}
+        />
+        <MetadataItem
+          styles={styles}
+          titleId="portfolio_company_sector"
+          badges={getIndustrySectorBadges(data.industry_sector_tags as any)}
+        />
         <MetadataItem
           styles={styles}
           titleId="portfolio_company_co_investors"
