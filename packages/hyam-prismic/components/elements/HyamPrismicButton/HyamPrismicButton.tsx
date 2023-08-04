@@ -1,4 +1,5 @@
 import cn from "classnames";
+import { LinkField } from "@prismicio/types";
 import { ReactNode } from "react";
 import { HyamPrismicLink } from "hyam-prismic/components";
 import { styles as moduleStyles, HyamPrismicButtonStyles } from "./styles";
@@ -7,7 +8,7 @@ import { withConfigure } from "hyam-core/utils/withConfigure";
 
 export type HyamPrismicButtonProps = {
   children: ReactNode;
-  field?: any;
+  field?: LinkField;
   href?: string | null;
   styles?: Partial<HyamPrismicButtonStyles>;
   stylesReplace?: Partial<HyamPrismicButtonStyles>;
@@ -17,25 +18,14 @@ export type HyamPrismicButtonProps = {
     | "Text Button"
     | "Contained Secondary Button"
     | null;
-  variantTextShowArrow?: boolean;
   onClick?: () => void;
   buttonType?: "button" | "submit";
   rightIcon?: JSX.Element;
-  customIcon?: JSX.Element;
   rightIconExternalLink?: JSX.Element;
 };
 
 const _HyamPrismicButton = (props: HyamPrismicButtonProps) => {
-  const {
-    children,
-    field,
-    href,
-    variantTextShowArrow = true,
-    onClick,
-    buttonType = "button",
-    rightIcon,
-    customIcon,
-  } = props;
+  const { children, field, href, onClick, buttonType = "button" } = props;
   const variant = props.variant || "Contained Button";
   const styles = props.styles as HyamPrismicButtonStyles;
   const styles_container = cn(
@@ -49,13 +39,11 @@ const _HyamPrismicButton = (props: HyamPrismicButtonProps) => {
   );
 
   if (!children) return null;
-  let icon = null;
 
-  if (customIcon) {
-    icon = customIcon;
-  } else if (rightIcon) {
-    icon = rightIcon;
-  }
+  // is external link and external link icon is defined
+  const isExternalLink = field?.link_type === "Web" && props.rightIconExternalLink;
+
+  const rightIcon = isExternalLink ? props.rightIconExternalLink : props.rightIcon;
 
   return (
     <HyamPrismicLink
@@ -66,7 +54,7 @@ const _HyamPrismicButton = (props: HyamPrismicButtonProps) => {
     >
       <button type={buttonType} className={styles_container}>
         {children}
-        {icon && <span className={styles.right_icon_container}>{icon}</span>}
+        {rightIcon && <span className={styles.right_icon_container}>{rightIcon}</span>}
       </button>
     </HyamPrismicLink>
   );

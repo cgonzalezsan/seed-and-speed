@@ -54,6 +54,7 @@ export const hyamPrismicDocumentPortfolioCompanyGetStaticProps: GetStaticProps =
         tags: company.tags,
         lang: company.lang,
         link_type: (company as any).link_type,
+        company_name: company.data.company_name,
       };
     },
   );

@@ -4,8 +4,38 @@ export const styles = {
   container:
     "pt-hyam-navbar-h-sm xl:pt-hyam-navbar-h-xl",
 
+  // NAV -------------------------------------------------
+  nav_container: cn(
+    "flex w-full justify-between",
+    "md-less:hyam-layout-full-width",
+    "xl:mb-24",
+  ),
+  nav_prevnext: cn("flex", "gap-6"),
+  nav_prev_text_container: cn(
+    "flex flex-col",
+    "justify-between",
+  ),
+  nav_next_text_container: cn(
+    "flex flex-col",
+    "justify-between",
+    "text-right",
+  ),
+  nav_prevnext_label: cn(
+    "hyam-text-h3",
+    "block",
+  ),
+  nav_image: cn(
+    "aspect-square",
+    "object-cover",
+    "md:hyam-w-cols-2 w-[33vw]",
+  ),
+
   // BODY ------------------------------------------------
-  body_container: cn("hyam-cols", "gap-y-6"),
+  body_container: cn(
+    "hyam-cols",
+    "gap-y-6",
+    "xl:mb-32",
+  ),
   body_description_container: cn(
     "col-start-1 xl:col-start-2",
     "col-span-2 md:col-span-6 xl:col-span-6",
@@ -53,10 +83,6 @@ export const styles = {
   hero_content_logo:
     "hyam-w-cols-1 md:hyam-w-cols-3 xl:hyam-w-cols-4",
   hero_content_founders: "",
-
-  nav_container: "flex w-full justify-between",
-  nav_prev: "",
-  nav_next: "",
 };
 
 export const constants = {

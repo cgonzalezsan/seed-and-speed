@@ -24,6 +24,7 @@ type PrevNextCompany = {
   tags: string;
   lang: string;
   link_type: string;
+  company_name: string;
 };
 
 export type HyamPrismicDocumentPortfolioCompanyProps = {
@@ -116,16 +117,28 @@ const Nav = (props: HyamPrismicDocumentPortfolioCompanyProps) => {
   const { nextCompany, prevCompany } = props;
   return (
     <div className={styles.nav_container}>
-      <HyamPrismicLink className={styles.nav_prev} field={prevCompany}>
-        <FormattedMessage id="button_previous_label" />
+      <HyamPrismicLink className={styles.nav_prevnext} field={prevCompany}>
         <PrismicNextImage
+          className={styles.nav_image}
           field={prevCompany?.hero_image}
           height={constants.navImageHeight}
         />
+        <div className={styles.nav_prev_text_container}>
+          <span className={styles.nav_prevnext_label}>
+            <FormattedMessage id="button_previous_label" />
+          </span>
+          <span>{prevCompany?.company_name}</span>
+        </div>
       </HyamPrismicLink>
-      <HyamPrismicLink className={styles.nav_next} field={nextCompany}>
-        <FormattedMessage id="button_next_label" />
+      <HyamPrismicLink className={styles.nav_prevnext} field={nextCompany}>
+        <div className={styles.nav_next_text_container}>
+          <span className={styles.nav_prevnext_label}>
+            <FormattedMessage id="button_next_label" />
+          </span>
+          <span>{nextCompany?.company_name}</span>
+        </div>
         <PrismicNextImage
+          className={styles.nav_image}
           field={prevCompany?.hero_image}
           height={constants.navImageHeight}
         />
