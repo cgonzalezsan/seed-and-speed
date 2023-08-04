@@ -10,7 +10,6 @@ import {
   HyamPrismicRichText,
   renderSlicesToArray,
   HyamPrismicLink,
-  HyamPrismicLangSwitchButton,
   HyamPrismicLangSwitchRow,
 } from "hyam-prismic/components";
 import { withConfigure } from "hyam-core/utils/withConfigure";

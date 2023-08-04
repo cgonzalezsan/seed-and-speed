@@ -8,17 +8,25 @@ export const componentsConfig: ComponentsConfig =
     HyamPrismicDocumentFooter: {
       socialMediaLinksPosition: "bottom",
       styles: {
-        container: "bg-hyam-white px-2",
-        brand_logo: "hidden",
-        brand_description: "hidden",
+        container:
+          "bg-hyam-white px-2 border-t-4 border-hyam-primary-600",
+        brand_logo: "hidden xl:block",
+        brand_description: "hidden xl:block",
         social_icons_container:
-          "[&_img]:w-8 m-0",
-        bottom_container: "hyam-cols columns-2",
-        links_container: "",
-        link_col_container:
-          "col-span-1 font-light last:hidden",
-        lang_switch_container: "col-start-auto",
-        copyright_information: "font-light",
+          "[&_img]:w-8 m-0 xl:hidden",
+        bottom_container:
+          "hyam-cols columns-2 xl:mt-16",
+        links_container:
+          "xl:col-span-7 xl:flex xl:justify-between",
+        link_col_container: cn(
+          "font-light",
+          "col-span-1  md:col-span-2",
+          "last:hidden xl:last:block",
+          "xl:hyam-w-cols-2",
+        ),
+
+        copyright_information:
+          "font-light xl:order-first xl:col-span-11",
       },
     },
     HyamPrismicSliceFooterLinkColumn: {
