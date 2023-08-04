@@ -15,6 +15,8 @@ export const styles = {
     "col-start-1 xl:col-start-2",
     "col-span-2 md:col-span-6 xl:col-span-6",
   ),
+  body_description_paragraph:
+    "hyam-text-h5 font-light",
   body_metadata_container: cn(
     "flex",
     "flex-col",
@@ -25,10 +27,12 @@ export const styles = {
   body_metadata_item: "",
   body_metadata_item_title: cn(
     "hyam-text-body",
+    "uppercase",
+    "font-medium",
     "mb-4",
   ),
 
-  body_metadata_badges: "",
+  body_metadata_badges: "flex gap-2",
 
   // HERO ------------------------------------------------
   hero_container: cn(
@@ -60,6 +64,8 @@ export const styles = {
   hero_content_logo:
     "hyam-w-cols-1 md:hyam-w-cols-3 xl:hyam-w-cols-4",
   hero_content_founders: "",
+  hero_content_founders_paragraph:
+    "hyam-text-caption font-light",
 };
 
 export type HyamPrismicDocumentPortfolioCompanyStyles =

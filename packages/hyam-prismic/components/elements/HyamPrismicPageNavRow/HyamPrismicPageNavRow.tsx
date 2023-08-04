@@ -45,7 +45,7 @@ const _HyamPrismicPageNavRow = (props: HyamPrismicPageNavRowProps) => {
             field={prevPage?.image}
             height={constants.navImageHeight}
           />
-          <span className={styles.prev_company_name_lg}>{nextPage?.title}</span>
+          <span className={styles.prev_company_name_lg}>{prevPage?.title}</span>
         </div>
         <div className={styles.prev_text_container_xl}>
           <span className={styles.prevnext_label_xl}>
@@ -67,7 +67,7 @@ const _HyamPrismicPageNavRow = (props: HyamPrismicPageNavRowProps) => {
           </span>
           <PrismicNextImage
             className={styles.image}
-            field={prevPage?.image}
+            field={nextPage?.image}
             height={constants.navImageHeight}
           />
           <span className={styles.next_company_name_lg}>{nextPage?.title}</span>
