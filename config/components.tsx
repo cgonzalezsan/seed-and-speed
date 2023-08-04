@@ -5,6 +5,12 @@ import HamburgerClose from "src/svg/hamburger-close-36px.svg";
 
 export const componentsConfig: ComponentsConfig =
   {
+    HyamPrismicSliceIFrame: {
+      styles: {
+        container_fulll_screen: "z-40 top-0",
+        close_button: "-mt-10",
+      },
+    },
     HyamPrismicDocumentFooter: {
       socialMediaLinksPosition: "bottom",
       styles: {
