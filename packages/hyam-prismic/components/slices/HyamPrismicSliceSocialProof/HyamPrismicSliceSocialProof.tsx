@@ -77,7 +77,7 @@ const _HyamPrismicSliceSocialProof = (props: HyamPrismicSliceSocialProofProps) =
       </div>
       {slice.primary.button_label && (
         <div className={styles.button_container}>
-          <HyamPrismicButton field={slice.primary.button_link}>
+          <HyamPrismicButton href={slice.primary.button_link}>
             {slice.primary.button_label}
           </HyamPrismicButton>
         </div>

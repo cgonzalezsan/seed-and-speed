@@ -132,7 +132,6 @@ const _HyamPrismicDocumentNavBar = (props: HyamPrismicDocumentNavBarProps) => {
               key={i}
               field={button_link}
               variant={button_style}
-              variantTextShowArrow={false}
               styles={{ container: styles_button }}
             >
               {button_label}
