@@ -15,6 +15,7 @@ export type HyamPrismicPortfolioCompanyTagsProps = {
   styles?: Partial<HyamPrismicPortfolioCompanyTagsStyles>;
   stylesReplace?: Partial<HyamPrismicPortfolioCompanyTagsStyles>;
   document?:
+    | PortfolioCompanyDocument
     | EmptyLinkField<"Document">
     | FilledContentRelationshipField<"portfolio_company", string, unknown>;
   tagsType: "phase_tags" | "industry_sector_tags";
