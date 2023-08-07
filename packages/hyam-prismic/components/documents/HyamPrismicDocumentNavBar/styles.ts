@@ -9,8 +9,10 @@ export const styles = {
     "flex",
     "items-center",
     "bg-hyam-white",
+    "transition-colors duration-1000",
   ),
   container_home_page: "",
+  container_scroll_top: "",
 
   logo_container: cn(
     // NOTE: setting the height of the whole nav bar on the logo container
@@ -63,6 +65,7 @@ export type HyamPrismicDocumentNavBarStyle =
 export const constants = {
   logoHeight: 24,
   hideDesktopNavBarThreshold: 50,
+  scrollTopThreshold: -100,
 };
 
 //

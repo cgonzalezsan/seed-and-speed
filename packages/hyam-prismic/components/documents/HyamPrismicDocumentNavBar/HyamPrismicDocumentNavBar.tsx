@@ -1,5 +1,6 @@
+import { useEffect, useState, useRef, ComponentType } from "react";
 import { motion } from "framer-motion";
-import { useEffect, useState, ComponentType } from "react";
+import { useScrollPosition } from "@n8tb1t/use-scroll-position";
 import _ from "lodash";
 import { NavBarDocument } from ".slicemachine/prismicio";
 import {
@@ -44,6 +45,18 @@ const _HyamPrismicDocumentNavBar = (props: HyamPrismicDocumentNavBarProps) => {
   const [showBar, setShowBar] = useState(true);
   const { routeStatusAction } = useOnRouteChange();
   const { data } = document;
+  const [isScrollTop, setIsScrollTop] = useState(true);
+  const isScrollTopRef = useRef(isScrollTop);
+  isScrollTopRef.current = isScrollTop;
+
+  useScrollPosition(({ currPos }) => {
+    const newIsScrollTop = currPos.y > constants.scrollTopThreshold;
+
+    // no need to apply, value didn't change
+    if (newIsScrollTop === isScrollTopRef.current) return;
+
+    setIsScrollTop(newIsScrollTop);
+  });
 
   // show/hide bar
   useEventListener(
@@ -83,8 +96,10 @@ const _HyamPrismicDocumentNavBar = (props: HyamPrismicDocumentNavBarProps) => {
 
   // add *_home_page class names so we can target them differently when we're on the home page
   const styles_button = cn(styles.button, { [styles.button_home_page]: isHomePage });
+
   const styles_container = cn(styles.container, {
     [styles.container_home_page]: isHomePage,
+    [styles.container_scroll_top]: isScrollTop,
   });
 
   return (

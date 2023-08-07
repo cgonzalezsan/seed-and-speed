@@ -9,7 +9,7 @@ export const styles = {
   ),
   image_container: "h-6 lg:h-8 mb-6",
   info_container: "mb-6",
-  subheadline: "text-hyam-grey",
+  subheadline: "text-hyam-grey mb-4",
   image: "h-full",
 };
 

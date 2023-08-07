@@ -1,5 +1,8 @@
 import _ from "lodash";
-import { PortfolioCompanyFeaturedSlice } from ".slicemachine/prismicio";
+import {
+  PortfolioCompanyFeaturedSlice,
+  PortfolioCompanyDocument,
+} from ".slicemachine/prismicio";
 import { withConfigure } from "hyam-core/utils/withConfigure";
 import { HyamPrismicPortfolioCompanyTags } from "hyam-prismic/components";
 import {
@@ -21,13 +24,26 @@ const _HyamPrismicSlicePortfolioCompanyFeatured = (
   const styles = props.styles as HyamPrismicSlicePortfolioCompanyFeaturedStyles;
   console.log("___ HyamPrismicSlicePortfolioCompanyFeatured", slice.variation, slice);
 
+  const portfolio_companies: { portfolio_company: PortfolioCompanyDocument }[] =
+    slice?.items as any;
+
+  if (_.isEmpty(portfolio_companies))
+    return <div>PortfolioCompanyOverview: Missing Data</div>;
+
   return (
     <div className={styles.container}>
       PortfolioCompanyFeatured variation = {slice.variation}
       {_.map(slice?.items, (item, itemKey) => {
         return (
           <div key={itemKey}>
-            <HyamPrismicPortfolioCompanyTags
+            {portfolio_companies.map(({ portfolio_company }) => {
+              const { data: company } = portfolio_company;
+              console.log("___ Name", company.company_name);
+
+              return <p>{company.company_name}</p>;
+            })}
+
+            {/* <HyamPrismicPortfolioCompanyTags
               document={item?.portfolio_company}
               tagsType="phase_tags"
               badgeProps={{
@@ -37,7 +53,7 @@ const _HyamPrismicSlicePortfolioCompanyFeatured = (
             <HyamPrismicPortfolioCompanyTags
               document={item?.portfolio_company}
               tagsType="industry_sector_tags"
-            />
+            /> */}
           </div>
         );
       })}

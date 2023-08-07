@@ -27,11 +27,28 @@ const _HyamPrismicSliceIFrame = (props: HyamPrismicSliceIFrameProps) => {
               width="24"
               height="24"
               viewBox="0 0 24 24"
+              fill="none"
             >
-              <path
-                fill="currentColor"
-                d="M18.36 19.78L12 13.41l-6.36 6.37l-1.42-1.42L10.59 12L4.22 5.64l1.42-1.42L12 10.59l6.36-6.36l1.41 1.41L13.41 12l6.36 6.36z"
-              />
+              <g clip-path="url(#clip0_3372_19014)">
+                <path
+                  d="M17.0947 5.76719L18.2261 6.89857L6.9053 18.2193L5.77393 17.088L17.0947 5.76719Z"
+                  fill="#111111"
+                />
+                <path
+                  d="M18.2229 17.0841L17.0908 18.2162L5.77711 6.90246L6.90919 5.77038L18.2229 17.0841Z"
+                  fill="#111111"
+                />
+              </g>
+              <defs>
+                <clipPath id="clip0_3372_19014">
+                  <rect
+                    width="16"
+                    height="16.01"
+                    fill="white"
+                    transform="translate(12.0035 0.676025) rotate(45)"
+                  />
+                </clipPath>
+              </defs>
             </svg>
           </button>
         </HyamPrismicLink>

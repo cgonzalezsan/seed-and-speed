@@ -158,7 +158,8 @@ export const componentsConfig: ComponentsConfig =
           "items-center",
           "justify-between",
           "drop-shadow-none xl:drop-shadow-xl",
-          "xl:bg-hyam-beige",
+          "bg-hyam-beige",
+          "transition-colors duration-1000",
         ),
         logo: cn("h-[29px] w-[152px]"),
       },
@@ -180,6 +181,8 @@ export const componentsConfig: ComponentsConfig =
         // buttons_container: "grow-0",
         container_home_page:
           "!bg-hyam-primary-600",
+        container_scroll_top:
+          "bg-transparent xl:bg-hyam-beige",
         button_home_page: "hidden",
       },
       langSwitchUi: "row",
