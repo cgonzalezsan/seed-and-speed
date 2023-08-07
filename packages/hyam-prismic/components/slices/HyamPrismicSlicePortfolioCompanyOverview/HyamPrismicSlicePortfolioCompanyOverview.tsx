@@ -56,11 +56,11 @@ const _HyamPrismicSlicePortfolioCompanyOverview = (
                 <p className={styles.subheadline}>{company.company_one_liner}</p>
                 <HyamPrismicBadge label={company.invested_in} />
                 <HyamPrismicPortfolioCompanyTags
-                  document={portfolio_company as any}
+                  document={portfolio_company}
                   tagsType="phase_tags"
                 />
                 <HyamPrismicPortfolioCompanyTags
-                  document={portfolio_company as any}
+                  document={portfolio_company}
                   tagsType="industry_sector_tags"
                 />
               </div>
