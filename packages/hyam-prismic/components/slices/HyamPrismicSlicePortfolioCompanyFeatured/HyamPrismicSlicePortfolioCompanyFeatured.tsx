@@ -30,6 +30,9 @@ const _HyamPrismicSlicePortfolioCompanyFeatured = (
             <HyamPrismicPortfolioCompanyTags
               document={item?.portfolio_company}
               tagsType="phase_tags"
+              badgeProps={{
+                styles: { container_primary: "bg-teal-500" },
+              }}
             />
             <HyamPrismicPortfolioCompanyTags
               document={item?.portfolio_company}
