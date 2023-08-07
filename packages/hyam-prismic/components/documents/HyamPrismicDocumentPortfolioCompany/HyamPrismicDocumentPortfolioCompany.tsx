@@ -2,11 +2,7 @@ import _ from "lodash";
 import { RichTextField, LinkField } from "@prismicio/types";
 import { FormattedMessage } from "react-intl";
 import { PrismicNextImage } from "@prismicio/next";
-import {
-  PortfolioCompanyDocument,
-  PortfolioCompanyPhaseTagDocument,
-  PortfolioCompanyIndustrySectorTagDocument,
-} from ".slicemachine/prismicio";
+import { PortfolioCompanyDocument } from ".slicemachine/prismicio";
 import { withConfigure } from "hyam-core/utils/withConfigure";
 import {
   HyamPrismicRichText,
@@ -14,6 +10,8 @@ import {
   HyamPrismicPageNavRow,
   HyamPrismicPageNavRowPage,
   HyamPrismicBadge,
+  getPortfolioCompanyPhaseBadges,
+  getPortfolioCompanyIndustrySectorBadges,
 } from "hyam-prismic/components";
 import {
   styles as moduleStyles,
@@ -101,13 +99,6 @@ const MetadataItem = ({
   );
 };
 
-const getPhaseBadges = (tags: { phase_tag: PortfolioCompanyPhaseTagDocument }[]) =>
-  _.map(tags, (tag) => tag?.phase_tag?.data?.tag_label || "MISSING DATA");
-
-const getIndustrySectorBadges = (
-  tags: { industry_sector_tag: PortfolioCompanyIndustrySectorTagDocument }[],
-) => _.map(tags, (tag) => tag?.industry_sector_tag?.data?.tag_label || "MISSING DATA");
-
 const Body = (props: HyamPrismicDocumentPortfolioCompanyProps) => {
   const styles = props.styles as HyamPrismicDocumentPortfolioCompanyStyles;
   const {
@@ -147,12 +138,12 @@ const Body = (props: HyamPrismicDocumentPortfolioCompanyProps) => {
         <MetadataItem
           styles={styles}
           titleId="portfolio_company_phase"
-          badges={getPhaseBadges(data.phase_tags as any)}
+          badges={getPortfolioCompanyPhaseBadges(data.phase_tags)}
         />
         <MetadataItem
           styles={styles}
           titleId="portfolio_company_sector"
-          badges={getIndustrySectorBadges(data.industry_sector_tags as any)}
+          badges={getPortfolioCompanyIndustrySectorBadges(data.industry_sector_tags)}
         />
         <MetadataItem
           styles={styles}

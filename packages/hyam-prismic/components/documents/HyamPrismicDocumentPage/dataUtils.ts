@@ -55,15 +55,6 @@ export const hyamPrismicDocumentPageGetStaticProps: GetStaticProps = async ({
               ...on default {
                 primary {
                   ...primaryFields
-                  sorting {
-                    ...on portfolio_company_sorting {
-                      portfolio_companies {
-                        portfolio_company {
-                          ...portfolio_companyFields
-                        }
-                      }
-                    }
-                  }
                 }
               }
             }
@@ -77,6 +68,16 @@ export const hyamPrismicDocumentPageGetStaticProps: GetStaticProps = async ({
                 items {
                   portfolio_company {
                     ...portfolio_companyFields
+                    phase_tags {
+                      phase_tag {
+                        ...phase_tagFields
+                      }
+                    }
+                    industry_sector_tags {
+                      industry_sector_tag {
+                        ...industry_sector_tagFields
+                      }
+                    }
                   }
                 }
               }
@@ -87,6 +88,16 @@ export const hyamPrismicDocumentPageGetStaticProps: GetStaticProps = async ({
                 items {
                   portfolio_company {
                     ...portfolio_companyFields
+                    phase_tags {
+                      phase_tag {
+                        ...phase_tagFields
+                      }
+                    }
+                    industry_sector_tags {
+                      industry_sector_tag {
+                        ...industry_sector_tagFields
+                      }
+                    }
                   }
                 }
               }
@@ -149,6 +160,33 @@ export const hyamPrismicDocumentPageGetStaticProps: GetStaticProps = async ({
   `,
   });
 
+  // NOTE: need to fetch portfolio_company_sorting separately becuase Prismic
+  // has a 3 level depth nesting limit
+  const sorting = await client.getSingle("portfolio_company_sorting", {
+    lang: locale,
+    graphQuery: `
+    {
+      portfolio_company_sorting {
+        portfolio_companies {
+          portfolio_company {
+            ...portfolio_companyFields
+            phase_tags {
+              phase_tag {
+                ...phase_tagFields
+              }
+            }
+            industry_sector_tags {
+              industry_sector_tag {
+                ...industry_sector_tagFields
+              }
+            }
+          }
+        }
+      }
+    }
+    `,
+  });
+
   // merge pageWithLinkedData into page
   _.each(page?.data?.slices, (slice, index) => {
     const id = slice.id;
@@ -156,6 +194,13 @@ export const hyamPrismicDocumentPageGetStaticProps: GetStaticProps = async ({
     if (!linkedDataSlice) return;
 
     page.data.slices[index] = linkedDataSlice;
+  });
+
+  // merge sorting field into portfolio_company_overview
+  _.each(page?.data?.slices, (slice) => {
+    if (slice.slice_type === "portfolio_company_overview") {
+      slice.primary.sorting = sorting as any;
+    }
   });
 
   return {
