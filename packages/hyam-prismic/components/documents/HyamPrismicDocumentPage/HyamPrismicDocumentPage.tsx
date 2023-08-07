@@ -2,7 +2,6 @@ import { PageDocument } from ".slicemachine/prismicio";
 import { HyamPrismicSliceZone } from "hyam-prismic/components";
 import { styles as moduleStyles, HyamPrismicDocumentPageStyles } from "./styles";
 import { withConfigure } from "hyam-core/utils/withConfigure";
-import test_deleteme_linkedin from "root/data/test_deleteme_linkedin.json";
 
 type HyamPrismicDocumentPageProps = {
   page: PageDocument;
