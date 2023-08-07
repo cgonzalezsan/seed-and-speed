@@ -10,6 +10,7 @@ import {
   // animationProps as moduleAnimationProps,
   HyamPrismicSlicePortfolioCompanyFeaturedStyles,
 } from "./styles";
+import { PrismicRichText } from "@prismicio/react";
 
 export type HyamPrismicSlicePortfolioCompanyFeaturedProps = {
   slice: PortfolioCompanyFeaturedSlice;
@@ -38,9 +39,11 @@ const _HyamPrismicSlicePortfolioCompanyFeatured = (
           <div key={itemKey}>
             {portfolio_companies.map(({ portfolio_company }) => {
               const { data: company } = portfolio_company;
-              console.log("___ Name", company.company_name);
-
-              return <p>{company.company_name}</p>;
+              return (
+                <div>
+                  <h3 className="hyam-text-h3">{company?.company_name}</h3>
+                </div>
+              );
             })}
 
             {/* <HyamPrismicPortfolioCompanyTags
