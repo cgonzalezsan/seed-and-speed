@@ -5,6 +5,11 @@ import HamburgerClose from "src/svg/hamburger-close-36px.svg";
 
 export const componentsConfig: ComponentsConfig =
   {
+    HyamPrismicPortfolioCompanyTags: {
+      styles: {
+        container: "w-fit inline",
+      },
+    },
     HyamPrismicBadge: {
       styles: {
         container_primary: cn(
