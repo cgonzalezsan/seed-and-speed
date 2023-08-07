@@ -23,3 +23,5 @@ export * from "./HyamPrismicLangSwitchRow";
 
 export * from "./HyamPrismicPageNavRow";
 
+export * from "./HyamPrismicPortfolioCompanyTags";
+
