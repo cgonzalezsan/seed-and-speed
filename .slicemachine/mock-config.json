@@ -219,6 +219,11 @@
       "rows": {
         "primary": {}
       }
+    },
+    "NewsPostOverview": {
+      "default": {
+        "primary": {}
+      }
     }
   },
   "_cts": {

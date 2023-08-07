@@ -2,6 +2,7 @@ import { PageDocument } from ".slicemachine/prismicio";
 import { HyamPrismicSliceZone } from "hyam-prismic/components";
 import { styles as moduleStyles, HyamPrismicDocumentPageStyles } from "./styles";
 import { withConfigure } from "hyam-core/utils/withConfigure";
+import test_deleteme_linkedin from "root/data/test_deleteme_linkedin.json";
 
 type HyamPrismicDocumentPageProps = {
   page: PageDocument;
@@ -14,6 +15,8 @@ const _HyamPrismicDocumentPage = (props: HyamPrismicDocumentPageProps) => {
 
   const { page } = props;
   const styles = props.styles as HyamPrismicDocumentPageStyles;
+
+  console.log("___ props", props);
 
   return (
     <div className={styles.container}>
