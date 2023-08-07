@@ -160,11 +160,14 @@ export const hyamPrismicDocumentPageGetStaticProps: GetStaticProps = async ({
   `,
   });
 
+  let sorting = null as any;
+
   // NOTE: need to fetch portfolio_company_sorting separately becuase Prismic
   // has a 3 level depth nesting limit
-  const sorting = await client.getSingle("portfolio_company_sorting", {
-    lang: locale,
-    graphQuery: `
+  try {
+    sorting = await client.getSingle("portfolio_company_sorting", {
+      lang: locale,
+      graphQuery: `
     {
       portfolio_company_sorting {
         portfolio_companies {
@@ -185,7 +188,10 @@ export const hyamPrismicDocumentPageGetStaticProps: GetStaticProps = async ({
       }
     }
     `,
-  });
+    });
+  } catch (error) {
+    // Ingnore if portfolio_company_sorting doesn't exist
+  }
 
   // merge pageWithLinkedData into page
   _.each(page?.data?.slices, (slice, index) => {
@@ -199,7 +205,7 @@ export const hyamPrismicDocumentPageGetStaticProps: GetStaticProps = async ({
   // merge sorting field into portfolio_company_overview
   _.each(page?.data?.slices, (slice) => {
     if (slice.slice_type === "portfolio_company_overview") {
-      slice.primary.sorting = sorting as any;
+      slice.primary.sorting = sorting;
     }
   });
 
