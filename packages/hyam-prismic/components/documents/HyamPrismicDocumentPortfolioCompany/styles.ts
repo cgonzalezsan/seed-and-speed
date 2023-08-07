@@ -7,7 +7,7 @@ export const styles = {
   // BODY ------------------------------------------------
   body_container: cn(
     "hyam-cols",
-    "gap-y-6",
+    "gap-y-16 xl:gap-y-6",
     "mb-16 xl:mb-32",
   ),
   body_title: cn("hyam-text-h3", "mb-6"),
@@ -25,6 +25,8 @@ export const styles = {
     "col-span-2 md:col-span-6 xl:col-span-3",
   ),
   body_metadata_item: "",
+  body_metadata_item_paragraph:
+    "hyam-text-caption font-light",
   body_metadata_item_title: cn(
     "hyam-text-body",
     "uppercase",
@@ -64,6 +66,10 @@ export const styles = {
   hero_content_logo:
     "hyam-w-cols-1 md:hyam-w-cols-3 xl:hyam-w-cols-4",
   hero_content_founders: "",
+  hero_content_founders_label: cn(
+    "hyam-text-body font-medium uppercase",
+    "mb-4",
+  ),
   hero_content_founders_paragraph:
     "hyam-text-caption font-light",
 };
