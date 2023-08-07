@@ -46,6 +46,9 @@ const Hero = (props: HyamPrismicDocumentPortfolioCompanyProps) => {
           field={data.company_logo}
         />
         <div className={styles.hero_content_founders}>
+          <p className={styles.hero_content_founders_label}>
+            <FormattedMessage id="portfolio_company_founders" />
+          </p>
           <HyamPrismicRichText
             field={data.founders}
             styles={{
@@ -78,7 +81,14 @@ const MetadataItem = ({
       <p className={styles.body_metadata_item_title}>
         <FormattedMessage id={titleId} />
       </p>
-      {richTextField && <HyamPrismicRichText field={richTextField} />}
+      {richTextField && (
+        <HyamPrismicRichText
+          field={richTextField}
+          styles={{
+            paragraph: styles.body_metadata_item_paragraph,
+          }}
+        />
+      )}
       {link && <HyamPrismicButton field={link.field}>{link.label}</HyamPrismicButton>}
       {badges?.[0] && (
         <div className={styles.body_metadata_badges}>

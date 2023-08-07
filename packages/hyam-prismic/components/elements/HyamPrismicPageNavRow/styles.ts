@@ -41,12 +41,12 @@ export const styles = {
   prevnext_company_name: "hyam-text-h5",
 
   prev_company_name_lg: cn(
-    "hyam-text-h5",
+    "hyam-text-h5 font-medium",
     "md-less:ml-2",
     "xl:hidden",
   ),
   next_company_name_lg: cn(
-    "hyam-text-h5",
+    "hyam-text-h5 font-medium",
     "text-right",
     "md-less:mr-2",
     "xl:hidden",
