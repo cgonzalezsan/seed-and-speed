@@ -4,7 +4,7 @@ import { withConfigure } from "hyam-core/utils/withConfigure";
 export type HyamPrismicBadgeProps = {
   styles?: Partial<HyamPrismicBadgeStyles>;
   stylesReplace?: Partial<HyamPrismicBadgeStyles>;
-  label: string | number | null;
+  label?: string | number | null;
   color?: "Primary" | "Gray";
   onClick?: () => void;
 };

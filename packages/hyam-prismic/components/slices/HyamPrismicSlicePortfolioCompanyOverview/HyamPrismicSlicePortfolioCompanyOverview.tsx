@@ -9,7 +9,11 @@ import {
   // animationProps as moduleAnimationProps,
   HyamPrismicSlicePortfolioCompanyOverviewStyles,
 } from "./styles";
-import { HyamPrismicButton } from "hyam-prismic/components/elements";
+import {
+  HyamPrismicButton,
+  HyamPrismicPortfolioCompanyTags,
+  HyamPrismicBadge,
+} from "hyam-prismic/components";
 import { PrismicImage } from "@prismicio/react";
 
 export type HyamPrismicSlicePortfolioCompanyOverviewProps = {
@@ -33,10 +37,12 @@ const _HyamPrismicSlicePortfolioCompanyOverview = (
 
   console.log("___ portfolio_companies", portfolio_companies);
   console.log("___ slice", slice);
-  // console.log("___ company", portfolio_companies[0]);
+
   return (
     <div className={styles.container}>
-      {portfolio_companies.map(({ portfolio_company: { data: company } }: any) => {
+      {portfolio_companies.map(({ portfolio_company }) => {
+        const { data: company } = portfolio_company;
+
         return (
           <>
             <div className={styles.company_container}>
@@ -48,7 +54,15 @@ const _HyamPrismicSlicePortfolioCompanyOverview = (
               </div>
               <div className={styles.info_container}>
                 <p className={styles.subheadline}>{company.company_one_liner}</p>
-                {/* Tags should be here */}
+                <HyamPrismicBadge label={company.invested_in} />
+                <HyamPrismicPortfolioCompanyTags
+                  document={portfolio_company as any}
+                  tagsType="phase_tags"
+                />
+                <HyamPrismicPortfolioCompanyTags
+                  document={portfolio_company as any}
+                  tagsType="industry_sector_tags"
+                />
               </div>
               <HyamPrismicButton>More</HyamPrismicButton>
             </div>
