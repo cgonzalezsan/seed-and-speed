@@ -69,7 +69,9 @@ const _HyamPrismicSlicePortfolioCompanyOverview = (
                   badgeProps={{ styles: { container_primary: "mr-2 mt-2" } }}
                 />
               </div>
-              <HyamPrismicButton>More</HyamPrismicButton>
+              <div className={styles.button_container}>
+                <HyamPrismicButton>More</HyamPrismicButton>
+              </div>
             </div>
           </>
         );
