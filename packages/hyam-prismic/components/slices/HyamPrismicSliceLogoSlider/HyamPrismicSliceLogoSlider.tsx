@@ -13,7 +13,6 @@ import {
 } from "hyam-prismic/components";
 import { withConfigure } from "hyam-core/utils/withConfigure";
 
-
 export type HyamPrismicSliceLogoSliderProps = {
   slice: LogoSliderSlice;
   styles?: Partial<HyamPrismicSliceLogoSliderStyles>;
@@ -34,7 +33,11 @@ const multiplyLogos = (logos: any[]) => {
   return multipliedLogos;
 };
 
-const LogosContainerFullGrid = ({ slice, logoSeparator, ...props }: HyamPrismicSliceLogoSliderProps) => {
+const LogosContainerFullGrid = ({
+  slice,
+  logoSeparator,
+  ...props
+}: HyamPrismicSliceLogoSliderProps) => {
   const styles = props.styles as HyamPrismicSliceLogoSliderStyles;
   const numItems = slice?.items?.length || 0;
 
@@ -68,7 +71,7 @@ const LogosContainerFullGrid = ({ slice, logoSeparator, ...props }: HyamPrismicS
 const LogosContainerSliding = ({
   styles = {},
   slice,
-  logoSeparator
+  logoSeparator,
 }: HyamPrismicSliceLogoSliderProps) => {
   const [itemRef, { width: itemWidth }] = useElementSize();
 
@@ -96,11 +99,12 @@ const LogosContainerSliding = ({
     >
       {_.map(multipliedItems, (item, i) => {
         return (
-          <div key={i} className={styles.logo_container_sliding} ref={i === 0 ? itemRef : undefined}>
-            <HyamPrismicLink
-              className={styles.logo_link_sliding}
-              field={item.logo_link}
-            >
+          <div
+            key={i}
+            className={styles.logo_container_sliding}
+            ref={i === 0 ? itemRef : undefined}
+          >
+            <HyamPrismicLink className={styles.logo_link_sliding} field={item.logo_link}>
               <PrismicNextImage className={styles.logo_image} field={item.logo} />
             </HyamPrismicLink>
             {logoSeparator && logoSeparator}
@@ -114,24 +118,23 @@ const LogosContainerSliding = ({
 const _HyamPrismicSliceLogoSlider = (props: HyamPrismicSliceLogoSliderProps) => {
   const { slice } = props;
   const styles = props.styles as HyamPrismicSliceLogoSliderStyles;
-console.log("___ logo",slice)
+
   return (
     <div className={styles.container}>
       <HyamPrismicHeadlines slice={slice} styles={props?.headlinesStyles} />
-     <div className={styles.button_container}>
-     {slice.primary.button_label && (
-         <HyamPrismicButton field={slice.primary.button_link}>
-          {slice.primary.button_label}
-        </HyamPrismicButton>)
-     }
-     </div>
+      <div className={styles.button_container}>
+        {slice.primary.button_label && (
+          <HyamPrismicButton field={slice.primary.button_link}>
+            {slice.primary.button_label}
+          </HyamPrismicButton>
+        )}
+      </div>
       {slice.primary.layout === "Sliding" ? (
         <LogosContainerSliding {...props} styles={styles} />
       ) : null}
       {slice.primary.layout === "Full Grid" ? (
         <LogosContainerFullGrid {...props} styles={styles} />
       ) : null}
-   
     </div>
   );
 };

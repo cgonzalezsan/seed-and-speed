@@ -15,8 +15,6 @@ const _HyamPrismicDocumentPage = (props: HyamPrismicDocumentPageProps) => {
   const { page } = props;
   const styles = props.styles as HyamPrismicDocumentPageStyles;
 
-  console.log("___ props", props);
-
   return (
     <div className={styles.container}>
       <HyamPrismicSliceZone

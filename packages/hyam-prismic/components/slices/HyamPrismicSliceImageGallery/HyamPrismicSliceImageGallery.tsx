@@ -13,27 +13,23 @@ export type HyamPrismicSliceImageGalleryProps = {
   stylesReplace?: Partial<HyamPrismicSliceImageGalleryStyles>;
 };
 
-const _HyamPrismicSliceImageGallery = (
-  props: HyamPrismicSliceImageGalleryProps
-) => {
+const _HyamPrismicSliceImageGallery = (props: HyamPrismicSliceImageGalleryProps) => {
   const { slice } = props;
   const styles = props.styles as HyamPrismicSliceImageGalleryStyles;
 
-  console.log("___ HyamPrismicSliceImageGallery", slice);
-
   return (
     <div className={styles.container}>
-    <div className={styles.gallery}>
-{
-  slice.items.map(({image})=>{
-    return(<>
-    <div className={styles.image_container}>
-      <PrismicNextImage field={image} className={styles.image}/>
-    </div>
-    </>)
-  })
-}
-    </div>
+      <div className={styles.gallery}>
+        {slice.items.map(({ image }) => {
+          return (
+            <>
+              <div className={styles.image_container}>
+                <PrismicNextImage field={image} className={styles.image} />
+              </div>
+            </>
+          );
+        })}
+      </div>
     </div>
   );
 };

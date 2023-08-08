@@ -13,8 +13,7 @@ export type HyamPrismicSliceHeroBackgroundMediaProps = {
   slice: HeroBackgroundMediaSlice;
   styles?: Partial<HyamPrismicSliceHeroBackgroundMediaStyles>;
   stylesReplace?: Partial<HyamPrismicSliceHeroBackgroundMediaStyles>;
-  imageProps?: Partial<PrismicNextImageProps>
-
+  imageProps?: Partial<PrismicNextImageProps>;
 };
 
 export const _HyamPrismicSliceHeroBackgroundMedia = (
@@ -54,7 +53,7 @@ export const _HyamPrismicSliceHeroBackgroundMedia = (
           backgroundPosition: "center center",
         }
       : undefined;
-console.log("___ Image ",slice.primary.image)
+
   return (
     <div className={styles_container} style={backgroundImageStyle}>
       <div className={styles_content_grid}>
@@ -74,11 +73,15 @@ console.log("___ Image ",slice.primary.image)
       </div>
       {variation === "fullscreen_image_background" ? (
         <div className={styles.fullscreen_image_container}>
-        <PrismicNextImage fill className={styles.image} field={slice.primary.image} {...imageProps}  />
-        <div className={styles.fullscreen_image_overlay}></div>
+          <PrismicNextImage
+            fill
+            className={styles.image}
+            field={slice.primary.image}
+            {...imageProps}
+          />
+          <div className={styles.fullscreen_image_overlay}></div>
         </div>
       ) : null}
-    
     </div>
   );
 };

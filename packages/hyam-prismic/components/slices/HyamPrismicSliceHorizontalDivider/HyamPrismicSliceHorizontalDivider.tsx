@@ -13,16 +13,14 @@ export type HyamPrismicSliceHorizontalDividerProps = {
 };
 
 const _HyamPrismicSliceHorizontalDivider = (
-  props: HyamPrismicSliceHorizontalDividerProps
+  props: HyamPrismicSliceHorizontalDividerProps,
 ) => {
   const { slice } = props;
   const styles = props.styles as HyamPrismicSliceHorizontalDividerStyles;
 
-  console.log("___ HyamPrismicSliceHorizontalDivider", slice);
-
   return (
     <div className={styles.container}>
-      <hr className={styles.divider}/>
+      <hr className={styles.divider} />
     </div>
   );
 };
