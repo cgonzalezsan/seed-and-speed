@@ -95,6 +95,9 @@
             },
             "news_post_overview": {
               "type": "SharedSlice"
+            },
+            "team_member_overview": {
+              "type": "SharedSlice"
             }
           }
         }

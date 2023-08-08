@@ -29,6 +29,7 @@ import RichText from './RichText';
 import Showcase from './Showcase';
 import SocialProof from './SocialProof';
 import SuccessStories from './SuccessStories';
+import TeamMemberOverview from './TeamMemberOverview';
 import Testimonials from './Testimonials';
 
 export {
@@ -61,6 +62,7 @@ export {
 	Showcase,
 	SocialProof,
 	SuccessStories,
+	TeamMemberOverview,
 	Testimonials,
 };
 
@@ -94,5 +96,6 @@ export const components = {
 	showcase: Showcase,
 	social_proof: SocialProof,
 	success_stories: SuccessStories,
+	team_member_overview: TeamMemberOverview,
 	testimonials: Testimonials,
 };

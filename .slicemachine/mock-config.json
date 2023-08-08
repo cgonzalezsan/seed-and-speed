@@ -224,6 +224,11 @@
       "default": {
         "primary": {}
       }
+    },
+    "TeamMemberOverview": {
+      "default": {
+        "primary": {}
+      }
     }
   },
   "_cts": {

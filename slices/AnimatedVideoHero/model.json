@@ -15,7 +15,7 @@
           "type": "Text",
           "config": {
             "label": "Video URL Large",
-            "placeholder": ""
+            "placeholder": "Video URL Large"
           }
         },
         "video_url_medium": {
