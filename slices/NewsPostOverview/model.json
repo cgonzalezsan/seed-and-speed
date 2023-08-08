@@ -1,0 +1,18 @@
+{
+  "id": "news_post_overview",
+  "type": "SharedSlice",
+  "name": "NewsPostOverview",
+  "description": "NewsPostOverview",
+  "variations": [
+    {
+      "id": "default",
+      "name": "Default",
+      "docURL": "...",
+      "version": "sktwi1xtmkfgx8626",
+      "description": "NewsPostOverview",
+      "primary": {},
+      "items": {},
+      "imageUrl": "https://images.prismic.io/slice-machine/621a5ec4-0387-4bc5-9860-2dd46cbc07cd_default_ss.png?auto=compress,format"
+    }
+  ]
+}

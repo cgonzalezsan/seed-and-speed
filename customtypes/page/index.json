@@ -92,6 +92,9 @@
             },
             "portfolio_company_featured": {
               "type": "SharedSlice"
+            },
+            "news_post_overview": {
+              "type": "SharedSlice"
             }
           }
         }
