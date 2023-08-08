@@ -1,4 +1,4 @@
-import { TeamMemberOverviewSlice } from ".slicemachine/prismicio";
+import { TeamMemberOverviewSlice, TeamMemberDocument } from ".slicemachine/prismicio";
 import { withConfigure } from "hyam-core/utils/withConfigure";
 import {
   styles as moduleStyles,
@@ -13,18 +13,18 @@ export type HyamPrismicSliceTeamMemberOverviewProps = {
 };
 
 const _HyamPrismicSliceTeamMemberOverview = (
-  props: HyamPrismicSliceTeamMemberOverviewProps
+  props: HyamPrismicSliceTeamMemberOverviewProps,
 ) => {
   const { slice } = props;
   const styles = props.styles as HyamPrismicSliceTeamMemberOverviewStyles;
 
-  console.log("___ HyamPrismicSliceTeamMemberOverview", slice);
+  const team_members: { team_member: TeamMemberDocument }[] = (
+    slice?.primary?.sorting as any
+  )?.data?.team_members;
 
-  return (
-    <div className={styles.container}>
-      TeamMemberOverview
-    </div>
-  );
+  console.log("___ team_members", team_members);
+
+  return <div className={styles.container}>TeamMemberOverview</div>;
 };
 
 export const HyamPrismicSliceTeamMemberOverview = withConfigure<
