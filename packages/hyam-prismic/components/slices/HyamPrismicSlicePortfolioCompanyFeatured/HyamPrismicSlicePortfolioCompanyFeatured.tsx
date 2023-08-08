@@ -98,13 +98,23 @@ const CarouselPortfolioCompanyFeatured = ({
       <div className="mx-auto w-fit md:mx-0">
         <HyamPrismicButton>{slice?.primary.button_label}</HyamPrismicButton>
       </div>
-
-      <Carousel>
-        <div className="h-[50rem] w-[20rem] bg-sky-500"></div>
-      </Carousel>
+      <div className="hyam-layout-full-width">
+        <Carousel cellAlign="center" slidesToShow={4}>
+          <div className="h-[10rem] w-[10rem] bg-sky-500"></div>
+          <div className="h-[10rem] w-[10rem] bg-sky-500"></div>
+          <div className="h-[10rem] w-[10rem] bg-sky-500"></div>
+          <div className="h-[10rem] w-[10rem] bg-sky-500"></div>
+          <div className="h-[10rem] w-[10rem] bg-sky-500"></div>
+          <div className="h-[10rem] w-[10rem] bg-sky-500"></div>
+        </Carousel>
+      </div>
       {portfolio_companies.map(({ portfolio_company }: any, itemKey: any) => {
         const { data: company } = portfolio_company;
-        return <></>;
+        return (
+          <>
+            <div></div>
+          </>
+        );
       })}
     </div>
   );
