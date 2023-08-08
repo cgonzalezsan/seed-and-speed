@@ -12,7 +12,7 @@ export const styles = {
   text_container:
     "lg:col-span-3 lg:col-start-4 xl:col-span-5 xl:col-start-7",
   headline: "hyam-text-h3 mb-4",
-  subheadline: "mb-2 lg:mb-6",
+  subheadline: "mb-2 lg:mb-4",
   button_container: "mt-4 lg:mt-6",
 };
 
