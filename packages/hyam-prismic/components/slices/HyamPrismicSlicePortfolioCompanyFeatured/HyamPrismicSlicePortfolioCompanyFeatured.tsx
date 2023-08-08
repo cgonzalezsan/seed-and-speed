@@ -20,6 +20,8 @@ import {
 import { PrismicImage, PrismicRichText } from "@prismicio/react";
 import Carousel from "nuka-carousel";
 import { PrismicNextImage } from "@prismicio/next";
+import { useBreakpoint } from "hyam-core/hooks/useBreakpoint";
+import { useWindowSize } from "usehooks-ts";
 
 export type HyamPrismicSlicePortfolioCompanyFeaturedProps = {
   slice: PortfolioCompanyFeaturedSlice;
@@ -84,6 +86,17 @@ const CarouselPortfolioCompanyFeatured = ({
   portfolio_companies,
   slice,
 }: CarouselPortfolioCompanyFeaturedProps) => {
+  const { width: windowWidth } = useWindowSize();
+  let number_of_company;
+  if (windowWidth <= 640) {
+    number_of_company = 1.1;
+  } else if (windowWidth > 640 && windowWidth <= 1024) {
+    number_of_company = 1.7;
+  } else if (windowWidth > 1024 && windowWidth <= 1280) {
+    number_of_company = 2.1;
+  } else {
+    number_of_company = 3.1;
+  }
   return (
     <div className={styles.container_carousel}>
       <div className={styles.text_container_carousel}>
@@ -100,13 +113,12 @@ const CarouselPortfolioCompanyFeatured = ({
         <HyamPrismicButton>{slice?.primary.button_label}</HyamPrismicButton>
       </div>
       {/* Carousel */}
-      <div className="hyam-layout-full-width">
+      <div className=" z-50 mt-8">
         <Carousel
-          cellAlign="center"
-          slideIndex={1}
-          slidesToShow={4}
-          wrapAround
-          style={{ margin: 0 }}
+          cellAlign="left"
+          slidesToShow={number_of_company}
+          cellSpacing={16}
+          style={{ overflow: "visible" }}
         >
           {portfolio_companies.map(({ portfolio_company }) => {
             return <CardCompany portfolio_company={portfolio_company} />;
@@ -120,7 +132,7 @@ const CarouselPortfolioCompanyFeatured = ({
 const CardCompany = ({ portfolio_company }: any) => {
   const { data: company } = portfolio_company;
   return (
-    <div className="hyam-w-cols-4 relative aspect-hyam-34 ">
+    <div className="relative aspect-hyam-34 w-auto ">
       <div className="absolute top-0 z-10 h-1/3 w-full bg-gradient-to-b from-hyam-black/40 "></div>
       <div className="absolute bottom-0 z-10 h-1/5 w-full bg-gradient-to-t from-hyam-black "></div>
       <div className="absolute top-0 z-10 h-full w-full bg-black/20 "></div>

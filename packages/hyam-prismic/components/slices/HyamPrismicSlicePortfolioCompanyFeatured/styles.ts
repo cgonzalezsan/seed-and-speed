@@ -1,6 +1,7 @@
 import cn from "classnames";
 export const styles = {
-  container: "hyam-slice-container",
+  container:
+    "hyam-slice-container overflow-visible",
   content_container:
     "lg:hyam-cols lg:items-center mb-6 md:mb-20",
   image_container: cn(
