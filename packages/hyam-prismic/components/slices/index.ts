@@ -48,3 +48,5 @@ export * from "./HyamPrismicSlicePortfolioCompanyFeatured";
 
 export * from "./HyamPrismicSliceNewsPostOverview";
 
+export * from "./HyamPrismicSliceTeamMemberOverview";
+

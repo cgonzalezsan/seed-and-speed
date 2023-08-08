@@ -6,3 +6,5 @@ export * from "./HyamPrismicDocumentFooterSimple";
 export * from "./HyamPrismicDocumentBlogPost";
 export * from "./HyamPrismicDocumentJobPost";
 export * from "./HyamPrismicDocumentPortfolioCompany";
+export * from "./HyamPrismicDocumentTeamMember";
+
