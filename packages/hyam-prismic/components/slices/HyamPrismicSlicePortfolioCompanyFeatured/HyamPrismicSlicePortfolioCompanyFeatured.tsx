@@ -34,7 +34,7 @@ const _HyamPrismicSlicePortfolioCompanyFeatured = (
   return (
     <div className={styles.container}>
       PortfolioCompanyFeatured variation = {slice.variation}
-      {_.map(slice?.items, (item, itemKey) => {
+      {portfolio_companies.map((company, itemKey) => {
         return (
           <div key={itemKey}>
             {portfolio_companies.map(({ portfolio_company }) => {

@@ -23,6 +23,7 @@ const _HyamPrismicSliceIFrame = (props: HyamPrismicSliceIFrameProps) => {
         <HyamPrismicLink field={(primary as any).close_button_link}>
           <button className={styles.close_button}>
             <svg
+              className="h-7 w-7"
               xmlns="http://www.w3.org/2000/svg"
               width="24"
               height="24"
