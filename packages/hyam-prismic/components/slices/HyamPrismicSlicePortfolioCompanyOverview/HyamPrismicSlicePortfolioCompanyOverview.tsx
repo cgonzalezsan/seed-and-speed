@@ -32,6 +32,8 @@ const _HyamPrismicSlicePortfolioCompanyOverview = (
     slice?.primary?.sorting as any
   )?.data?.portfolio_companies;
 
+  console.log("___ portfolio_company_overview", props);
+
   if (_.isEmpty(portfolio_companies))
     return <div>PortfolioCompanyOverview: Missing Data</div>;
 

@@ -2,12 +2,15 @@ import _ from "lodash";
 import {
   PortfolioCompanyFeaturedSlice,
   PortfolioCompanyDocument,
+  PortfolioCompanyFeaturedSliceCarousel,
 } from ".slicemachine/prismicio";
 import { withConfigure } from "hyam-core/utils/withConfigure";
 import {
   HyamPrismicBadge,
   HyamPrismicButton,
+  HyamPrismicHeadlines,
   HyamPrismicPortfolioCompanyTags,
+  HyamPrismicRichText,
 } from "hyam-prismic/components";
 import {
   styles as moduleStyles,
@@ -15,6 +18,7 @@ import {
   HyamPrismicSlicePortfolioCompanyFeaturedStyles,
 } from "./styles";
 import { PrismicImage, PrismicRichText } from "@prismicio/react";
+import Carousel from "nuka-carousel";
 
 export type HyamPrismicSlicePortfolioCompanyFeaturedProps = {
   slice: PortfolioCompanyFeaturedSlice;
@@ -25,6 +29,12 @@ export type HyamPrismicSlicePortfolioCompanyFeaturedProps = {
 type RowPortfolioCompanyFeaturedProps = {
   styles: Partial<HyamPrismicSlicePortfolioCompanyFeaturedStyles>;
   portfolio_companies: { portfolio_company: PortfolioCompanyDocument }[];
+};
+
+type CarouselPortfolioCompanyFeaturedProps = {
+  styles: Partial<HyamPrismicSlicePortfolioCompanyFeaturedStyles>;
+  portfolio_companies: { portfolio_company: PortfolioCompanyDocument }[];
+  slice: PortfolioCompanyFeaturedSliceCarousel;
 };
 
 const RowPortfolioCompanyFeatured = ({
@@ -68,6 +78,38 @@ const RowPortfolioCompanyFeatured = ({
   );
 };
 
+const CarouselPortfolioCompanyFeatured = ({
+  styles,
+  portfolio_companies,
+  slice,
+}: CarouselPortfolioCompanyFeaturedProps) => {
+  return (
+    <div className={styles.container_carousel}>
+      <div className={styles.text_container_carousel}>
+        <HyamPrismicRichText
+          field={slice.primary.headline}
+          styles={{ heading2: "mb-6 text-center md:text-left" }}
+        />
+        <HyamPrismicRichText
+          field={slice.primary.subheadline}
+          styles={{ heading5: "mb-6 text-center md:text-left" }}
+        />
+      </div>
+      <div className="mx-auto w-fit md:mx-0">
+        <HyamPrismicButton>{slice?.primary.button_label}</HyamPrismicButton>
+      </div>
+
+      <Carousel>
+        <div className="h-[50rem] w-[20rem] bg-sky-500"></div>
+      </Carousel>
+      {portfolio_companies.map(({ portfolio_company }: any, itemKey: any) => {
+        const { data: company } = portfolio_company;
+        return <></>;
+      })}
+    </div>
+  );
+};
+
 const _HyamPrismicSlicePortfolioCompanyFeatured = (
   props: HyamPrismicSlicePortfolioCompanyFeaturedProps,
 ) => {
@@ -80,6 +122,7 @@ const _HyamPrismicSlicePortfolioCompanyFeatured = (
 
   if (_.isEmpty(portfolio_companies))
     return <div>PortfolioCompanyOverview: Missing Data</div>;
+
   if (slice.variation === "rows") {
     return (
       <RowPortfolioCompanyFeatured
@@ -88,7 +131,13 @@ const _HyamPrismicSlicePortfolioCompanyFeatured = (
       />
     );
   }
-  return null;
+  return (
+    <CarouselPortfolioCompanyFeatured
+      portfolio_companies={portfolio_companies}
+      styles={styles}
+      slice={slice}
+    />
+  );
 };
 
 export const HyamPrismicSlicePortfolioCompanyFeatured = withConfigure<

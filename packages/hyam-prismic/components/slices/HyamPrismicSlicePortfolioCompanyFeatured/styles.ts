@@ -14,6 +14,9 @@ export const styles = {
   headline: "hyam-text-h3 mb-4",
   subheadline: "mb-2 lg:mb-4",
   button_container: "mt-4 lg:mt-6",
+
+  container_carousel: "hyam-slice-container",
+  text_container_carousel: "hyam-w-cols-6",
 };
 
 export type HyamPrismicSlicePortfolioCompanyFeaturedStyles =

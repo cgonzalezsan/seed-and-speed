@@ -5,23 +5,33 @@ import {
   // animationProps as moduleAnimationProps,
   HyamPrismicDocumentTeamMemberStyles,
 } from "./styles";
+import {
+  HyamPrismicPageNavRow,
+  HyamPrismicPageNavRowPage,
+} from "hyam-prismic/components";
 
 export type HyamPrismicDocumentTeamMemberProps = {
   document: TeamMemberDocument;
   styles?: Partial<HyamPrismicDocumentTeamMemberStyles>;
   stylesReplace?: Partial<HyamPrismicDocumentTeamMemberStyles>;
+  nextPage?: HyamPrismicPageNavRowPage;
+  prevPage?: HyamPrismicPageNavRowPage;
 };
 
-const _HyamPrismicDocumentTeamMember = (
-  props: HyamPrismicDocumentTeamMemberProps
-) => {
+const _HyamPrismicDocumentTeamMember = (props: HyamPrismicDocumentTeamMemberProps) => {
   const styles = props.styles as HyamPrismicDocumentTeamMemberStyles;
 
   console.log("___ HyamPrismicDocumentTeamMember", props);
 
   return (
     <div className={styles.container}>
-      TeamMember
+      <HyamPrismicPageNavRow
+        prevPage={props.prevPage}
+        nextPage={props.nextPage}
+        styles={{
+          image: "!aspect-hyam-34",
+        }}
+      />
     </div>
   );
 };

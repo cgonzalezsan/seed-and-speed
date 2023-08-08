@@ -1,5 +1,7 @@
 export const styles = {
-  container: "",
+  container:
+    "pt-hyam-navbar-h-sm xl:pt-hyam-navbar-h-xl",
 };
 
-export type HyamPrismicDocumentTeamMemberStyles = typeof styles;
+export type HyamPrismicDocumentTeamMemberStyles =
+  typeof styles;
