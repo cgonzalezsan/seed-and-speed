@@ -19,6 +19,7 @@ import {
 } from "./styles";
 import { PrismicImage, PrismicRichText } from "@prismicio/react";
 import Carousel from "nuka-carousel";
+import { PrismicNextImage } from "@prismicio/next";
 
 export type HyamPrismicSlicePortfolioCompanyFeaturedProps = {
   slice: PortfolioCompanyFeaturedSlice;
@@ -98,24 +99,59 @@ const CarouselPortfolioCompanyFeatured = ({
       <div className="mx-auto w-fit md:mx-0">
         <HyamPrismicButton>{slice?.primary.button_label}</HyamPrismicButton>
       </div>
+      {/* Carousel */}
       <div className="hyam-layout-full-width">
-        <Carousel cellAlign="center" slidesToShow={4}>
-          <div className="h-[10rem] w-[10rem] bg-sky-500"></div>
-          <div className="h-[10rem] w-[10rem] bg-sky-500"></div>
-          <div className="h-[10rem] w-[10rem] bg-sky-500"></div>
-          <div className="h-[10rem] w-[10rem] bg-sky-500"></div>
-          <div className="h-[10rem] w-[10rem] bg-sky-500"></div>
-          <div className="h-[10rem] w-[10rem] bg-sky-500"></div>
+        <Carousel
+          cellAlign="center"
+          slideIndex={1}
+          slidesToShow={4}
+          wrapAround
+          style={{ margin: 0 }}
+        >
+          {portfolio_companies.map(({ portfolio_company }) => {
+            return <CardCompany portfolio_company={portfolio_company} />;
+          })}
         </Carousel>
       </div>
-      {portfolio_companies.map(({ portfolio_company }: any, itemKey: any) => {
-        const { data: company } = portfolio_company;
-        return (
-          <>
-            <div></div>
-          </>
-        );
-      })}
+    </div>
+  );
+};
+
+const CardCompany = ({ portfolio_company }: any) => {
+  const { data: company } = portfolio_company;
+  return (
+    <div className="hyam-w-cols-4 relative aspect-hyam-34 ">
+      <div className="absolute top-0 z-10 h-1/3 w-full bg-gradient-to-b from-hyam-black/40 "></div>
+      <div className="absolute bottom-0 z-10 h-1/5 w-full bg-gradient-to-t from-hyam-black "></div>
+      <div className="absolute top-0 z-10 h-full w-full bg-black/20 "></div>
+      <div className="h-full w-full">
+        <PrismicNextImage
+          field={company.featured_image}
+          className="h-full w-full"
+        ></PrismicNextImage>
+      </div>
+      <div className="absolute left-6 top-6 z-20 ">
+        <HyamPrismicBadge
+          label={company.invested_in}
+          styles={{
+            container_primary: "mr-2 mt-2 border-hyam-white",
+            label_primary: "text-hyam-white",
+          }}
+        ></HyamPrismicBadge>
+        <HyamPrismicPortfolioCompanyTags
+          document={portfolio_company}
+          tagsType="phase_tags"
+          badgeProps={{
+            styles: {
+              container_primary: "mr-2 mt-2 border-hyam-white",
+              label_primary: "text-hyam-white",
+            },
+          }}
+        />
+      </div>
+      <div className="absolute bottom-6 left-6 z-20">
+        <HyamPrismicButton>More</HyamPrismicButton>
+      </div>
     </div>
   );
 };
