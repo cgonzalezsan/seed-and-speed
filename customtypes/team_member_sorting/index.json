@@ -1,0 +1,28 @@
+{
+  "id": "team_member_sorting",
+  "label": "Team Member Sorting",
+  "repeatable": false,
+  "status": true,
+  "json": {
+    "Main": {
+      "team_members": {
+        "type": "Group",
+        "config": {
+          "label": "Team Members",
+          "fields": {
+            "team_member": {
+              "type": "Link",
+              "config": {
+                "label": "Team Member",
+                "select": "document",
+                "customtypes": [
+                  "team_member"
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

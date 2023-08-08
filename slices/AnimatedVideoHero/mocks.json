@@ -5,7 +5,7 @@
     "primary": {
       "video_url_large": {
         "__TYPE__": "FieldContent",
-        "value": "group",
+        "value": "short",
         "type": "Text"
       },
       "video_url_medium": {
