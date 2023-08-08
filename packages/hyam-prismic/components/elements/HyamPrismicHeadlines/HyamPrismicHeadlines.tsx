@@ -22,8 +22,6 @@ const _HyamPrismicHeadlines = (props: HyamPrismicHeadlinesProps) => {
 
   const styles = props.styles as HyamPrismicHeadlinesStyles;
 
-  console.log("___ styles", styles);
-
   const styles_headlines_container = {
     Center8Columns: styles.headlines_container_center,
     Left: styles.headlines_container_left,
@@ -63,8 +61,7 @@ const _HyamPrismicHeadlines = (props: HyamPrismicHeadlinesProps) => {
     textIsEmpty(slice?.primary?.headline) &&
     textIsEmpty(slice?.primary?.subheadline)
   ) {
-    console.log("___ all fields are empty", JSON.stringify(slice?.primary, null, 2));
-    return <div></div>;
+    return null;
   }
 
   return (

@@ -113,6 +113,19 @@ const fetchIubendaDocumentsAllLangs = async (all_languages, site_config) => {
   return documents;
 };
 
+const fetchLinkedInPosts = async () => {
+  // TODO move URL to env var or prismic
+  const URL = "https://data.accentapi.com/feed/176910.json?no_cache=20230807224924";
+
+  const options = {
+    method: "GET",
+  };
+
+  const response = await fetch(URL, options);
+
+  return response.json();
+};
+
 const fetchGlobalData = async () => {
   const client = createClient();
 
@@ -163,6 +176,18 @@ const fetchGlobalData = async () => {
   fs.writeFile(
     "./data/iubendaDcuments.json",
     JSON.stringify(iubendaDocuments, null, 2),
+    "utf8",
+    (err) => {
+      if (err) {
+        console.error(err);
+      }
+    },
+  );
+
+  const linkedInPosts = await fetchLinkedInPosts();
+  fs.writeFile(
+    "./data/linkedInPosts.json",
+    JSON.stringify(linkedInPosts, null, 2),
     "utf8",
     (err) => {
       if (err) {
