@@ -40,9 +40,9 @@ const RowPortfolioCompanyFeatured = ({
             <div className={styles.image_container}>
               <PrismicImage field={company.featured_image}></PrismicImage>
             </div>
-            <div className="lg:col-span-3 lg:col-start-4 xl:col-span-5 xl:col-start-7">
-              <h3 className="hyam-text-h3 mb-4">{company?.company_name}</h3>
-              <p className="mb-2 lg:mb-6">{company?.company_abstract}</p>
+            <div className={styles.text_container}>
+              <h3 className={styles.headline}>{company?.company_name}</h3>
+              <p className={styles.subheadline}>{company?.company_abstract}</p>
               <HyamPrismicBadge
                 label={company?.invested_in}
                 styles={{ container_primary: "mr-4 mt-2" }}
@@ -57,7 +57,7 @@ const RowPortfolioCompanyFeatured = ({
                 tagsType="industry_sector_tags"
                 badgeProps={{ styles: { container_primary: "mr-4 mt-2" } }}
               />
-              <div className="mt-4 lg:mt-6">
+              <div className={styles.button_container}>
                 <HyamPrismicButton>More</HyamPrismicButton>
               </div>
             </div>

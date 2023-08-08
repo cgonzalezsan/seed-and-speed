@@ -9,6 +9,11 @@ export const styles = {
     "lg:col-start-1 xl:col-start-2",
     "md:left-auto  md:w-full md:translate-x-[50vw]",
   ),
+  text_container:
+    "lg:col-span-3 lg:col-start-4 xl:col-span-5 xl:col-start-7",
+  headline: "hyam-text-h3 mb-4",
+  subheadline: "mb-2 lg:mb-6",
+  button_container: "mt-4 lg:mt-6",
 };
 
 export type HyamPrismicSlicePortfolioCompanyFeaturedStyles =
