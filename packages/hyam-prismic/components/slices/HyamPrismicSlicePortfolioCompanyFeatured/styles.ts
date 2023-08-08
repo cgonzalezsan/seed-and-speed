@@ -16,7 +16,8 @@ export const styles = {
   subheadline: "mb-2 lg:mb-4",
   button_container: "mt-4 lg:mt-6",
 
-  container_carousel: "hyam-slice-container",
+  container_carousel:
+    "hyam-slice-container md:pb-28 lg:pb-28",
   text_container_carousel: "hyam-w-cols-6",
 };
 

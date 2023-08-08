@@ -119,6 +119,50 @@ const CarouselPortfolioCompanyFeatured = ({
           slidesToShow={number_of_company}
           cellSpacing={16}
           style={{ overflow: "visible" }}
+          defaultControlsConfig={{
+            nextButtonClassName: "hidden",
+            prevButtonClassName: "hidden",
+          }}
+          renderBottomLeftControls={(props) => (
+            <button
+              className="absolute -bottom-19  z-50 hidden rounded-full border-[1px] border-hyam-black bg-hyam-primary-600 p-2 md:block"
+              onClick={() => props.previousSlide()}
+            >
+              <svg
+                className="h-4 w-4"
+                xmlns="http://www.w3.org/2000/svg"
+                width="16"
+                height="16"
+                viewBox="0 0 16 16"
+                fill="none"
+              >
+                <path
+                  d="M2 8.0026H14M4.66667 10.6693L2 8.0026L4.66667 10.6693ZM2 8.0026L4.66667 5.33594L2 8.0026Z"
+                  stroke="#111111"
+                />
+              </svg>
+            </button>
+          )}
+          renderBottomRightControls={(props) => (
+            <button
+              className="absolute -bottom-19 z-50 hidden -translate-x-full rounded-full border-[1px] border-hyam-black bg-hyam-primary-600 p-2 md:block"
+              onClick={() => props.nextSlide()}
+            >
+              <svg
+                className="h-4 w-4 rotate-180"
+                xmlns="http://www.w3.org/2000/svg"
+                width="16"
+                height="16"
+                viewBox="0 0 16 16"
+                fill="none"
+              >
+                <path
+                  d="M2 8.0026H14M4.66667 10.6693L2 8.0026L4.66667 10.6693ZM2 8.0026L4.66667 5.33594L2 8.0026Z"
+                  stroke="#111111"
+                />
+              </svg>
+            </button>
+          )}
         >
           {portfolio_companies.map(({ portfolio_company }) => {
             return <CardCompany portfolio_company={portfolio_company} />;
