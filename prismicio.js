@@ -33,6 +33,10 @@ const routesPaths = [
     type: "portfolio_company",
     path: "/portfolio/:uid",
   },
+  {
+    type: "team_member",
+    path: "/team/:uid",
+  },
 ];
 
 const routesConfig = [

@@ -1507,6 +1507,39 @@ interface TeamMemberDocumentData {
      *
      */
     social_media_links: prismicT.GroupField<Simplify<TeamMemberDocumentDataSocialMediaLinksItem>>;
+    /**
+     * Meta Title field in *Team Member*
+     *
+     * - **Field Type**: Text
+     * - **Placeholder**: Meta Title
+     * - **API ID Path**: team_member.meta_title
+     * - **Tab**: SEO
+     * - **Documentation**: https://prismic.io/docs/core-concepts/key-text
+     *
+     */
+    meta_title: prismicT.KeyTextField;
+    /**
+     * Meta Description field in *Team Member*
+     *
+     * - **Field Type**: Text
+     * - **Placeholder**: *None*
+     * - **API ID Path**: team_member.meta_description
+     * - **Tab**: SEO
+     * - **Documentation**: https://prismic.io/docs/core-concepts/key-text
+     *
+     */
+    meta_description: prismicT.KeyTextField;
+    /**
+     * Meta Image field in *Team Member*
+     *
+     * - **Field Type**: Image
+     * - **Placeholder**: *None*
+     * - **API ID Path**: team_member.meta_image
+     * - **Tab**: SEO
+     * - **Documentation**: https://prismic.io/docs/core-concepts/image
+     *
+     */
+    meta_image: prismicT.ImageField<never>;
 }
 /**
  * Item in Team Member → Portfolio Companies
@@ -1569,7 +1602,7 @@ export interface TeamMemberDocumentDataSocialMediaLinksItem {
  *
  * @typeParam Lang - Language API ID of the document.
  */
-export type TeamMemberDocument<Lang extends string = string> = prismicT.PrismicDocumentWithoutUID<Simplify<TeamMemberDocumentData>, "team_member", Lang>;
+export type TeamMemberDocument<Lang extends string = string> = prismicT.PrismicDocumentWithUID<Simplify<TeamMemberDocumentData>, "team_member", Lang>;
 export type AllDocumentTypes = AuthorDocument | BlogCategoryDocument | BlogPostDocument | CaseStudyDocument | DepartmentDocument | FooterSimpleDocument | FooterDocument | FormDocument | HomePageDocument | JobPostDocument | LocaleConfigDocument | NavBarDocument | PageDocument | PortfolioCompanyIndustrySectorTagDocument | PortfolioCompanyPhaseTagDocument | PortfolioCompanySortingDocument | PortfolioCompanyDocument | SiteConfigDocument | TeamMemberSortingDocument | TeamMemberDocument;
 /**
  * Primary content in AnimatedVideoHero → Primary
