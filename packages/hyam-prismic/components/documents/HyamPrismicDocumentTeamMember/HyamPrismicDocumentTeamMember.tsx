@@ -25,7 +25,13 @@ const _HyamPrismicDocumentTeamMember = (props: HyamPrismicDocumentTeamMemberProp
 
   return (
     <div className={styles.container}>
-      <HyamPrismicPageNavRow prevPage={props.prevPage} nextPage={props.nextPage} />
+      <HyamPrismicPageNavRow
+        prevPage={props.prevPage}
+        nextPage={props.nextPage}
+        styles={{
+          image: "!aspect-hyam-34",
+        }}
+      />
     </div>
   );
 };
