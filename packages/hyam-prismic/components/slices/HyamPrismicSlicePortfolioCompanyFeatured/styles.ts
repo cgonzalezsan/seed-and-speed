@@ -20,13 +20,16 @@ export const styles = {
 
   carousel_container_slice:
     "hyam-slice-container md:pb-28 lg:pb-28",
-  carousel_text_container: "hyam-w-cols-6",
+  carousel_text_container: "hyam-w-cols-7",
 
   carousel_heading:
     "mb-6 text-center md:text-left",
   carousel_subheading:
-    "mb-6 text-center md:text-left",
-  carousel_button: "mx-auto w-fit md:mx-0",
+    "mb-6 text-center md:text-left hyam-w-cols-6",
+  carousel_cta_desktop:
+    "hidden md:block mx-auto w-fit md:mx-0",
+  carousel_cta_mobile:
+    "block md:hidden mx-auto w-fit md:mx-0 mt-8",
   carousel_container: " z-50 mt-8",
 
   carousel_left_button:

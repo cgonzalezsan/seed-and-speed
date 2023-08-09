@@ -162,7 +162,7 @@ const CarouselPortfolioCompanyFeatured = ({
           styles={{ heading5: styles.carousel_subheading }}
         />
       </div>
-      <div className={styles.carousel_button}>
+      <div className={styles.carousel_cta_desktop}>
         <HyamPrismicButton>{slice?.primary.button_label}</HyamPrismicButton>
       </div>
       {/* Carousel */}
@@ -172,6 +172,9 @@ const CarouselPortfolioCompanyFeatured = ({
             return <CardCompany portfolio_company={portfolio_company} />;
           })}
         </Carousel>
+      </div>
+      <div className={styles.carousel_cta_mobile}>
+        <HyamPrismicButton>{slice?.primary.button_label}</HyamPrismicButton>
       </div>
     </div>
   );
