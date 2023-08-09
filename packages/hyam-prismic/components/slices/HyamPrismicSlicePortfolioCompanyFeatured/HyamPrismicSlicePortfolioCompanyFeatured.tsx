@@ -16,6 +16,7 @@ import {
   styles as moduleStyles,
   // animationProps as moduleAnimationProps,
   HyamPrismicSlicePortfolioCompanyFeaturedStyles,
+  styles,
 } from "./styles";
 import { PrismicImage, PrismicRichText } from "@prismicio/react";
 import Carousel from "nuka-carousel";
@@ -64,10 +65,7 @@ const carouselOptions: any = {
     prevButtonClassName: "hidden",
   },
   renderBottomLeftControls: (props: any) => (
-    <button
-      className="absolute -bottom-19 z-50 hidden rounded-full border-[1px] border-hyam-black bg-hyam-primary-600 p-2 md:block"
-      onClick={() => props.previousSlide()}
-    >
+    <button className={styles.carousel_left_button} onClick={() => props.previousSlide()}>
       <svg
         className="h-4 w-4"
         xmlns="http://www.w3.org/2000/svg"
@@ -84,10 +82,7 @@ const carouselOptions: any = {
     </button>
   ),
   renderBottomRightControls: (props: any) => (
-    <button
-      className="absolute -bottom-19 z-50 hidden -translate-x-full rounded-full border-[1px] border-hyam-black bg-hyam-primary-600 p-2 md:block"
-      onClick={() => props.nextSlide()}
-    >
+    <button className={styles.carousel_right_button} onClick={() => props.nextSlide()}>
       <svg
         className="h-4 w-4 rotate-180"
         xmlns="http://www.w3.org/2000/svg"
@@ -156,22 +151,22 @@ const CarouselPortfolioCompanyFeatured = ({
   let number_of_company = numberToDisplay(windowWidth);
 
   return (
-    <div className={styles.container_carousel}>
-      <div className={styles.text_container_carousel}>
+    <div className={styles.carousel_container_slice}>
+      <div className={styles.carousel_text_container}>
         <HyamPrismicRichText
           field={slice.primary.headline}
-          styles={{ heading2: "mb-6 text-center md:text-left" }}
+          styles={{ heading2: styles.carousel_heading }}
         />
         <HyamPrismicRichText
           field={slice.primary.subheadline}
-          styles={{ heading5: "mb-6 text-center md:text-left" }}
+          styles={{ heading5: styles.carousel_subheading }}
         />
       </div>
-      <div className="mx-auto w-fit md:mx-0">
+      <div className={styles.carousel_button}>
         <HyamPrismicButton>{slice?.primary.button_label}</HyamPrismicButton>
       </div>
       {/* Carousel */}
-      <div className=" z-50 mt-8">
+      <div className={styles.carousel_container}>
         <Carousel slidesToShow={number_of_company} {...carouselOptions}>
           {portfolio_companies.map(({ portfolio_company }) => {
             return <CardCompany portfolio_company={portfolio_company} />;
@@ -189,22 +184,22 @@ const CardCompany = ({
 }) => {
   const { data: company } = portfolio_company;
   return (
-    <div className="relative aspect-hyam-34 w-auto ">
-      <div className="absolute top-0 z-10 h-1/3 w-full bg-gradient-to-b from-hyam-black/40 "></div>
-      <div className="absolute bottom-0 z-10 h-1/5 w-full bg-gradient-to-t from-hyam-black "></div>
-      <div className="absolute top-0 z-10 h-full w-full bg-black/20 "></div>
-      <div className="h-full w-full">
+    <div className={styles.carousel_company_container}>
+      <div className={styles.carousel_top_gradient}></div>
+      <div className={styles.carousel_bottom_gradient}></div>
+      <div className={styles.carousel_overlay}></div>
+      <div className={styles.carousel_image_container}>
         <PrismicNextImage
           field={company.featured_image}
-          className="h-full w-full"
+          className={styles.carousel_image}
         ></PrismicNextImage>
       </div>
-      <div className="absolute left-6 top-6 z-20 ">
+      <div className={styles.carousel_badges_container}>
         <HyamPrismicBadge
           label={company.invested_in}
           styles={{
-            container_primary: "mr-2 mt-2 border-hyam-white",
-            label_primary: "text-hyam-white",
+            container_primary: styles.carousel_badges,
+            label_primary: styles.carousel_badges_text,
           }}
         ></HyamPrismicBadge>
         <HyamPrismicPortfolioCompanyTags
@@ -212,13 +207,13 @@ const CardCompany = ({
           tagsType="phase_tags"
           badgeProps={{
             styles: {
-              container_primary: "mr-2 mt-2 border-hyam-white",
-              label_primary: "text-hyam-white",
+              container_primary: styles.carousel_badges,
+              label_primary: styles.carousel_badges_text,
             },
           }}
         />
       </div>
-      <div className="absolute bottom-6 left-6 z-20">
+      <div className={styles.carousel_company_button}>
         <HyamPrismicButton>More</HyamPrismicButton>
       </div>
     </div>

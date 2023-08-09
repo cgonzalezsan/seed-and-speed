@@ -16,9 +16,40 @@ export const styles = {
   subheadline: "mb-2 lg:mb-4",
   button_container: "mt-4 lg:mt-6",
 
-  container_carousel:
+  //Carousel Variant------------------------------------------------
+
+  carousel_container_slice:
     "hyam-slice-container md:pb-28 lg:pb-28",
-  text_container_carousel: "hyam-w-cols-6",
+  carousel_text_container: "hyam-w-cols-6",
+
+  carousel_heading:
+    "mb-6 text-center md:text-left",
+  carousel_subheading:
+    "mb-6 text-center md:text-left",
+  carousel_button: "mx-auto w-fit md:mx-0",
+  carousel_container: " z-50 mt-8",
+
+  carousel_left_button:
+    "absolute -bottom-19 z-50 hidden rounded-full border-[1px] border-hyam-black bg-hyam-primary-600 p-2 md:block",
+  carousel_right_button:
+    "absolute -bottom-19 z-50 hidden -translate-x-full rounded-full border-[1px] border-hyam-black bg-hyam-primary-600 p-2 md:block",
+  carousel_company_container:
+    "relative aspect-hyam-34 w-auto ",
+  carousel_top_gradient:
+    "absolute top-0 z-10 h-1/3 w-full bg-gradient-to-b from-hyam-black/40 ",
+  carousel_bottom_gradient:
+    "absolute bottom-0 z-10 h-1/5 w-full bg-gradient-to-t from-hyam-black ",
+  carousel_overlay:
+    "absolute top-0 z-10 h-full w-full bg-black/20 ",
+  carousel_image_container: "h-full w-full",
+  carousel_image: "h-full w-full",
+  carousel_badges_container:
+    "absolute left-6 top-6 z-20 ",
+  carousel_badges:
+    "mr-2 mt-2 border-hyam-white",
+  carousel_badges_text: "text-hyam-white",
+  carousel_company_button:
+    "absolute bottom-6 left-6 z-20",
 };
 
 export type HyamPrismicSlicePortfolioCompanyFeaturedStyles =
