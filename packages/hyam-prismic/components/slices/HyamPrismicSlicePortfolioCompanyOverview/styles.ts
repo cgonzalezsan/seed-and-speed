@@ -11,6 +11,7 @@ export const styles = {
   image_container: "h-16 lg:h-20 mb-6",
   info_container: "mb-6",
   subheadline: "text-hyam-grey mb-4",
+  badges: "mr-2 mt-2 cursor-pointer",
   image: "h-full",
 };
 
