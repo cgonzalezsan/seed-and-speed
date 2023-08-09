@@ -20,7 +20,6 @@ import {
 import { PrismicImage, PrismicRichText } from "@prismicio/react";
 import Carousel from "nuka-carousel";
 import { PrismicNextImage } from "@prismicio/next";
-import { useBreakpoint } from "hyam-core/hooks/useBreakpoint";
 import { useWindowSize } from "usehooks-ts";
 
 export type HyamPrismicSlicePortfolioCompanyFeaturedProps = {
@@ -40,13 +39,79 @@ type CarouselPortfolioCompanyFeaturedProps = {
   slice: PortfolioCompanyFeaturedSliceCarousel;
 };
 
+// This function return the number of company that the carousel
+// display based on the window size
+const numberToDisplay = (windowWidth: number) => {
+  if (windowWidth <= 640) {
+    return 1.1;
+  } else if (windowWidth > 640 && windowWidth <= 1024) {
+    return 1.7;
+  } else if (windowWidth > 1024 && windowWidth <= 1280) {
+    return 2.1;
+  } else {
+    return 3.1;
+  }
+};
+
+//https://formidable.com/open-source/nuka-carousel/api
+const carouselOptions: any = {
+  cellAlign: "left",
+  cellSpacing: 16,
+  style: { overflow: "visible" },
+  defaultControlsConfig: {
+    pagingDotsClassName: "hidden",
+    nextButtonClassName: "hidden",
+    prevButtonClassName: "hidden",
+  },
+  renderBottomLeftControls: (props: any) => (
+    <button
+      className="absolute -bottom-19 z-50 hidden rounded-full border-[1px] border-hyam-black bg-hyam-primary-600 p-2 md:block"
+      onClick={() => props.previousSlide()}
+    >
+      <svg
+        className="h-4 w-4"
+        xmlns="http://www.w3.org/2000/svg"
+        width="16"
+        height="16"
+        viewBox="0 0 16 16"
+        fill="none"
+      >
+        <path
+          d="M2 8.0026H14M4.66667 10.6693L2 8.0026L4.66667 10.6693ZM2 8.0026L4.66667 5.33594L2 8.0026Z"
+          stroke="#111111"
+        />
+      </svg>
+    </button>
+  ),
+  renderBottomRightControls: (props: any) => (
+    <button
+      className="absolute -bottom-19 z-50 hidden -translate-x-full rounded-full border-[1px] border-hyam-black bg-hyam-primary-600 p-2 md:block"
+      onClick={() => props.nextSlide()}
+    >
+      <svg
+        className="h-4 w-4 rotate-180"
+        xmlns="http://www.w3.org/2000/svg"
+        width="16"
+        height="16"
+        viewBox="0 0 16 16"
+        fill="none"
+      >
+        <path
+          d="M2 8.0026H14M4.66667 10.6693L2 8.0026L4.66667 10.6693ZM2 8.0026L4.66667 5.33594L2 8.0026Z"
+          stroke="#111111"
+        />
+      </svg>
+    </button>
+  ),
+};
+
 const RowPortfolioCompanyFeatured = ({
   styles,
   portfolio_companies,
 }: RowPortfolioCompanyFeaturedProps) => {
   return (
     <div className={styles.container}>
-      {portfolio_companies.map(({ portfolio_company }: any, itemKey: any) => {
+      {portfolio_companies.map(({ portfolio_company }, itemKey) => {
         const { data: company } = portfolio_company;
         return (
           <div key={itemKey} className={styles.content_container}>
@@ -87,16 +152,9 @@ const CarouselPortfolioCompanyFeatured = ({
   slice,
 }: CarouselPortfolioCompanyFeaturedProps) => {
   const { width: windowWidth } = useWindowSize();
-  let number_of_company;
-  if (windowWidth <= 640) {
-    number_of_company = 1.1;
-  } else if (windowWidth > 640 && windowWidth <= 1024) {
-    number_of_company = 1.7;
-  } else if (windowWidth > 1024 && windowWidth <= 1280) {
-    number_of_company = 2.1;
-  } else {
-    number_of_company = 3.1;
-  }
+
+  let number_of_company = numberToDisplay(windowWidth);
+
   return (
     <div className={styles.container_carousel}>
       <div className={styles.text_container_carousel}>
@@ -114,56 +172,7 @@ const CarouselPortfolioCompanyFeatured = ({
       </div>
       {/* Carousel */}
       <div className=" z-50 mt-8">
-        <Carousel
-          cellAlign="left"
-          slidesToShow={number_of_company}
-          cellSpacing={16}
-          style={{ overflow: "visible" }}
-          defaultControlsConfig={{
-            nextButtonClassName: "hidden",
-            prevButtonClassName: "hidden",
-          }}
-          renderBottomLeftControls={(props) => (
-            <button
-              className="absolute -bottom-19  z-50 hidden rounded-full border-[1px] border-hyam-black bg-hyam-primary-600 p-2 md:block"
-              onClick={() => props.previousSlide()}
-            >
-              <svg
-                className="h-4 w-4"
-                xmlns="http://www.w3.org/2000/svg"
-                width="16"
-                height="16"
-                viewBox="0 0 16 16"
-                fill="none"
-              >
-                <path
-                  d="M2 8.0026H14M4.66667 10.6693L2 8.0026L4.66667 10.6693ZM2 8.0026L4.66667 5.33594L2 8.0026Z"
-                  stroke="#111111"
-                />
-              </svg>
-            </button>
-          )}
-          renderBottomRightControls={(props) => (
-            <button
-              className="absolute -bottom-19 z-50 hidden -translate-x-full rounded-full border-[1px] border-hyam-black bg-hyam-primary-600 p-2 md:block"
-              onClick={() => props.nextSlide()}
-            >
-              <svg
-                className="h-4 w-4 rotate-180"
-                xmlns="http://www.w3.org/2000/svg"
-                width="16"
-                height="16"
-                viewBox="0 0 16 16"
-                fill="none"
-              >
-                <path
-                  d="M2 8.0026H14M4.66667 10.6693L2 8.0026L4.66667 10.6693ZM2 8.0026L4.66667 5.33594L2 8.0026Z"
-                  stroke="#111111"
-                />
-              </svg>
-            </button>
-          )}
-        >
+        <Carousel slidesToShow={number_of_company} {...carouselOptions}>
           {portfolio_companies.map(({ portfolio_company }) => {
             return <CardCompany portfolio_company={portfolio_company} />;
           })}
@@ -173,7 +182,11 @@ const CarouselPortfolioCompanyFeatured = ({
   );
 };
 
-const CardCompany = ({ portfolio_company }: any) => {
+const CardCompany = ({
+  portfolio_company,
+}: {
+  portfolio_company: PortfolioCompanyDocument;
+}) => {
   const { data: company } = portfolio_company;
   return (
     <div className="relative aspect-hyam-34 w-auto ">
