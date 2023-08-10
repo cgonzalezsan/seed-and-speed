@@ -57,7 +57,8 @@ const numberToDisplay = (windowWidth: number) => {
 //https://formidable.com/open-source/nuka-carousel/api
 const carouselOptions: any = {
   cellAlign: "left",
-  cellSpacing: 16,
+  cellSpacing: 0,
+  className: "[&_.slide]:mr-2 md:[&_.slide]:mr-6",
   style: { overflow: "visible" },
   defaultControlsConfig: {
     pagingDotsClassName: "hidden",
