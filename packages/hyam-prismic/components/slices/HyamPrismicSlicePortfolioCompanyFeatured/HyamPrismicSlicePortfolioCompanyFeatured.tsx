@@ -57,7 +57,8 @@ const numberToDisplay = (windowWidth: number) => {
 //https://formidable.com/open-source/nuka-carousel/api
 const carouselOptions: any = {
   cellAlign: "left",
-  cellSpacing: 16,
+  cellSpacing: 0,
+  className: "[&_.slide]:mr-2 md:[&_.slide]:mr-6",
   style: { overflow: "visible" },
   defaultControlsConfig: {
     pagingDotsClassName: "hidden",
@@ -228,7 +229,6 @@ const _HyamPrismicSlicePortfolioCompanyFeatured = (
 ) => {
   const { slice } = props;
   const styles = props.styles as HyamPrismicSlicePortfolioCompanyFeaturedStyles;
-  console.log("___ HyamPrismicSlicePortfolioCompanyFeatured", slice.variation, slice);
 
   const portfolio_companies: { portfolio_company: PortfolioCompanyDocument }[] =
     slice?.items as any;

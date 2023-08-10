@@ -14,9 +14,11 @@ import { lock, unlock } from "hyam-core/utils/bodyScrollLock";
 import { HyamRadioGroup } from "hyam-core/components";
 import { HyamPrismicButton } from "hyam-prismic/components";
 import Close from "hyam-core/svg/x-20px.svg";
-import { all_languages } from "data/globalData.json";
+import globalData from "data/globalData.json";
 import { linkResolverAltLang } from "hyam-prismic/utils/linkResolver";
 import { AnyPageDocument } from "hyam-prismic/types";
+
+const { all_languages } = globalData;
 
 export type HyamPrismicLanguageSwitchModalProps = {
   styles?: Partial<HyamPrismicLanguageSwitchModalStyles>;

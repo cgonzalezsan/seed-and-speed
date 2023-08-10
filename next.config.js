@@ -18,6 +18,7 @@ module.exports = async () => {
         test: /\.html$/i,
         loader: "html-loader",
       });
+      config.resolve.fallback = { fs: false };
 
       return config;
     },

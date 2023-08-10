@@ -33,11 +33,11 @@ const _HyamPrismicSliceIFrame = (props: HyamPrismicSliceIFrameProps) => {
               <g clip-path="url(#clip0_3372_19014)">
                 <path
                   d="M17.0947 5.76719L18.2261 6.89857L6.9053 18.2193L5.77393 17.088L17.0947 5.76719Z"
-                  fill="#111111"
+                  fill="currentColor"
                 />
                 <path
                   d="M18.2229 17.0841L17.0908 18.2162L5.77711 6.90246L6.90919 5.77038L18.2229 17.0841Z"
-                  fill="#111111"
+                  fill="currentColor"
                 />
               </g>
               <defs>

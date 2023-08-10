@@ -21,8 +21,6 @@ export type HyamPrismicDocumentTeamMemberProps = {
 const _HyamPrismicDocumentTeamMember = (props: HyamPrismicDocumentTeamMemberProps) => {
   const styles = props.styles as HyamPrismicDocumentTeamMemberStyles;
 
-  console.log("___ HyamPrismicDocumentTeamMember", props);
-
   return (
     <div className={styles.container}>
       <HyamPrismicPageNavRow

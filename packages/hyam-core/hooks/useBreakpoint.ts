@@ -3,11 +3,11 @@ import { useState, useEffect } from "react";
 import { useWindowSize } from "usehooks-ts";
 import { tailwindScreenSizesNumbers as screens } from "hyam-core/utils/getTailwindTheme";
 
-export type BreakpointName = "xs" | "sm" | "md" | "lg" | "xl" | "2xl";
+export type BreakpointName = "xs" | "sm" | "md" | "lg" | "xl" | "2xl" | "ssg";
 export type BreakpointIndex = 0 | 1 | 2 | 3 | 4 | 5;
 
 export const useBreakpoint: () => BreakpointName = () => {
-  const [breakpoint, setBreakpoint] = useState("lg" as BreakpointName);
+  const [breakpoint, setBreakpoint] = useState("ssg" as BreakpointName);
   const { width } = useWindowSize();
 
   const getNewBreakpoint = (_width: number) => {
@@ -34,6 +34,7 @@ export const useBreakpointIndex: () => BreakpointIndex = () => {
   const breakpoint = useBreakpoint();
 
   const INDEX_MAP = {
+    ssg: -1,
     xs: 0,
     sm: 1,
     md: 2,

@@ -1610,6 +1610,26 @@ export type AllDocumentTypes = AuthorDocument | BlogCategoryDocument | BlogPostD
  */
 interface AnimatedVideoHeroSliceDefaultPrimary {
     /**
+     * Vimeo Video ID Desktop field in *AnimatedVideoHero → Primary*
+     *
+     * - **Field Type**: Text
+     * - **Placeholder**: *None*
+     * - **API ID Path**: animated_video_hero.primary.vimeo_video_id_desktop
+     * - **Documentation**: https://prismic.io/docs/core-concepts/key-text
+     *
+     */
+    vimeo_video_id_desktop: prismicT.KeyTextField;
+    /**
+     * Vimeo Video ID Mobile field in *AnimatedVideoHero → Primary*
+     *
+     * - **Field Type**: Text
+     * - **Placeholder**: *None*
+     * - **API ID Path**: animated_video_hero.primary.vimeo_video_id_mobile
+     * - **Documentation**: https://prismic.io/docs/core-concepts/key-text
+     *
+     */
+    vimeo_video_id_mobile: prismicT.KeyTextField;
+    /**
      * Video URL Large field in *AnimatedVideoHero → Primary*
      *
      * - **Field Type**: Text
