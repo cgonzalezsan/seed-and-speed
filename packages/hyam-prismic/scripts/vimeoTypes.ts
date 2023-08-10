@@ -37,6 +37,7 @@ export type VimeoPoster = {
   link: string;
 };
 
+// https://developer.vimeo.com/api/reference/response/video
 export type VimeoBody = {
   files: VimeoFile[];
   pictures: any;
