@@ -5,6 +5,7 @@ import {
   // animationProps as moduleAnimationProps,
   ClientPrismicSliceAnimatedVideoHeroStyles,
 } from "./styles";
+import { HyamPrismicVimeoVideo } from "hyam-prismic/components";
 
 export type ClientPrismicSliceAnimatedVideoHeroProps = {
   slice: AnimatedVideoHeroSlice;
@@ -19,21 +20,20 @@ const _ClientPrismicSliceAnimatedVideoHero = (
   const styles = props.styles as ClientPrismicSliceAnimatedVideoHeroStyles;
   const { video_url_large } = slice.primary;
   const keywords = slice.items;
-  console.log("___ ClientPrismicSliceAnimatedVideoHero", slice);
-  console.log("__ Key", keywords[0].keyword);
-  // console.log("___ This are items" + slice.items[0].keyword);
 
-  // REVIEW_MARCOS Move styles declarations to ./styles.ts
   return (
     <div className={styles.container}>
-      <video
-        className="absolute inset-0 h-screen w-screen object-cover"
-        muted
-        autoPlay
-        loop
-        src={video_url_large as string}
-      ></video>
-
+      <HyamPrismicVimeoVideo
+        styles={{
+          container: "absolute inset-0 h-screen w-screen object-cover",
+        }}
+        videoProps={{
+          muted: true,
+          autoPlay: true,
+          loop: true,
+        }}
+        data={slice.primary}
+      />
       <div className="relative  mx-auto mb-8  mt-32 h-1/2 md:mb-28">
         <div className="absolute left-0 -translate-x-full lg:-translate-x-2/3">
           <h1 className="hyam-text-h1 text-m-6xl text-hyam-black/25 lg:text-6xl">

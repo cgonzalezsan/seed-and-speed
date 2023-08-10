@@ -29,6 +29,16 @@
           "__TYPE__": "ExternalLink",
           "url": "https://prismic.io"
         }
+      },
+      "vimeo_video_id_desktop": {
+        "__TYPE__": "FieldContent",
+        "value": "around",
+        "type": "Text"
+      },
+      "vimeo_video_id_mobile": {
+        "__TYPE__": "FieldContent",
+        "value": "language",
+        "type": "Text"
       }
     },
     "items": [
