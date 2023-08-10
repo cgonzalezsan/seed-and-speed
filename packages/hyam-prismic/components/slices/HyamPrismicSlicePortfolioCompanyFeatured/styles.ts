@@ -47,7 +47,7 @@ export const styles = {
   carousel_image_container: "h-full w-full",
   carousel_image: "h-full w-full",
   carousel_badges_container:
-    "absolute left-6 top-6 z-20 ",
+    "absolute left-6 top-4 z-20 ",
   carousel_badges:
     "mr-2 mt-2 border-hyam-white",
   carousel_badges_text: "text-hyam-white",
