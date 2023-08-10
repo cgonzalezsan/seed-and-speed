@@ -229,7 +229,6 @@ const _HyamPrismicSlicePortfolioCompanyFeatured = (
 ) => {
   const { slice } = props;
   const styles = props.styles as HyamPrismicSlicePortfolioCompanyFeaturedStyles;
-  console.log("___ HyamPrismicSlicePortfolioCompanyFeatured", slice.variation, slice);
 
   const portfolio_companies: { portfolio_company: PortfolioCompanyDocument }[] =
     slice?.items as any;

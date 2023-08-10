@@ -6,9 +6,11 @@ import { withConfigure } from "hyam-core/utils/withConfigure";
 import { styles as moduleStyles, HyamPrismicLangSwitchRowStyles } from "./styles";
 import { HyamPrismicGlobalData } from "hyam-prismic/components";
 import Globe from "hyam-core/svg/globe-24px.svg";
-import { all_languages } from "data/globalData.json";
+import globalData from "data/globalData.json";
 import { linkResolverAltLang } from "hyam-prismic/utils/linkResolver";
 import Cookie from "js-cookie";
+
+const { all_languages } = globalData;
 
 export type HyamPrismicLangSwitchRowProps = {
   styles?: Partial<HyamPrismicLangSwitchRowStyles>;

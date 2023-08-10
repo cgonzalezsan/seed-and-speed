@@ -20,8 +20,6 @@ const _HyamPrismicSliceNewsPostOverview = (
   const { slice } = props;
   const styles = props.styles as HyamPrismicSliceNewsPostOverviewStyles;
 
-  console.log("___ HyamPrismicSliceNewsPostOverview", linkedInPosts);
-
   return (
     <div className="pt-24">
       {_.map(linkedInPosts.posts, (post) => (

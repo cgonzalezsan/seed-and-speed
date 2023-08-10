@@ -2,9 +2,12 @@ import React, { ReactNode } from "react";
 import { IntlProvider } from "react-intl";
 import { useRouter } from "next/router";
 
-import { locale_config as _locale_config } from "data/globalData.json";
+import globalData from "data/globalData.json";
 
-const locale_config = _locale_config as any as Record<string, Record<string, string>>;
+const locale_config = globalData.locale_config as any as Record<
+  string,
+  Record<string, string>
+>;
 
 export type HyamLocaleProviderProps = {
   children: ReactNode;

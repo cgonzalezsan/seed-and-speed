@@ -37,6 +37,7 @@ const _HyamPrismicSliceTeamMemberOverview = (
   const y3 = useTransform(yAnimation, [0, 1], ["100px", "0px"]);
   const animations = [y1, y2, y3];
   const { width } = useWindowSize();
+
   return (
     <div className={styles.container}>
       {/* {team_members.map(({ team_member: { data: member } }) => {
