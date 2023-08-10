@@ -195,6 +195,8 @@ const fetchGlobalData = async () => {
       }
     },
   );
+
+  fs.writeFileSync("./data/vimeoCache.json", JSON.stringify({}, null, 2));
 };
 
 fetchGlobalData();
