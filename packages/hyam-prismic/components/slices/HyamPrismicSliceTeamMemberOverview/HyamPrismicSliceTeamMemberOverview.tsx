@@ -7,7 +7,7 @@ import {
 } from "./styles";
 import { PrismicNextImage } from "@prismicio/next";
 import { HyamPrismicLink } from "hyam-prismic/components/elements";
-import { motion, useScroll, useSpring, useTransform } from "framer-motion";
+import { MotionValue, motion, useScroll, useSpring, useTransform } from "framer-motion";
 import { useEffect, useRef } from "react";
 import { useWindowSize } from "usehooks-ts";
 
@@ -16,6 +16,18 @@ export type HyamPrismicSliceTeamMemberOverviewProps = {
   styles?: Partial<HyamPrismicSliceTeamMemberOverviewStyles>;
   stylesReplace?: Partial<HyamPrismicSliceTeamMemberOverviewStyles>;
 };
+
+//Return the position of the Card, on mobile translate the second column by 50%
+//on desktop translate the column by the corresponding animated value
+function yPosition(width: number, index: number, animations: MotionValue[]) {
+  let translateAnimation = {};
+  if (width >= 1280) {
+    translateAnimation = { translateY: animations[index % 3] };
+  } else if (index % 2 != 0) {
+    translateAnimation = { translateY: "50%" };
+  }
+  return translateAnimation;
+}
 
 const _HyamPrismicSliceTeamMemberOverview = (
   props: HyamPrismicSliceTeamMemberOverviewProps,
@@ -29,34 +41,34 @@ const _HyamPrismicSliceTeamMemberOverview = (
 
   console.log("___ team_members", team_members);
   const ref = useRef(null);
-  const physics = { stiffness: 20, mass: 1, damping: 10 };
+  const physics = { stiffness: 15, mass: 1, damping: 10 };
+  const physics2 = { stiffness: 20, mass: 2, damping: 10 };
   const { scrollYProgress } = useScroll({ target: ref });
   const yAnimation = useSpring(scrollYProgress, physics);
+  const yAnimation2 = useSpring(scrollYProgress, physics2);
   const y1 = useTransform(yAnimation, [0, 1], ["70px", "0px"]);
   const y2 = useTransform(yAnimation, [0, 1], ["200px", "0px"]);
-  const y3 = useTransform(yAnimation, [0, 1], ["100px", "0px"]);
+  const y3 = useTransform(yAnimation2, [0, 1], ["70px", "0px"]);
   const animations = [y1, y2, y3];
   const { width } = useWindowSize();
 
   return (
     <div className={styles.container}>
-      {/* {team_members.map(({ team_member: { data: member } }) => {
-        return <p>{member.first_name}</p>;
-      })} */}
       <div ref={ref} className="hyam-cols">
-        {new Array(12).fill(0).map((_, index) => {
+        {team_members.map(({ team_member }, index) => {
+          const { data: member } = team_member;
+          let translateAnimation = yPosition(width, index, animations);
           return (
-            // Block
-
+            // Card
             <motion.div
-              className="group col-span-1 mb-6 even:translate-y-1/2 md:col-span-3 md:mb-20 xl:col-span-4 xl:even:translate-y-0 "
-              style={width >= 1280 ? { translateY: animations[index % 3] } : undefined}
+              className="group col-span-1 mb-6 md:col-span-3 md:mb-20 xl:col-span-4"
+              style={translateAnimation}
             >
-              <HyamPrismicLink href={team_members[0].team_member.url}>
+              <HyamPrismicLink href={team_member.url}>
                 <div className="relative mb-4 aspect-hyam-34">
                   <PrismicNextImage
                     className="h-full w-full"
-                    field={team_members[0].team_member.data.profile_image}
+                    field={member.profile_image}
                   ></PrismicNextImage>
                   <span className="absolute top-2 right-2 block w-fit cursor-pointer rounded-full border-[1px] border-hyam-black bg-hyam-primary-600 fill-current stroke-none p-2 transition group-hover:bg-hyam-black group-hover:fill-hyam-primary-600 md:top-4 md:right-4">
                     <svg
@@ -85,8 +97,10 @@ const _HyamPrismicSliceTeamMemberOverview = (
                   </span>
                 </div>
                 <div>
-                  <h5 className="hyam-text-h5 mb-1">Name Lastname</h5>
-                  <p className="hyam-text-body font-light">Role</p>
+                  <h5 className="hyam-text-h5 mb-1">
+                    {member.first_name} {member.last_name}
+                  </h5>
+                  <p className="hyam-text-body font-light">{member.role}</p>
                 </div>
               </HyamPrismicLink>
             </motion.div>
