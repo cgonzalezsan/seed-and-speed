@@ -77,7 +77,7 @@ const carouselOptions: any = {
       >
         <path
           d="M2 8.0026H14M4.66667 10.6693L2 8.0026L4.66667 10.6693ZM2 8.0026L4.66667 5.33594L2 8.0026Z"
-          stroke="#111111"
+          stroke="currentColor"
         />
       </svg>
     </button>
@@ -94,7 +94,7 @@ const carouselOptions: any = {
       >
         <path
           d="M2 8.0026H14M4.66667 10.6693L2 8.0026L4.66667 10.6693ZM2 8.0026L4.66667 5.33594L2 8.0026Z"
-          stroke="#111111"
+          stroke="currentColor"
         />
       </svg>
     </button>
