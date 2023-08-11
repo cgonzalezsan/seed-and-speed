@@ -62,29 +62,29 @@ const _HyamPrismicSliceTeamMemberOverview = (
     <div className={styles.container}>
       <div ref={ref}>
         {/* Mobile */}
-        <div className="hyam-cols xl:hidden">
+        <div className={styles.grid_container_mobile}>
           {team_members.map(({ team_member }, index) => {
             const { data: member } = team_member;
             return (
               <motion.div
-                className="group col-span-1 mb-6 md:col-span-3 md:mb-20 xl:col-span-4"
+                className={styles.content_container}
                 style={{ translateY: animationsMobile[index % 2] }}
               >
-                <TeamCard team_member={team_member} member={member} />
+                <TeamCard team_member={team_member} member={member} styles={styles} />
               </motion.div>
             );
           })}
         </div>
         {/* Desktop */}
-        <div className="hyam-cols hidden xl:grid">
+        <div className={styles.grid_container_desktop}>
           {team_members.map(({ team_member }, index) => {
             const { data: member } = team_member;
             return (
               <motion.div
-                className="group col-span-1 mb-6 md:col-span-3 md:mb-20 xl:col-span-4"
+                className={styles.content_container}
                 style={{ translateY: animationsDesktop[index % 3] }}
               >
-                <TeamCard team_member={team_member} member={member} />
+                <TeamCard team_member={team_member} member={member} styles={styles} />
               </motion.div>
             );
           })}
@@ -97,18 +97,20 @@ const _HyamPrismicSliceTeamMemberOverview = (
 const TeamCard = ({
   team_member,
   member,
+  styles,
 }: {
   team_member: TeamMemberDocument;
   member: TeamMemberDocument["data"];
+  styles: HyamPrismicSliceTeamMemberOverviewStyles;
 }) => {
   return (
     <HyamPrismicLink href={team_member.url}>
-      <div className="relative mb-4 aspect-hyam-34">
+      <div className={styles.image_container}>
         <PrismicNextImage
-          className="h-full w-full"
+          className={styles.image}
           field={member.profile_image}
         ></PrismicNextImage>
-        <span className="absolute top-2 right-2 block w-fit cursor-pointer rounded-full border-[1px] border-hyam-black bg-hyam-primary-600 fill-current stroke-none p-2 transition group-hover:bg-hyam-black group-hover:fill-hyam-primary-600 md:top-4 md:right-4">
+        <span className={styles.button}>
           <svg
             className="close fill-inherit"
             xmlns="http://www.w3.org/2000/svg"
@@ -135,10 +137,10 @@ const TeamCard = ({
         </span>
       </div>
       <div>
-        <h5 className="hyam-text-h5 mb-1">
+        <h5 className={styles.name}>
           {member.first_name} {member.last_name}
         </h5>
-        <p className="hyam-text-body font-light">{member.role}</p>
+        <p className={styles.role}>{member.role}</p>
       </div>
     </HyamPrismicLink>
   );
