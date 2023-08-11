@@ -6,9 +6,14 @@ import {
   HyamPrismicDocumentTeamMemberStyles,
 } from "./styles";
 import {
+  HyamPrismicBadge,
+  HyamPrismicLink,
   HyamPrismicPageNavRow,
   HyamPrismicPageNavRowPage,
+  HyamPrismicRichText,
 } from "hyam-prismic/components";
+import { RichText } from "root/slices";
+import { PrismicImage, PrismicRichText } from "@prismicio/react";
 
 export type HyamPrismicDocumentTeamMemberProps = {
   document: TeamMemberDocument;
@@ -20,16 +25,75 @@ export type HyamPrismicDocumentTeamMemberProps = {
 
 const _HyamPrismicDocumentTeamMember = (props: HyamPrismicDocumentTeamMemberProps) => {
   const styles = props.styles as HyamPrismicDocumentTeamMemberStyles;
-
+  console.log("___ slice data", props.document.data);
+  const { data: person } = props.document;
   return (
     <div className={styles.container}>
-      <HyamPrismicPageNavRow
-        prevPage={props.prevPage}
-        nextPage={props.nextPage}
-        styles={{
-          image: "!aspect-hyam-34",
-        }}
-      />
+      <div className=" mb-10 aspect-hyam-34 xl:col-span-5 xl:mb-24">
+        <PrismicImage field={person.profile_image} />
+      </div>
+      <div className="xl:col-span-5 xl:col-start-7">
+        <h1 className="hyam-text-h1 mb-10 xl:mb-4">
+          {person.first_name} {person.last_name}
+        </h1>
+        <h5 className="hyam-text-h5 mb-12 xl:mb-19">{person.role}</h5>
+        <div className="mb-16">
+          <HyamPrismicRichText
+            field={person.quote}
+            styles={{
+              paragraph:
+                " font-light text-[1.375rem] leading-[2.25rem] italic border-l-hyam-primary-600 border-l-8 -translate-x-2 md:translate-x-0 pl-5",
+            }}
+          />
+        </div>
+      </div>
+      <div className="xl:col-span-5 xl:col-start-2">
+        <div className="mb-16  xl:mb-12">
+          <HyamPrismicRichText
+            field={person.description}
+            styles={{
+              paragraph: "hyam-text-h5 font-light",
+            }}
+          />
+        </div>
+        <h6 className="hyam-text-body mb-4 font-bold">MY INVESTMENTS</h6>
+        <div className="mb-6 flex flex-wrap gap-2 xl:mb-32">
+          {person.portfolio_companies.map(({ company_name }) => {
+            return <HyamPrismicBadge label={company_name}></HyamPrismicBadge>;
+          })}
+        </div>
+      </div>
+      <div className="xl:col-span-2 xl:col-start-10">
+        <h6 className="hyam-text-body mb-4 font-bold">FOLLOW ME ON</h6>
+        <div className="mb-6 flex flex-wrap gap-2 ">
+          {person.social_media_links.map(({ social_media_link }) => {
+            return (
+              <HyamPrismicLink
+                field={social_media_link}
+                className="rounded-full border-[1px] border-hyam-black bg-hyam-primary-600 p-4"
+              ></HyamPrismicLink>
+            );
+          })}
+        </div>
+        <h6 className="hyam-text-body mb-4 font-bold">LIKES TO TALK ABOUT</h6>
+        <div className="mb-16">
+          <HyamPrismicRichText
+            field={person.additional_information}
+            styles={{
+              paragraph: "hyam-text-body mb-1 text-hyam-gray-600",
+            }}
+          />
+        </div>
+      </div>
+      <div className="col-span-full">
+        <HyamPrismicPageNavRow
+          prevPage={props.prevPage}
+          nextPage={props.nextPage}
+          styles={{
+            image: "!aspect-hyam-34 !w-40",
+          }}
+        />
+      </div>
     </div>
   );
 };
