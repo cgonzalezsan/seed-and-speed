@@ -1,6 +1,6 @@
 export const styles = {
   container:
-    "hyam-slice-container pb-[16rem]  sm:pb-[19rem] md:pb-[15rem] lg:pb-[21rem] xl:pb-[3rem]",
+    "hyam-slice-container pb-[4rem] xl:pb-[3rem]",
 };
 
 export type HyamPrismicSliceTeamMemberOverviewStyles =
