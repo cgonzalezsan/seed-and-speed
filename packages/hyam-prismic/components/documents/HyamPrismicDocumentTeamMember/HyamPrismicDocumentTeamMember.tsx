@@ -29,7 +29,10 @@ const _HyamPrismicDocumentTeamMember = (props: HyamPrismicDocumentTeamMemberProp
   const { data: person } = props.document;
   return (
     <div className={styles.container}>
-      <div className=" mb-10 aspect-hyam-34 xl:col-span-5 xl:mb-24">
+      <div
+        className="hyam-layout-full-width full  mb-10 aspect-hyam-34 xl:left-0 xl:col-span-5 xl:ml-0 xl:mb-24 xl:w-full
+      xl:-translate-x-0"
+      >
         <PrismicImage field={person.profile_image} />
       </div>
       <div className="xl:col-span-5 xl:col-start-7">
@@ -47,7 +50,7 @@ const _HyamPrismicDocumentTeamMember = (props: HyamPrismicDocumentTeamMemberProp
           />
         </div>
       </div>
-      <div className="xl:col-span-5 xl:col-start-2">
+      <div className="xl:col-span-6 xl:col-start-2">
         <div className="mb-16  xl:mb-12">
           <HyamPrismicRichText
             field={person.description}
@@ -57,7 +60,7 @@ const _HyamPrismicDocumentTeamMember = (props: HyamPrismicDocumentTeamMemberProp
           />
         </div>
         <h6 className="hyam-text-body mb-4 font-bold">MY INVESTMENTS</h6>
-        <div className="mb-6 flex flex-wrap gap-2 xl:mb-32">
+        <div className="xl:hyam-w-cols-5 mb-6 flex flex-wrap gap-2 xl:mb-32">
           {person.portfolio_companies.map(({ company_name }) => {
             return <HyamPrismicBadge label={company_name}></HyamPrismicBadge>;
           })}
@@ -80,7 +83,7 @@ const _HyamPrismicDocumentTeamMember = (props: HyamPrismicDocumentTeamMemberProp
           <HyamPrismicRichText
             field={person.additional_information}
             styles={{
-              paragraph: "hyam-text-body mb-1 text-hyam-gray-600",
+              paragraph: "hyam-text-body mb-1 text-hyam-gray-700",
             }}
           />
         </div>
@@ -90,7 +93,7 @@ const _HyamPrismicDocumentTeamMember = (props: HyamPrismicDocumentTeamMemberProp
           prevPage={props.prevPage}
           nextPage={props.nextPage}
           styles={{
-            image: "!aspect-hyam-34 !w-40",
+            image: "!aspect-hyam-34 lg:!w-40 w-32",
           }}
         />
       </div>
