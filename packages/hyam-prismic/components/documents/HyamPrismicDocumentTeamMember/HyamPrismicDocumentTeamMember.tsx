@@ -1,5 +1,12 @@
-import { TeamMemberDocument } from ".slicemachine/prismicio";
+import {
+  TeamMemberDocument,
+  TeamMemberDocumentDataSocialMediaLinksItem,
+} from ".slicemachine/prismicio";
 import { withConfigure } from "hyam-core/utils/withConfigure";
+import Twitter from "hyam-core/svg/twitter-16px.svg";
+import Linkedin from "hyam-core/svg/linkedin-16px.svg";
+import Globe from "hyam-core/svg/globe-24px.svg";
+
 import {
   styles as moduleStyles,
   // animationProps as moduleAnimationProps,
@@ -72,12 +79,15 @@ const _HyamPrismicDocumentTeamMember = (props: HyamPrismicDocumentTeamMemberProp
       <div className="xl:col-span-2 xl:col-start-10">
         <h6 className="hyam-text-body mb-4 font-bold">FOLLOW ME ON</h6>
         <div className="mb-6 flex flex-wrap gap-2 ">
-          {person.social_media_links.map(({ social_media_link }) => {
+          {person.social_media_links.map(({ social_media_link, social_media_type }) => {
+            let icon = selectIcon(social_media_type);
             return (
               <HyamPrismicLink
                 field={social_media_link}
-                className="rounded-full border-[1px] border-hyam-black bg-hyam-primary-600 p-4"
-              ></HyamPrismicLink>
+                className="h-fit w-fit rounded-full border-[1px] border-hyam-black bg-hyam-primary-600 fill-current p-2 transition hover:bg-hyam-black hover:text-hyam-primary-600"
+              >
+                {icon}
+              </HyamPrismicLink>
             );
           })}
         </div>
@@ -104,6 +114,21 @@ const _HyamPrismicDocumentTeamMember = (props: HyamPrismicDocumentTeamMemberProp
   );
 };
 
+const selectIcon = (
+  social_media_type: TeamMemberDocumentDataSocialMediaLinksItem["social_media_type"],
+) => {
+  switch (social_media_type) {
+    case "X":
+      return <Twitter className={"h-4 w-4"}></Twitter>;
+
+    case "LinkedIn":
+      return <Linkedin className={"h-4 w-4"}></Linkedin>;
+
+    default:
+      //TODO: Add default Icon
+      return <p>Icon</p>;
+  }
+};
 export const HyamPrismicDocumentTeamMember = withConfigure<
   HyamPrismicDocumentTeamMemberProps,
   HyamPrismicDocumentTeamMemberStyles
