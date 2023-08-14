@@ -3,6 +3,9 @@ const lockfile = require("proper-lockfile");
 const fs = require("fs");
 const RecursiveIterator = require("recursive-iterator");
 const Vimeo = require("@vimeo/vimeo").Vimeo;
+
+const sleep = (delay: number) => new Promise((resolve) => setTimeout(resolve, delay));
+
 import {
   VimeoBody,
   ResponsiveVideos,
@@ -81,7 +84,7 @@ const fetchVimeo = async (
   videoId: string,
   format: "mobile" | "desktop",
 ): Promise<ResponsiveVideos> => {
-  console.log("___ fetchVimeo", videoId);
+  console.log("___ vimeo.js : fetchVimeo()", videoId);
 
   return new Promise((resolve, reject) =>
     client.request(
@@ -110,7 +113,7 @@ const fetchVimeo = async (
  * cache Vimeo results since Vimeo API has a request rate limit which is easy
  * to reach when building SSG sites.
  */
-export const parseVimeoVideos = async (obj: any) => {
+const _parseVimeoVideos = async (obj: any) => {
   // use a lock so only one process can access the cache at any given time
   await lockfile.lock(CACHE_PATH);
 
@@ -154,4 +157,20 @@ export const parseVimeoVideos = async (obj: any) => {
 
   // unlock to let other processes access the the cache
   await lockfile.unlock(CACHE_PATH);
+};
+
+export const parseVimeoVideos = async (obj: any) => {
+  const RETRY_TIMES = 20;
+  const RETRY_WAIT = 2000;
+
+  for (let i = 0; i < RETRY_TIMES; i++) {
+    const isBusy = await lockfile.check(CACHE_PATH);
+
+    if (isBusy) {
+      console.log("___ vimeo.js : parseVimeoVideos() wait:", i);
+      await sleep(RETRY_WAIT);
+    } else {
+      return _parseVimeoVideos(obj);
+    }
+  }
 };
