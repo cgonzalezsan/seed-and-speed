@@ -25,24 +25,27 @@ export type HyamPrismicDocumentTeamMemberProps = {
 
 const _HyamPrismicDocumentTeamMember = (props: HyamPrismicDocumentTeamMemberProps) => {
   const styles = props.styles as HyamPrismicDocumentTeamMemberStyles;
-  console.log("___ slice data", props.document.data);
-  const { data: person } = props.document;
+  console.log("___ slice data", props?.document?.data);
+  if (!props?.document?.data) {
+    return <p>Missing data: Team Member</p>;
+  }
+  const { data: person } = props?.document;
   return (
     <div className={styles.container}>
       <div
         className="hyam-layout-full-width full  mb-10 aspect-hyam-34 xl:left-0 xl:col-span-5 xl:ml-0 xl:mb-24 xl:w-full
       xl:-translate-x-0"
       >
-        <PrismicImage field={person.profile_image} />
+        <PrismicImage field={person?.profile_image} />
       </div>
       <div className="xl:col-span-5 xl:col-start-7">
         <h1 className="hyam-text-h1 mb-10 xl:mb-4">
-          {person.first_name} {person.last_name}
+          {person?.first_name} {person?.last_name}
         </h1>
-        <h5 className="hyam-text-h5 mb-12 xl:mb-19">{person.role}</h5>
+        <h5 className="hyam-text-h5 mb-12 xl:mb-19">{person?.role}</h5>
         <div className="mb-16">
           <HyamPrismicRichText
-            field={person.quote}
+            field={person?.quote}
             styles={{
               paragraph:
                 " font-light text-[1.375rem] leading-[2.25rem] italic border-l-hyam-primary-600 border-l-8 -translate-x-2 md:translate-x-0 pl-5",
@@ -53,7 +56,7 @@ const _HyamPrismicDocumentTeamMember = (props: HyamPrismicDocumentTeamMemberProp
       <div className="xl:col-span-6 xl:col-start-2">
         <div className="mb-16  xl:mb-12">
           <HyamPrismicRichText
-            field={person.description}
+            field={person?.description}
             styles={{
               paragraph: "hyam-text-h5 font-light",
             }}
@@ -81,7 +84,7 @@ const _HyamPrismicDocumentTeamMember = (props: HyamPrismicDocumentTeamMemberProp
         <h6 className="hyam-text-body mb-4 font-bold">LIKES TO TALK ABOUT</h6>
         <div className="mb-16">
           <HyamPrismicRichText
-            field={person.additional_information}
+            field={person?.additional_information}
             styles={{
               paragraph: "hyam-text-body mb-1 text-hyam-gray-700",
             }}
