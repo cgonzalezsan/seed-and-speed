@@ -39,74 +39,67 @@ const _HyamPrismicDocumentTeamMember = (props: HyamPrismicDocumentTeamMemberProp
   const { data: person } = props?.document;
   return (
     <div className={styles.container}>
-      <div
-        className="hyam-layout-full-width full  mb-10 aspect-hyam-34 xl:left-0 xl:col-span-5 xl:ml-0 xl:mb-24 xl:w-full
-      xl:-translate-x-0"
-      >
+      <div className={styles.image_container}>
         <PrismicImage field={person?.profile_image} />
       </div>
-      <div className="xl:col-span-5 xl:col-start-7">
-        <h1 className="hyam-text-h1 mb-10 xl:mb-4">
+      <div className={styles.text_container}>
+        <h1 className={styles.headline}>
           {person?.first_name} {person?.last_name}
         </h1>
-        <h5 className="hyam-text-h5 mb-12 xl:mb-19">{person?.role}</h5>
-        <div className="mb-16">
+        <h5 className={styles.subheadline}>{person?.role}</h5>
+        <div className={styles.quote_container}>
           <HyamPrismicRichText
             field={person?.quote}
             styles={{
-              paragraph:
-                " font-light text-[1.375rem] leading-[2.25rem] italic border-l-hyam-primary-600 border-l-8 -translate-x-2 md:translate-x-0 pl-5",
+              paragraph: styles.quote,
             }}
           />
         </div>
       </div>
-      <div className="xl:col-span-6 xl:col-start-2">
-        <div className="mb-16  xl:mb-12">
+      <div className={styles.content_container}>
+        <div className={styles.description_container}>
           <HyamPrismicRichText
             field={person?.description}
             styles={{
-              paragraph: "hyam-text-h5 font-light",
+              paragraph: styles.description,
             }}
           />
         </div>
-        <h6 className="hyam-text-body mb-4 font-bold">MY INVESTMENTS</h6>
-        <div className="xl:hyam-w-cols-5 mb-6 flex flex-wrap gap-2 xl:mb-32">
+        <h6 className={styles.tag_headline}>MY INVESTMENTS</h6>
+        <div className={styles.company_name}>
           {person.portfolio_companies.map(({ company_name }) => {
             return <HyamPrismicBadge label={company_name}></HyamPrismicBadge>;
           })}
         </div>
       </div>
-      <div className="xl:col-span-2 xl:col-start-10">
-        <h6 className="hyam-text-body mb-4 font-bold">FOLLOW ME ON</h6>
-        <div className="mb-6 flex flex-wrap gap-2 ">
+      <div className={styles.information_container}>
+        <h6 className={styles.tag_headline}>FOLLOW ME ON</h6>
+        <div className={styles.social_container}>
           {person.social_media_links.map(({ social_media_link, social_media_type }) => {
-            let icon = selectIcon(social_media_type);
+            let icon = selectIcon(social_media_type, styles);
             return (
-              <HyamPrismicLink
-                field={social_media_link}
-                className="h-fit w-fit rounded-full border-[1px] border-hyam-black bg-hyam-primary-600 fill-current p-2 transition hover:bg-hyam-black hover:text-hyam-primary-600"
-              >
+              <HyamPrismicLink field={social_media_link} className={styles.social_link}>
                 {icon}
               </HyamPrismicLink>
             );
           })}
         </div>
-        <h6 className="hyam-text-body mb-4 font-bold">LIKES TO TALK ABOUT</h6>
-        <div className="mb-16">
+        <h6 className={styles.tag_headline}>LIKES TO TALK ABOUT</h6>
+        <div className={styles.passions_container}>
           <HyamPrismicRichText
             field={person?.additional_information}
             styles={{
-              paragraph: "hyam-text-body mb-1 text-hyam-gray-700",
+              paragraph: styles.passions,
             }}
           />
         </div>
       </div>
-      <div className="col-span-full">
+      <div className={styles.navigation}>
         <HyamPrismicPageNavRow
           prevPage={props.prevPage}
           nextPage={props.nextPage}
           styles={{
-            image: "!aspect-hyam-34 lg:!w-40 w-32",
+            image: styles.navigation_image,
           }}
         />
       </div>
@@ -116,13 +109,14 @@ const _HyamPrismicDocumentTeamMember = (props: HyamPrismicDocumentTeamMemberProp
 
 const selectIcon = (
   social_media_type: TeamMemberDocumentDataSocialMediaLinksItem["social_media_type"],
+  styles: HyamPrismicDocumentTeamMemberStyles,
 ) => {
   switch (social_media_type) {
     case "X":
-      return <Twitter className={"h-4 w-4"}></Twitter>;
+      return <Twitter className={styles.icon}></Twitter>;
 
     case "LinkedIn":
-      return <Linkedin className={"h-4 w-4"}></Linkedin>;
+      return <Linkedin className={styles.icon}></Linkedin>;
 
     default:
       //TODO: Add default Icon
