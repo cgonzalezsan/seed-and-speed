@@ -33,11 +33,15 @@ const _ClientPrismicSliceAnimatedVideoHero = (
   const windowSize = useWindowSize();
 
   const primaryVimeos = primary as any as PrimaryVimeos;
-
+  const [currentIndex, setCurrentIndex] = useState(0);
   const ref = useRef<any>(null);
   const [translateValues, SetTranslateValues] = useState<any>();
   let screenCenter: { x: number; y: number } = { x: 0, y: 0 };
   useEffect(() => {
+    const interval = setInterval(() => {
+      setCurrentIndex((prevIndex) => (prevIndex + 1) % translateValues.length);
+    }, 5000); // Change index every 5 seconds
+
     if (ref != null) {
       screenCenter.x = windowSize.width / 2;
       screenCenter.y = windowSize.height / 2;
@@ -58,6 +62,10 @@ const _ClientPrismicSliceAnimatedVideoHero = (
       console.log("___ Translate", translateValues);
     }
     console.log("___ resize");
+
+    return () => {
+      clearInterval(interval);
+    };
   }, [windowSize]);
   return (
     <div className={styles.container}>
@@ -79,7 +87,7 @@ const _ClientPrismicSliceAnimatedVideoHero = (
       >
         <motion.div
           className="flex w-screen  items-center gap-20 "
-          animate={translateValues && { x: translateValues[1].x }}
+          animate={translateValues && { x: translateValues[currentIndex].x }}
         >
           <h1 className="hyam-text-h1 h-full text-m-6xl  text-hyam-black sm:text-6xl ">
             {windowSize.width}
