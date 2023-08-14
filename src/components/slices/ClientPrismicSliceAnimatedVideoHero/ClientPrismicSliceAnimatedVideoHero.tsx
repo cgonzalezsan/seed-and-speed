@@ -33,13 +33,13 @@ const _ClientPrismicSliceAnimatedVideoHero = (
   const windowSize = useWindowSize();
 
   const primaryVimeos = primary as any as PrimaryVimeos;
-  const [currentIndex, setCurrentIndex] = useState(0);
+  const [currentIndex, setCurrentIndex] = useState(1);
   const ref = useRef<any>(null);
   const [translateValues, SetTranslateValues] = useState<any>();
   let screenCenter: { x: number; y: number } = { x: 0, y: 0 };
   useEffect(() => {
     const interval = setInterval(() => {
-      setCurrentIndex((prevIndex) => (prevIndex + 1) % translateValues.length);
+      setCurrentIndex((prevIndex) => (prevIndex % (translateValues.length / 2 + 1)) + 1);
     }, 5000); // Change index every 5 seconds
 
     if (ref != null) {
