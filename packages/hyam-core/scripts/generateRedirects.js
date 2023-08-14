@@ -10,9 +10,7 @@ const generateRedirects = async () => {
       output: "csv",
     }).fromFile("./redirects.csv");
   } catch {
-    console.log(
-      "generateRedirects.js: ERROR (Ignore), check that ./redirects.csv exists and is valid",
-    );
+    console.log("WARNING: check that ./redirects.csv exists and is valid");
   }
 
   const redirectsJson = _.map(redirectsCsv, (rule) => {

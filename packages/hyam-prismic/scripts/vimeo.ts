@@ -6,6 +6,7 @@ const Vimeo = require("@vimeo/vimeo").Vimeo;
 
 const sleep = (delay: number) => new Promise((resolve) => setTimeout(resolve, delay));
 
+import { env } from "process";
 import {
   VimeoBody,
   ResponsiveVideos,
@@ -18,6 +19,12 @@ const client = new Vimeo(
   process.env.VIMEO_CLIENT_SECRET || "",
   process.env.VIMEO_ACCESS_TOKEN || "",
 );
+
+/** true if at least one vimeo env var is not defined */
+const envVarsNotDefined =
+  !process.env.VIMEO_CLIENT_ID ||
+  !process.env.VIMEO_CLIENT_SECRET ||
+  !process.env.VIMEO_ACCESS_TOKEN;
 
 /** Cache vimeo results to avoid fetching the same video more than once */
 const CACHE_PATH = "./data/vimeoCache.json";
@@ -51,12 +58,12 @@ const getResponsiveVideos = (
   // with a quality less that 1440p, for example, won't have a 1440px
   // rendition. Here we assign renditions to breakpoints with smaller
   // resultion fallbacks in case a rendition if missing.
-  const xsVideo = files?.["360p"] || null;
-  const smVieo = files?.["540p"] || xsVideo;
-  const mdVideo = files?.["720p"] || smVieo;
-  const lgVideo = files?.["1080p"] || mdVideo;
+  const xsVideo = files?.["540p"] || null;
+  const smVieo = files?.["720p"] || xsVideo;
+  const mdVideo = files?.["1080p"] || smVieo;
+  const lgVideo = mdVideo;
   const xlVideo = files?.["1440p"] || lgVideo;
-  const xxlVideo = xlVideo;
+  const xxlVideo = files?.["2k"] || xlVideo;
 
   const xsPoster = body.pictures.sizes?.[3] || null;
   const smPoster = body.pictures.sizes?.[4] || xsPoster;
@@ -92,7 +99,7 @@ const fetchVimeo = async (
       },
       (error: any, body: VimeoBody) => {
         if (error) {
-          console.error("ERROR invalid videoId", videoId);
+          console.error("Failed Vimeo fetch for videoId:", videoId, error);
           reject(error);
         }
 
@@ -175,6 +182,10 @@ const _parseVimeoVideos = async (obj: any) => {
 };
 
 export const parseVimeoVideos = async (obj: any) => {
+  if (envVarsNotDefined) {
+    throw new Error("Vimeo env vars not defined");
+  }
+
   const RETRY_TIMES = 20;
   const RETRY_WAIT = 2000;
 

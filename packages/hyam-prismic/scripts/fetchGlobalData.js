@@ -104,7 +104,7 @@ const fetchIubendaDocumentsAllLangs = async (all_languages, site_config) => {
     const iubenda_cookie_policy_id = site_config?.[langShort]?.iubenda_cookie_policy_id;
 
     if (!iubenda_cookie_policy_id) {
-      console.log("ERROR: Missing iubenda_cookie_policy_id", langShort);
+      console.log("WARNING: Missing iubenda_cookie_policy_id", langShort);
     } else {
       documents[langShort] = await fetchIubendaDocuments(iubenda_cookie_policy_id);
     }
