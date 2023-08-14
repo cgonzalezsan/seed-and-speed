@@ -31,6 +31,7 @@ import SocialProof from './SocialProof';
 import SuccessStories from './SuccessStories';
 import TeamMemberOverview from './TeamMemberOverview';
 import Testimonials from './Testimonials';
+import Video from './Video';
 
 export {
 	AnimatedVideoHero,
@@ -64,6 +65,7 @@ export {
 	SuccessStories,
 	TeamMemberOverview,
 	Testimonials,
+	Video,
 };
 
 export const components = {
@@ -98,4 +100,5 @@ export const components = {
 	success_stories: SuccessStories,
 	team_member_overview: TeamMemberOverview,
 	testimonials: Testimonials,
+	video: Video,
 };

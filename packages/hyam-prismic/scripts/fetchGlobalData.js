@@ -30,7 +30,7 @@ const getSingle = async (client, documentType) => {
     const data = await client.getSingle(documentType);
     return data;
   } catch {
-    console.log("fetchGlobalData.js getSingle(): Cannot find", documentType);
+    console.log("fetchGlobalData.js : getSingle() Cannot find", documentType);
     return {};
   }
 };
@@ -43,14 +43,14 @@ const getSingleMultiLang = async (client, documentType, all_languages) => {
       const lang = all_languages[i];
       const langShort = lang.split("-")[0];
 
-      console.log("getSingle", documentType, lang);
+      console.log("fetchGlobalData.js : getSingle()", documentType, lang);
       const doc = await client.getSingle(documentType, { lang });
       docs[langShort] = doc;
     }
 
     return docs;
   } catch {
-    console.log("fetchGlobalData.js getSingleMultiLang(): Cannot find", documentType);
+    console.log("fetchGlobalData.js : getSingleMultiLang() Cannot find", documentType);
     return docs;
   }
 };

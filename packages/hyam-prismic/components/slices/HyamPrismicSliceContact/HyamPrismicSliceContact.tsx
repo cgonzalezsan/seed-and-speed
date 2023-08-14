@@ -64,15 +64,15 @@ const SliceContactForm = (props: HyamPrismicSliceContactProps) => {
   });
 
   const hookFormOnSubmit: SubmitHandler<ValidationSchema> = async (data) => {
-    console.log("___ hookFormOnSubmit", data);
     formspreeHandleSubmit({ ...data, subject: "Contact - " + data.subject });
   };
   const hookFormOnError: SubmitErrorHandler<ValidationSchema> = (data) => {
-    console.log("___ hookFormOnError", data);
+    //
   };
 
-  if (!_.isEmpty(formspreeState.errors))
-    console.log("___ formspree errors", formspreeState.errors);
+  if (!_.isEmpty(formspreeState.errors)) {
+    //
+  }
 
   return (
     <form

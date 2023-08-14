@@ -126,11 +126,10 @@ const _HyamPrismicSliceFormLink = (props: HyamPrismicSliceFormLinkProps) => {
   const [formspreeState, formspreeHandleSubmit] = useFormspreeForm(form_document.uid);
 
   const hookFormOnSubmit: SubmitHandler<ValidationSchema> = (data) => {
-    console.log("___ onSumbit", data);
     formspreeHandleSubmit(data);
   };
   const hookFormOnError: SubmitErrorHandler<ValidationSchema> = (data) => {
-    console.log("___ onError", data);
+    //
   };
 
   if (_.isEmpty(slices)) return <div>HyamPrismicSliceFormLink: Missing data</div>;

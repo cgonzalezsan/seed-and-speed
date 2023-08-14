@@ -50,3 +50,5 @@ export * from "./HyamPrismicSliceNewsPostOverview";
 
 export * from "./HyamPrismicSliceTeamMemberOverview";
 
+export * from "./HyamPrismicSliceVideo";
+

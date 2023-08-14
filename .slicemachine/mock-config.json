@@ -229,6 +229,11 @@
       "default": {
         "primary": {}
       }
+    },
+    "Video": {
+      "default": {
+        "primary": {}
+      }
     }
   },
   "_cts": {

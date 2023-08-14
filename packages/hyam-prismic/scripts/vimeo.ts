@@ -84,7 +84,7 @@ const fetchVimeo = async (
   videoId: string,
   format: "mobile" | "desktop",
 ): Promise<ResponsiveVideos> => {
-  console.log("___ vimeo.js : fetchVimeo()", videoId);
+  console.log("vimeo.js : fetchVimeo()", videoId);
 
   return new Promise((resolve, reject) =>
     client.request(
@@ -167,7 +167,7 @@ export const parseVimeoVideos = async (obj: any) => {
     const isBusy = await lockfile.check(CACHE_PATH);
 
     if (isBusy) {
-      console.log("___ vimeo.js : parseVimeoVideos() wait:", i);
+      console.log("vimeo.js : parseVimeoVideos() wait:", i);
       await sleep(RETRY_WAIT);
     } else {
       return _parseVimeoVideos(obj);
