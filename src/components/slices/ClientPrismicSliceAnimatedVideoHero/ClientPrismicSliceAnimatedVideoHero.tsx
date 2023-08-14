@@ -9,6 +9,7 @@ import { HyamPrismicVimeoVideo } from "hyam-prismic/components";
 import { ResponsiveVideos } from "hyam-prismic/scripts/vimeoTypes";
 import { motion } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
+import { useWindowSize } from "usehooks-ts";
 
 export type ClientPrismicSliceAnimatedVideoHeroProps = {
   slice: AnimatedVideoHeroSlice;
@@ -29,32 +30,35 @@ const _ClientPrismicSliceAnimatedVideoHero = (
   const styles = props.styles as ClientPrismicSliceAnimatedVideoHeroStyles;
   const keywords = slice.items;
 
+  const windowSize = useWindowSize();
+
   const primaryVimeos = primary as any as PrimaryVimeos;
 
   const ref = useRef<any>(null);
-  const [translateValues, SetTranslateValues] = useState<any>(null);
+  const [translateValues, SetTranslateValues] = useState<any>();
   let screenCenter: { x: number; y: number } = { x: 0, y: 0 };
   useEffect(() => {
     if (ref != null) {
-      screenCenter.x = window.innerWidth / 2;
-      screenCenter.y = window.innerHeight / 2;
+      screenCenter.x = windowSize.width / 2;
+      screenCenter.y = windowSize.height / 2;
       let el = Array.from(ref?.current?.querySelectorAll("h1"));
       console.log("___ query", el);
 
       let elementsCenter = el.map((el: any) => {
         let elementPosition = el.getBoundingClientRect();
         let elementCenter = {
-          x: elementPosition.left + elementPosition.width / 2,
-          y: elementPosition.top + elementPosition.height / 2,
+          x: screenCenter.x - (elementPosition.left + elementPosition.width / 2),
+          y: screenCenter.y - (elementPosition.top + elementPosition.height / 2),
         };
         return elementCenter;
       });
       console.log("___ Positions", elementsCenter[0]);
       console.log("___ Scren", screenCenter);
-      console.log("___ final", screenCenter.x - elementsCenter[0].x);
-      SetTranslateValues(screenCenter.x - elementsCenter[0].x);
+      SetTranslateValues(elementsCenter);
+      console.log("___ Translate", translateValues);
     }
-  }, []);
+    console.log("___ resize");
+  }, [windowSize]);
   return (
     <div className={styles.container}>
       <HyamPrismicVimeoVideo
@@ -75,10 +79,10 @@ const _ClientPrismicSliceAnimatedVideoHero = (
       >
         <motion.div
           className="flex w-screen  items-center gap-20 "
-          animate={{ x: translateValues }}
+          animate={translateValues && { x: translateValues[1].x }}
         >
           <h1 className="hyam-text-h1 h-full text-m-6xl  text-hyam-black sm:text-6xl ">
-            {keywords[0].keyword}
+            {windowSize.width}
           </h1>
 
           <div className="h-full shrink-0">
