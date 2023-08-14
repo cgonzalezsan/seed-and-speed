@@ -42,12 +42,13 @@ const _HyamPrismicLangSwitchRow = (props: HyamPrismicLangSwitchRowProps) => {
   return (
     <div className={styles.container}>
       <Globe className={styles.globe_icon} />
-      {_.map(all_languages, (lang) => {
+      {_.map(all_languages, (lang, key) => {
         const langLabel = lang.split("-")[0]?.toUpperCase();
         const isCurrentLang = lang === locale;
 
         return (
           <div
+            key={key}
             className={cn(styles.button_label, {
               [styles.button_label_selected]: isCurrentLang,
             })}

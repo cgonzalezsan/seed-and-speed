@@ -16,6 +16,7 @@ export type VimeoFilesByRendition = {
   "720p"?: VimeoFile;
   "240p"?: VimeoFile;
   "1080p"?: VimeoFile;
+  "4k"?: VimeoFile;
   adaptive?: VimeoFile;
 };
 

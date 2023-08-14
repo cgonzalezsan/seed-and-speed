@@ -6,6 +6,7 @@ const Vimeo = require("@vimeo/vimeo").Vimeo;
 
 const sleep = (delay: number) => new Promise((resolve) => setTimeout(resolve, delay));
 
+import { env } from "process";
 import {
   VimeoBody,
   ResponsiveVideos,
@@ -18,6 +19,12 @@ const client = new Vimeo(
   process.env.VIMEO_CLIENT_SECRET || "",
   process.env.VIMEO_ACCESS_TOKEN || "",
 );
+
+/** true if at least one vimeo env var is not defined */
+const envVarsNotDefined =
+  !process.env.VIMEO_CLIENT_ID ||
+  !process.env.VIMEO_CLIENT_SECRET ||
+  !process.env.VIMEO_ACCESS_TOKEN;
 
 /** Cache vimeo results to avoid fetching the same video more than once */
 const CACHE_PATH = "./data/vimeoCache.json";
@@ -37,6 +44,10 @@ const writeCache = (obj: any) => {
   fs.writeFileSync(CACHE_PATH, JSON.stringify(obj, null, 2), "utf8");
 };
 
+// Just to check what the actual renditions are because 1440p for example is
+// not listed in Vimeo's docs but we're getting this value when fetching
+const __logRenditions: Record<string, boolean> = {};
+
 const getResponsiveVideos = (
   body: VimeoBody,
   format: "mobile" | "desktop",
@@ -45,18 +56,19 @@ const getResponsiveVideos = (
 
   _.each(body.files, (file: VimeoFile) => {
     files[file.rendition] = file;
+    __logRenditions[file.rendition] = true;
   });
 
   // Notice that not all videos contain all rendetions, some videos uploaded
   // with a quality less that 1440p, for example, won't have a 1440px
   // rendition. Here we assign renditions to breakpoints with smaller
   // resultion fallbacks in case a rendition if missing.
-  const xsVideo = files?.["360p"] || null;
-  const smVieo = files?.["540p"] || xsVideo;
-  const mdVideo = files?.["720p"] || smVieo;
-  const lgVideo = files?.["1080p"] || mdVideo;
+  const xsVideo = files?.["540p"] || null;
+  const smVieo = files?.["720p"] || xsVideo;
+  const mdVideo = files?.["1080p"] || smVieo;
+  const lgVideo = mdVideo;
   const xlVideo = files?.["1440p"] || lgVideo;
-  const xxlVideo = xlVideo;
+  const xxlVideo = files?.["4k"] || xlVideo;
 
   const xsPoster = body.pictures.sizes?.[3] || null;
   const smPoster = body.pictures.sizes?.[4] || xsPoster;
@@ -82,10 +94,8 @@ const getResponsiveVideos = (
 
 const fetchVimeo = async (
   videoId: string,
-  format: "mobile" | "desktop",
+  device: "mobile" | "desktop",
 ): Promise<ResponsiveVideos> => {
-  console.log("vimeo.js : fetchVimeo()", videoId);
-
   return new Promise((resolve, reject) =>
     client.request(
       {
@@ -94,11 +104,11 @@ const fetchVimeo = async (
       },
       (error: any, body: VimeoBody) => {
         if (error) {
-          console.error("ERROR invalid videoId", videoId);
+          console.error("Failed Vimeo fetch for videoId:", videoId, error);
           reject(error);
         }
 
-        resolve(getResponsiveVideos(body, format));
+        resolve(getResponsiveVideos(body, device));
       },
     ),
   );
@@ -130,36 +140,61 @@ const _parseVimeoVideos = async (obj: any) => {
     10, // max depth
   );
 
-  for (let { node } of iterator) {
-    const mobileId = node?.vimeo_video_id_mobile;
-    const desktopId = node?.vimeo_video_id_desktop;
-    const mobileNotCached = !cache?.[mobileId];
-    const desktopNotCached = !cache?.[desktopId];
+  for (let { node, path } of iterator) {
+    const key = _.last(path);
 
-    if (mobileId) {
-      // only fetch if not found in the cache
-      if (mobileNotCached) cache[mobileId] = await fetchVimeo(mobileId, "mobile");
+    // keys should have the following naming convention to be parsed:
+    //   <name (optional)>_vimeo_id_<desktop or mobile>, examples:
+    //   "some_name_vimeo_id_mobile", "vimeo_id_desktop"
+    const keyMatch = key.match(/(.*)(vimeo_id_)(.*)/);
+    const device: "mobile" | "desktop" = keyMatch?.[3];
 
-      // append vimeo file to parent node
-      node.__vimeo_video_mobile = cache[mobileId];
+    // not vimeo id key, ignore
+    if (device !== "mobile" && device !== "desktop") continue;
+
+    const name: string = keyMatch?.[1];
+    const parentPath = _.dropRight(path);
+    const parent = _.get(obj, parentPath);
+    const dataKey = name + "vimeo_data_" + device;
+    const vimeoId: string = node;
+
+    if (!parent?.[key]) {
+      console.log("\nmissing vimeo id:", obj?.type, obj?.uid, path);
+      continue;
     }
 
-    if (desktopId) {
-      // only fetch if not found in the cache
-      if (desktopNotCached) cache[desktopId] = await fetchVimeo(desktopId, "desktop");
+    console.log("\nvimeoId         :", vimeoId);
+    console.log("device          :", device);
+    console.log("dataKey         :", dataKey);
 
-      // append vimeo file to parent node
-      node.__vimeo_video_desktop = cache[desktopId];
+    // only fetch if not found in the cache
+    if (!cache?.[vimeoId]) {
+      console.log("not in cache    :", vimeoId);
+      cache[vimeoId] = await fetchVimeo(vimeoId, device);
+    } else {
+      console.log("found in cache  :", vimeoId);
     }
+
+    // append vimeo file to parent node
+    parent[dataKey] = cache[vimeoId];
   }
 
+  console.log(""); // empty line break
   writeCache(cache);
+
+  if (!_.isEmpty(__logRenditions)) {
+    console.log("Vimeo renditions", __logRenditions);
+  }
 
   // unlock to let other processes access the the cache
   await lockfile.unlock(CACHE_PATH);
 };
 
 export const parseVimeoVideos = async (obj: any) => {
+  if (envVarsNotDefined) {
+    throw new Error("Vimeo env vars not defined");
+  }
+
   const RETRY_TIMES = 20;
   const RETRY_WAIT = 2000;
 

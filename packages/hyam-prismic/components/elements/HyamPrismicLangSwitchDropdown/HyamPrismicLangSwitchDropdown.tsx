@@ -78,11 +78,11 @@ const _HyamPrismicLangSwitchDropdown = (props: HyamPrismicLangSwitchDropdownProp
         className={styles.dropdown_container}
         {...animationProps.dropdown_container}
       >
-        {_.map(allLangsMinusCurrentLang, (lang) => {
+        {_.map(allLangsMinusCurrentLang, (lang, key) => {
           const newLang = lang.split("-")[0];
 
           return (
-            <div className={styles.lang_option_container}>
+            <div key={key} className={styles.lang_option_container}>
               <div
                 className={styles.lang_option_label}
                 onClick={() => {
