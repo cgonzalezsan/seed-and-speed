@@ -10,6 +10,8 @@ export const useBreakpoint: () => BreakpointName = () => {
   const [breakpoint, setBreakpoint] = useState("ssg" as BreakpointName);
   const { width } = useWindowSize();
 
+  // console.log("___ screens", JSON.stringify(screens, null, 2));
+
   const getNewBreakpoint = (_width: number) => {
     if (_width < screens.sm) return "xs";
     if (_width < screens.md) return "sm";

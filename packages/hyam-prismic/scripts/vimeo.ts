@@ -44,6 +44,10 @@ const writeCache = (obj: any) => {
   fs.writeFileSync(CACHE_PATH, JSON.stringify(obj, null, 2), "utf8");
 };
 
+// Just to check what the actual renditions are because 1440p for example is
+// not listed in Vimeo's docs but we're getting this value when fetching
+const __logRenditions: Record<string, boolean> = {};
+
 const getResponsiveVideos = (
   body: VimeoBody,
   format: "mobile" | "desktop",
@@ -52,6 +56,7 @@ const getResponsiveVideos = (
 
   _.each(body.files, (file: VimeoFile) => {
     files[file.rendition] = file;
+    __logRenditions[file.rendition] = true;
   });
 
   // Notice that not all videos contain all rendetions, some videos uploaded
@@ -63,7 +68,7 @@ const getResponsiveVideos = (
   const mdVideo = files?.["1080p"] || smVieo;
   const lgVideo = mdVideo;
   const xlVideo = files?.["1440p"] || lgVideo;
-  const xxlVideo = files?.["2k"] || xlVideo;
+  const xxlVideo = files?.["4k"] || xlVideo;
 
   const xsPoster = body.pictures.sizes?.[3] || null;
   const smPoster = body.pictures.sizes?.[4] || xsPoster;
@@ -176,6 +181,10 @@ const _parseVimeoVideos = async (obj: any) => {
 
   console.log(""); // empty line break
   writeCache(cache);
+
+  if (!_.isEmpty(__logRenditions)) {
+    console.log("Vimeo renditions", __logRenditions);
+  }
 
   // unlock to let other processes access the the cache
   await lockfile.unlock(CACHE_PATH);
