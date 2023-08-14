@@ -1,0 +1,24 @@
+[
+  {
+    "__TYPE__": "SharedSliceContent",
+    "variation": "default",
+    "primary": {
+      "vimeo_id_desktop": {
+        "__TYPE__": "FieldContent",
+        "value": "enough",
+        "type": "Text"
+      },
+      "vimeo_id_mobile": {
+        "__TYPE__": "FieldContent",
+        "value": "vowel",
+        "type": "Text"
+      }
+    },
+    "items": [
+      {
+        "__TYPE__": "GroupItemContent",
+        "value": []
+      }
+    ]
+  }
+]
