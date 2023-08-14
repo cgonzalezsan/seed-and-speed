@@ -59,37 +59,45 @@ const getResponsiveVideos = (
     __logRenditions[file.rendition] = true;
   });
 
-  // Notice that not all videos contain all rendetions, some videos uploaded
-  // with a quality less that 1440p, for example, won't have a 1440px
-  // rendition. Here we assign renditions to breakpoints with smaller
-  // resultion fallbacks in case a rendition if missing.
-  const xsVideo = files?.["540p"] || null;
-  const smVieo = files?.["720p"] || xsVideo;
-  const mdVideo = files?.["1080p"] || smVieo;
-  const lgVideo = mdVideo;
-  const xlVideo = files?.["1440p"] || lgVideo;
-  const xxlVideo = files?.["4k"] || xlVideo;
+  // some rendition can be missing, add fallbacks here
+  const _240p = files?.["240p"] || files?.["360p"] || null;
+  const _360p = files?.["360p"] || files?.["540p"] || _240p;
+  const _540p = files?.["540p"] || _360p;
+  const _720p = files?.["720p"] || _540p;
+  const _1080p = files?.["1080p"] || _720p;
+  const _1440p = files?.["1440p"] || _1080p;
+  const _4k = files?.["4k"] || _1440p;
+  const _adaptive = files?.adaptive || null;
 
-  const xsPoster = body.pictures.sizes?.[3] || null;
-  const smPoster = body.pictures.sizes?.[4] || xsPoster;
-  const mdPoster = body.pictures.sizes?.[5] || smPoster;
-  const lgPoster = body.pictures.sizes?.[6] || mdPoster;
-  const xlPoster = body.pictures.sizes?.[7] || lgPoster;
-  const xxlPoster = xlPoster;
+  // pictures.sizes pictures always have 16:9 aspect ratios...
+  // using base_link for all poster images until we find a better solution
+  //
+  // const xsPoster = body.pictures.sizes?.[3] || null;
+  // const smPoster = body.pictures.sizes?.[4] || xsPoster;
+  // const mdPoster = body.pictures.sizes?.[5] || smPoster;
+  // const lgPoster = body.pictures.sizes?.[6] || mdPoster;
+  // const xlPoster = body.pictures.sizes?.[7] || lgPoster;
+  // const xxlPoster = body.pictures.sizes?.[8] || xlPoster;
+
+  const xsPoster = { link: body.pictures.base_link || null } as any;
+  const smPoster = xsPoster;
+  const mdPoster = xsPoster;
+  const lgPoster = xsPoster;
+  const xlPoster = xsPoster;
+  const xxlPoster = xsPoster;
 
   const info = { format };
 
-  const responsiveVideos: ResponsiveVideos = {
-    ssg: null,
-    xs: { video: xsVideo, poster: xsPoster, info },
-    sm: { video: smVieo, poster: smPoster, info },
-    md: { video: mdVideo, poster: mdPoster, info },
-    lg: { video: lgVideo, poster: lgPoster, info },
-    xl: { video: xlVideo, poster: xlPoster, info },
-    "2xl": { video: xxlVideo, poster: xxlPoster, info },
+  return {
+    "240p": { video: _240p, poster: xsPoster, info },
+    "360p": { video: _360p, poster: smPoster, info },
+    "540p": { video: _540p, poster: mdPoster, info },
+    "720p": { video: _720p, poster: lgPoster, info },
+    "1080p": { video: _1080p, poster: xlPoster, info },
+    "1440p": { video: _1440p, poster: xxlPoster, info },
+    "4k": { video: _4k, poster: xxlPoster, info },
+    adaptive: { video: _adaptive, poster: xlPoster, info },
   };
-
-  return responsiveVideos;
 };
 
 const fetchVimeo = async (
