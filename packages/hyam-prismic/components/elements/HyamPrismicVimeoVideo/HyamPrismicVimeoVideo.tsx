@@ -29,12 +29,12 @@ const useVimeoVideo = (
 
   if (typeof window === "undefined" || breakpoint === "ssg") return "ssg";
 
-  const xs = mobile?.xs || desktop?.xs;
-  const sm = mobile?.sm || desktop?.sm || xs;
-  const md = mobile?.md || desktop?.md || sm;
-  const lg = desktop?.lg || desktop?.md;
-  const xl = desktop?.xl || lg;
-  const xxl = desktop?.["2xl"] || xl;
+  const xs = mobile?.["540p"] || desktop?.["540p"];
+  const sm = mobile?.["720p"] || desktop?.["720p"] || xs;
+  const md = mobile?.["1080p"] || desktop?.["1080p"] || sm;
+  const lg = desktop?.["1080p"];
+  const xl = desktop?.["1440p"];
+  const xxl = desktop?.["4k"];
 
   const video = { xs, sm, md, lg, xl, "2xl": xxl }?.[breakpoint];
 

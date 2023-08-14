@@ -22,7 +22,7 @@ export const hyamPrismicDocumentPageGetStaticPaths: GetStaticPaths = async () =>
   const pages = await getAllMultiLang("page");
   const paths = getPathsMultiLang(pages);
 
-  return { paths, fallback: true };
+  return { paths, fallback: false };
 };
 
 export const hyamPrismicDocumentPageGetStaticProps: GetStaticProps = async ({

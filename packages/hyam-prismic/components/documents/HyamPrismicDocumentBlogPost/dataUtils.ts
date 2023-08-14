@@ -7,7 +7,7 @@ export const hyamPrismicDocumentBlogPostGetStaticPaths: GetStaticPaths = async (
   const pages = await getAllMultiLang("blog_post");
   const paths = getPathsMultiLang(pages);
 
-  return { paths, fallback: true };
+  return { paths, fallback: false };
 };
 
 export const hyamPrismicDocumentBlogPostGetStaticProps: GetStaticProps = async ({

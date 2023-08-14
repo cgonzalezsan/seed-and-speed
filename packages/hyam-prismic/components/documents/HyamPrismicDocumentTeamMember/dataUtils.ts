@@ -9,7 +9,7 @@ export const hyamPrismicDocumentTeamMemberGetStaticPaths: GetStaticPaths = async
   const pages = await getAllMultiLang("team_member");
   const paths = getPathsMultiLang(pages);
 
-  return { paths, fallback: true };
+  return { paths, fallback: false };
 };
 
 export const hyamPrismicDocumentTeamMemberGetStaticProps: GetStaticProps<

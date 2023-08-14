@@ -10,7 +10,7 @@ export const hyamPrismicDocumentPortfolioCompanyGetStaticPaths: GetStaticPaths =
     const pages = await getAllMultiLang("portfolio_company");
     const paths = getPathsMultiLang(pages);
 
-    return { paths, fallback: true };
+    return { paths, fallback: false };
   };
 
 export const hyamPrismicDocumentPortfolioCompanyGetStaticProps: GetStaticProps<

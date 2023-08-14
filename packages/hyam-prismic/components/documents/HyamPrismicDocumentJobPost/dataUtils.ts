@@ -7,7 +7,7 @@ export const hyamPrismicDocumentJobPostGetStaticPaths: GetStaticPaths = async ()
   const pages = await getAllMultiLang("job_post");
   const paths = getPathsMultiLang(pages);
 
-  return { paths, fallback: true };
+  return { paths, fallback: false };
 };
 
 export const hyamPrismicDocumentJobPostGetStaticProps: GetStaticProps = async ({
