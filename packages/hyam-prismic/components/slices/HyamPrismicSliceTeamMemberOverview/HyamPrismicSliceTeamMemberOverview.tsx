@@ -18,13 +18,16 @@ export type HyamPrismicSliceTeamMemberOverviewProps = {
 
 function animationSettings(ref: RefObject<HTMLElement>) {
   //Easing
-  const easingCustom = { stiffness: 15, mass: 1, damping: 10 };
-  const easingCustom2 = { stiffness: 20, mass: 2, damping: 10 };
+  // const easingCustom = { stiffness: 15, mass: 1, damping: 10 };
+  // const easingCustom2 = { stiffness: 20, mass: 2, damping: 10 };
+
+  const { scrollYProgress } = useScroll({ target: ref });
 
   //Smooth the Easing
-  const { scrollYProgress } = useScroll({ target: ref });
-  const smoothEasing = useSpring(scrollYProgress, easingCustom);
-  const smoothEasing2 = useSpring(scrollYProgress, easingCustom2);
+  // const smoothEasing = useSpring(scrollYProgress, easingCustom);
+  // const smoothEasing2 = useSpring(scrollYProgress, easingCustom2);
+  const smoothEasing = scrollYProgress;
+  const smoothEasing2 = scrollYProgress;
 
   //Desktop Animation
   const yFirstCol = useTransform(smoothEasing, [0, 1], ["70px", "0px"]);
