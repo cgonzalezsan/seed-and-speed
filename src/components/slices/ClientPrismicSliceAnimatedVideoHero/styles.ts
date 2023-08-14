@@ -4,7 +4,7 @@ import cn from "classnames";
 export const styles = {
   // REVIEW_MARCOS Please use cn() to organize the class names. We should use automatic-class-sorting-with-prettier as you suggested. But we still need a way to format the class names in a block, and not in a single long line. Maybe we can do a combination of the prettier plugin and cn()?. In any case, for now please use cn() to break down long style strings into blocks.
   container: cn(
-    "hyam-layout-full-width hyam-slice-container relative h-[75vh]  overflow-hidden  bg-hyam-primary-600 md:h-screen",
+    "hyam-layout-full-width relative h-[75vh]  overflow-hidden  bg-hyam-primary-600 md:h-screen",
   ),
 };
 
