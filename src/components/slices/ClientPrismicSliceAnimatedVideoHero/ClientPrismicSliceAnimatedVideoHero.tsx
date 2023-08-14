@@ -8,7 +8,7 @@ import {
 import { HyamPrismicVimeoVideo } from "hyam-prismic/components";
 import { ResponsiveVideos } from "hyam-prismic/scripts/vimeoTypes";
 import { motion } from "framer-motion";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 
 export type ClientPrismicSliceAnimatedVideoHeroProps = {
   slice: AnimatedVideoHeroSlice;
@@ -32,11 +32,27 @@ const _ClientPrismicSliceAnimatedVideoHero = (
   const primaryVimeos = primary as any as PrimaryVimeos;
 
   const ref = useRef<any>(null);
-
+  const [translateValues, SetTranslateValues] = useState<any>(null);
+  let screenCenter: { x: number; y: number } = { x: 0, y: 0 };
   useEffect(() => {
     if (ref != null) {
-      let el = ref?.current?.querySelectorAll("h1");
-      console.log("", el);
+      screenCenter.x = window.innerWidth / 2;
+      screenCenter.y = window.innerHeight / 2;
+      let el = Array.from(ref?.current?.querySelectorAll("h1"));
+      console.log("___ query", el);
+
+      let elementsCenter = el.map((el: any) => {
+        let elementPosition = el.getBoundingClientRect();
+        let elementCenter = {
+          x: elementPosition.left + elementPosition.width / 2,
+          y: elementPosition.top + elementPosition.height / 2,
+        };
+        return elementCenter;
+      });
+      console.log("___ Positions", elementsCenter[0]);
+      console.log("___ Scren", screenCenter);
+      console.log("___ final", screenCenter.x - elementsCenter[0].x);
+      SetTranslateValues(screenCenter.x - elementsCenter[0].x);
     }
   }, []);
   return (
@@ -53,8 +69,14 @@ const _ClientPrismicSliceAnimatedVideoHero = (
         videoDesktop={primaryVimeos?.vimeo_data_desktop}
         videoMobile={primaryVimeos?.vimeo_data_mobile}
       />
-      <div className="relative flex h-full -translate-y-14 flex-nowrap items-center ">
-        <motion.div ref={ref} className="flex items-center  gap-20 " animate={{ x: "0" }}>
+      <div
+        ref={ref}
+        className="relative flex h-full w-screen -translate-y-14 flex-nowrap items-center "
+      >
+        <motion.div
+          className="flex w-screen  items-center gap-20 "
+          animate={{ x: translateValues }}
+        >
           <h1 className="hyam-text-h1 h-full text-m-6xl  text-hyam-black sm:text-6xl ">
             {keywords[0].keyword}
           </h1>
