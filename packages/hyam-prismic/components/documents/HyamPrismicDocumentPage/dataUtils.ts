@@ -10,6 +10,7 @@ import {
   jobs_overview,
   team_member_overview,
 } from "hyam-prismic/utils/graphQueriesSlices";
+import { parseVimeoVideos } from "hyam-prismic/scripts/vimeo";
 
 import {
   addPortfolioCompanySorting,
@@ -55,6 +56,8 @@ export const hyamPrismicDocumentPageGetStaticProps: GetStaticProps = async ({
   await addSlicesLinkedData(page, pageWithLinkedData);
   await addPortfolioCompanySorting(client, locale, page);
   await addTeamMemberSorting(client, locale, page);
+
+  await parseVimeoVideos(page);
 
   return {
     props: { page },

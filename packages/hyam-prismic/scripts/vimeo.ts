@@ -82,10 +82,8 @@ const getResponsiveVideos = (
 
 const fetchVimeo = async (
   videoId: string,
-  format: "mobile" | "desktop",
+  device: "mobile" | "desktop",
 ): Promise<ResponsiveVideos> => {
-  console.log("vimeo.js : fetchVimeo()", videoId);
-
   return new Promise((resolve, reject) =>
     client.request(
       {
@@ -98,7 +96,7 @@ const fetchVimeo = async (
           reject(error);
         }
 
-        resolve(getResponsiveVideos(body, format));
+        resolve(getResponsiveVideos(body, device));
       },
     ),
   );
@@ -130,29 +128,46 @@ const _parseVimeoVideos = async (obj: any) => {
     10, // max depth
   );
 
-  for (let { node } of iterator) {
-    const mobileId = node?.vimeo_video_id_mobile;
-    const desktopId = node?.vimeo_video_id_desktop;
-    const mobileNotCached = !cache?.[mobileId];
-    const desktopNotCached = !cache?.[desktopId];
+  for (let { node, path } of iterator) {
+    const key = _.last(path);
 
-    if (mobileId) {
-      // only fetch if not found in the cache
-      if (mobileNotCached) cache[mobileId] = await fetchVimeo(mobileId, "mobile");
+    // keys should have the following naming convention to be parsed:
+    //   <name (optional)>_vimeo_id_<desktop or mobile>, examples:
+    //   "some_name_vimeo_id_mobile", "vimeo_id_desktop"
+    const keyMatch = key.match(/(.*)(vimeo_id_)(.*)/);
+    const device: "mobile" | "desktop" = keyMatch?.[3];
 
-      // append vimeo file to parent node
-      node.__vimeo_video_mobile = cache[mobileId];
+    // not vimeo id key, ignore
+    if (device !== "mobile" && device !== "desktop") continue;
+
+    const name: string = keyMatch?.[1];
+    const parentPath = _.dropRight(path);
+    const parent = _.get(obj, parentPath);
+    const dataKey = name + "vimeo_data_" + device;
+    const vimeoId: string = node;
+
+    if (!parent?.[key]) {
+      console.log("\nmissing vimeo id:", obj?.type, obj?.uid, path);
+      continue;
     }
 
-    if (desktopId) {
-      // only fetch if not found in the cache
-      if (desktopNotCached) cache[desktopId] = await fetchVimeo(desktopId, "desktop");
+    console.log("\nvimeoId         :", vimeoId);
+    console.log("device          :", device);
+    console.log("dataKey         :", dataKey);
 
-      // append vimeo file to parent node
-      node.__vimeo_video_desktop = cache[desktopId];
+    // only fetch if not found in the cache
+    if (!cache?.[vimeoId]) {
+      console.log("not in cache    :", vimeoId);
+      cache[vimeoId] = await fetchVimeo(vimeoId, device);
+    } else {
+      console.log("found in cache  :", vimeoId);
     }
+
+    // append vimeo file to parent node
+    parent[dataKey] = cache[vimeoId];
   }
 
+  console.log(""); // empty line break
   writeCache(cache);
 
   // unlock to let other processes access the the cache

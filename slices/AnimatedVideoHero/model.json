@@ -11,38 +11,17 @@
       "version": "sktwi1xtmkfgx8626",
       "description": "AnimatedVideoHero",
       "primary": {
-        "vimeo_video_id_desktop": {
+        "vimeo_id_desktop": {
           "type": "Text",
           "config": {
-            "label": "Vimeo Video ID Desktop",
+            "label": "Vimeo ID Desktop",
             "placeholder": ""
           }
         },
-        "vimeo_video_id_mobile": {
+        "vimeo_id_mobile": {
           "type": "Text",
           "config": {
-            "label": "Vimeo Video ID Mobile",
-            "placeholder": ""
-          }
-        },
-        "video_url_large": {
-          "type": "Text",
-          "config": {
-            "label": "Video URL Large",
-            "placeholder": "Video URL Large"
-          }
-        },
-        "video_url_medium": {
-          "type": "Text",
-          "config": {
-            "label": "Video URL Medium",
-            "placeholder": ""
-          }
-        },
-        "video_url_small": {
-          "type": "Text",
-          "config": {
-            "label": "Video URL Small",
+            "label": "Vimeo ID Mobile",
             "placeholder": ""
           }
         },
