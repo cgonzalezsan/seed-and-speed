@@ -14,6 +14,8 @@ import {
 } from "hyam-prismic/components";
 import { twMerge } from "hyam-core/utils/tailwindMerge";
 import { withConfigure } from "hyam-core/utils/withConfigure";
+import { ResponsiveVideos } from "hyam-prismic/scripts/vimeoTypes";
+import { HyamPrismicVimeoVideo } from "hyam-prismic/components";
 
 export type HyamPrismicSliceContentProps = {
   slice: ContentSlice;
@@ -130,12 +132,30 @@ const ContentCroppedImage = (props: ContentCroppedImageProps) => {
   );
 };
 
+type PrimaryVimeos = {
+  vimeo_data_desktop: ResponsiveVideos;
+  vimeo_data_mobile: ResponsiveVideos;
+};
+
 const ContentVideoBackground = (props: ContentVideoBackgroundProps) => {
   const { styles, slice, headlinesStyles } = props;
-  const { video_url }: any = slice.primary;
+
+  const primaryVimeos = slice.primary as any as PrimaryVimeos;
+
   return (
     <div className={styles.container_video}>
-      <video className={styles.video} muted autoPlay loop src={video_url as string} />
+      <HyamPrismicVimeoVideo
+        styles={{
+          container: styles.video,
+        }}
+        videoProps={{
+          muted: true,
+          autoPlay: true,
+          loop: true,
+        }}
+        videoMobile={primaryVimeos?.vimeo_data_mobile}
+        videoDesktop={primaryVimeos?.vimeo_data_desktop}
+      />
       <div className={styles.text_video}>
         <HyamPrismicHeadlines
           layout="Center8Columns"

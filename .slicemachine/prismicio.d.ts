@@ -2092,7 +2092,7 @@ interface ContentSliceSplitWithImagePrimary {
      * - **Documentation**: https://prismic.io/docs/core-concepts/select
      *
      */
-    button_style: prismicT.SelectField<"Contained Button" | "Outline Button" | "Text Button">;
+    button_style: prismicT.SelectField<"Contained Button" | "Outline Button" | "Text Button" | "Contained Secondary Button">;
     /**
      * Image field in *Content → Primary*
      *
@@ -2272,17 +2272,27 @@ interface ContentSliceVideoBackgroundPrimary {
      * - **Documentation**: https://prismic.io/docs/core-concepts/select
      *
      */
-    button_style: prismicT.SelectField<"Contained Button" | "Outline Button" | "Text Button" | "Contained Secondary Button">;
+    button_style: prismicT.SelectField<"Contained Button" | "Outline Button" | "Text Button">;
     /**
-     * Video Url field in *Content → Primary*
+     * Vimeo ID Desktop field in *Content → Primary*
      *
      * - **Field Type**: Text
      * - **Placeholder**: *None*
-     * - **API ID Path**: content.primary.video_url
+     * - **API ID Path**: content.primary.vimeo_id_desktop
      * - **Documentation**: https://prismic.io/docs/core-concepts/key-text
      *
      */
-    video_url: prismicT.KeyTextField;
+    vimeo_id_desktop: prismicT.KeyTextField;
+    /**
+     * Vimeo ID Mobile field in *Content → Primary*
+     *
+     * - **Field Type**: Text
+     * - **Placeholder**: *None*
+     * - **API ID Path**: content.primary.vimeo_id_mobile
+     * - **Documentation**: https://prismic.io/docs/core-concepts/key-text
+     *
+     */
+    vimeo_id_mobile: prismicT.KeyTextField;
 }
 /**
  * Video Background variation for Content Slice
