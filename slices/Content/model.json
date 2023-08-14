@@ -59,7 +59,8 @@
             "options": [
               "Contained Button",
               "Outline Button",
-              "Text Button"
+              "Text Button",
+              "Contained Secondary Button"
             ]
           }
         },
@@ -212,15 +213,21 @@
             "options": [
               "Contained Button",
               "Outline Button",
-              "Text Button",
-              "Contained Secondary Button"
+              "Text Button"
             ]
           }
         },
-        "video_url": {
+        "vimeo_id_desktop": {
           "type": "Text",
           "config": {
-            "label": "Video Url",
+            "label": "Vimeo ID Desktop",
+            "placeholder": ""
+          }
+        },
+        "vimeo_id_mobile": {
+          "type": "Text",
+          "config": {
+            "label": "Vimeo ID Mobile",
             "placeholder": ""
           }
         }
