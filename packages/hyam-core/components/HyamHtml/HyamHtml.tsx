@@ -61,7 +61,7 @@ const parseHtml = (html: string, styles: HyamHtmlStyles) => {
         //   return <hr className={styles.horizontalRule} />;
 
         default:
-          console.log("___ HyamHtml cannot find component for", node, children);
+          console.log("___ HyamHtml cannot find component for", node?.name);
           throw new Error("HyamHtml cannot find component for " + node?.name);
       }
     },

@@ -55,7 +55,6 @@ const _HyamPrismicSliceTeamMemberOverview = (
     slice?.primary?.sorting as any
   )?.data?.team_members;
 
-  console.log("___ team_members", team_members);
   const ref = useRef(null);
   const [animationsDesktop, animationsMobile] = animationSettings(ref);
 
