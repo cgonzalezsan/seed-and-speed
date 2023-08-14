@@ -3,21 +3,6 @@
     "__TYPE__": "SharedSliceContent",
     "variation": "default",
     "primary": {
-      "video_url_large": {
-        "__TYPE__": "FieldContent",
-        "value": "short",
-        "type": "Text"
-      },
-      "video_url_medium": {
-        "__TYPE__": "FieldContent",
-        "value": "alphabet",
-        "type": "Text"
-      },
-      "video_url_small": {
-        "__TYPE__": "FieldContent",
-        "value": "cold",
-        "type": "Text"
-      },
       "button_label": {
         "__TYPE__": "FieldContent",
         "value": "band",
@@ -30,14 +15,14 @@
           "url": "https://prismic.io"
         }
       },
-      "vimeo_video_id_desktop": {
+      "vimeo_id_desktop": {
         "__TYPE__": "FieldContent",
-        "value": "around",
+        "value": "cap",
         "type": "Text"
       },
-      "vimeo_video_id_mobile": {
+      "vimeo_id_mobile": {
         "__TYPE__": "FieldContent",
-        "value": "language",
+        "value": "shells",
         "type": "Text"
       }
     },

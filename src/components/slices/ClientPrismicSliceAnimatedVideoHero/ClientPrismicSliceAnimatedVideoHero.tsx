@@ -6,6 +6,7 @@ import {
   ClientPrismicSliceAnimatedVideoHeroStyles,
 } from "./styles";
 import { HyamPrismicVimeoVideo } from "hyam-prismic/components";
+import { ResponsiveVideos } from "hyam-prismic/scripts/vimeoTypes";
 
 export type ClientPrismicSliceAnimatedVideoHeroProps = {
   slice: AnimatedVideoHeroSlice;
@@ -13,13 +14,20 @@ export type ClientPrismicSliceAnimatedVideoHeroProps = {
   stylesReplace?: Partial<ClientPrismicSliceAnimatedVideoHeroStyles>;
 };
 
+type PrimaryVimeos = {
+  vimeo_data_desktop: ResponsiveVideos;
+  vimeo_data_mobile: ResponsiveVideos;
+};
+
 const _ClientPrismicSliceAnimatedVideoHero = (
   props: ClientPrismicSliceAnimatedVideoHeroProps,
 ) => {
   const { slice } = props;
+  const { primary } = slice;
   const styles = props.styles as ClientPrismicSliceAnimatedVideoHeroStyles;
-  const { video_url_large } = slice.primary;
   const keywords = slice.items;
+
+  const primaryVimeos = primary as any as PrimaryVimeos;
 
   return (
     <div className={styles.container}>
@@ -32,7 +40,8 @@ const _ClientPrismicSliceAnimatedVideoHero = (
           autoPlay: true,
           loop: true,
         }}
-        data={slice.primary}
+        videoDesktop={primaryVimeos?.vimeo_data_desktop}
+        videoMobile={primaryVimeos?.vimeo_data_mobile}
       />
       <div className="relative  mx-auto mb-8  mt-32 h-1/2 md:mb-28">
         <div className="absolute left-0 -translate-x-full lg:-translate-x-2/3">

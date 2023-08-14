@@ -1610,55 +1610,25 @@ export type AllDocumentTypes = AuthorDocument | BlogCategoryDocument | BlogPostD
  */
 interface AnimatedVideoHeroSliceDefaultPrimary {
     /**
-     * Vimeo Video ID Desktop field in *AnimatedVideoHero → Primary*
+     * Vimeo ID Desktop field in *AnimatedVideoHero → Primary*
      *
      * - **Field Type**: Text
      * - **Placeholder**: *None*
-     * - **API ID Path**: animated_video_hero.primary.vimeo_video_id_desktop
+     * - **API ID Path**: animated_video_hero.primary.vimeo_id_desktop
      * - **Documentation**: https://prismic.io/docs/core-concepts/key-text
      *
      */
-    vimeo_video_id_desktop: prismicT.KeyTextField;
+    vimeo_id_desktop: prismicT.KeyTextField;
     /**
-     * Vimeo Video ID Mobile field in *AnimatedVideoHero → Primary*
+     * Vimeo ID Mobile field in *AnimatedVideoHero → Primary*
      *
      * - **Field Type**: Text
      * - **Placeholder**: *None*
-     * - **API ID Path**: animated_video_hero.primary.vimeo_video_id_mobile
+     * - **API ID Path**: animated_video_hero.primary.vimeo_id_mobile
      * - **Documentation**: https://prismic.io/docs/core-concepts/key-text
      *
      */
-    vimeo_video_id_mobile: prismicT.KeyTextField;
-    /**
-     * Video URL Large field in *AnimatedVideoHero → Primary*
-     *
-     * - **Field Type**: Text
-     * - **Placeholder**: Video URL Large
-     * - **API ID Path**: animated_video_hero.primary.video_url_large
-     * - **Documentation**: https://prismic.io/docs/core-concepts/key-text
-     *
-     */
-    video_url_large: prismicT.KeyTextField;
-    /**
-     * Video URL Medium field in *AnimatedVideoHero → Primary*
-     *
-     * - **Field Type**: Text
-     * - **Placeholder**: *None*
-     * - **API ID Path**: animated_video_hero.primary.video_url_medium
-     * - **Documentation**: https://prismic.io/docs/core-concepts/key-text
-     *
-     */
-    video_url_medium: prismicT.KeyTextField;
-    /**
-     * Video URL Small field in *AnimatedVideoHero → Primary*
-     *
-     * - **Field Type**: Text
-     * - **Placeholder**: *None*
-     * - **API ID Path**: animated_video_hero.primary.video_url_small
-     * - **Documentation**: https://prismic.io/docs/core-concepts/key-text
-     *
-     */
-    video_url_small: prismicT.KeyTextField;
+    vimeo_id_mobile: prismicT.KeyTextField;
     /**
      * Button Label field in *AnimatedVideoHero → Primary*
      *
