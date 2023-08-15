@@ -9,7 +9,7 @@ import { HyamPrismicVimeoVideo } from "hyam-prismic/components";
 import { ResponsiveVideos } from "hyam-prismic/scripts/vimeoTypes";
 import { motion } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
-import { useWindowSize } from "usehooks-ts";
+import { useInterval, useWindowSize } from "usehooks-ts";
 
 export type ClientPrismicSliceAnimatedVideoHeroProps = {
   slice: AnimatedVideoHeroSlice;
@@ -35,24 +35,35 @@ const _ClientPrismicSliceAnimatedVideoHero = (
   const primaryVimeos = primary as any as PrimaryVimeos;
   const [currentIndex, setCurrentIndex] = useState(1);
   const [durationTime, setDurationTime] = useState(1);
+
   const ref = useRef<any>(null);
   const [translateValues, SetTranslateValues] = useState<any>();
   let screenCenter: { x: number; y: number } = { x: 0, y: 0 };
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setCurrentIndex((prevIndex) => {
-        let index = (prevIndex % (translateValues.length / 2 + 2)) + 1;
-        if (index <= 4) {
-          setDurationTime(1);
-          return index;
-        } else if (index == 5) {
-          setDurationTime(0);
-          return 1;
-        }
-        return 0;
-      });
-    }, 2000); // Change index every 5 seconds
+  let interval: any;
 
+  useInterval(
+    () => {
+      timerFunction();
+    },
+    // Delay in milliseconds or null to stop it
+    durationTime == 0 ? 100 : 3000,
+  );
+
+  const timerFunction = () => {
+    setCurrentIndex((prevIndex) => {
+      let index = (prevIndex % (translateValues.length / 2 + 2)) + 1;
+      if (index <= 4) {
+        setDurationTime(1);
+        return index;
+      } else if (index == 5) {
+        setDurationTime(0);
+        return 1;
+      }
+      return 0;
+    });
+  };
+
+  useEffect(() => {
     if (ref != null) {
       screenCenter.x = windowSize.width / 2;
       screenCenter.y = windowSize.height / 2;
@@ -73,11 +84,8 @@ const _ClientPrismicSliceAnimatedVideoHero = (
       console.log("___ Translate", translateValues);
     }
     console.log("___ resize");
-
-    return () => {
-      clearInterval(interval);
-    };
   }, [windowSize]);
+
   return (
     <div className={styles.container}>
       <HyamPrismicVimeoVideo
