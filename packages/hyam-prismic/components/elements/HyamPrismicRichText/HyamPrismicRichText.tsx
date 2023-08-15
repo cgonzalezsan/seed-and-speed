@@ -4,6 +4,7 @@ import { PrismicNextImage } from "@prismicio/next";
 import { mergeStyles } from "hyam-core/utils";
 import { styles as moduleStyles } from "./styles";
 import { twMerge } from "hyam-core/utils/tailwindMerge";
+import { H1, H2, H3, H4, H5, H6 } from "hyam-core/components";
 
 export type HyamPrismicRichTextProps = {
   field: RichTextField;
@@ -35,22 +36,22 @@ export const HyamPrismicRichText = ({
           <p className={twMerge(styles.paragraph, styles.all)}>{children}</p>
         ),
         heading1: ({ children }) => (
-          <h1 className={twMerge(styles.heading1, styles.all)}>{children}</h1>
+          <H1 className={twMerge(styles.heading1, styles.all)}>{children}</H1>
         ),
         heading2: ({ children }) => (
-          <h2 className={twMerge(styles.heading2, styles.all)}>{children}</h2>
+          <H2 className={twMerge(styles.heading2, styles.all)}>{children}</H2>
         ),
         heading3: ({ children }) => (
-          <h3 className={twMerge(styles.heading3, styles.all)}>{children}</h3>
+          <H3 className={twMerge(styles.heading3, styles.all)}>{children}</H3>
         ),
         heading4: ({ children }) => (
-          <h4 className={twMerge(styles.heading4, styles.all)}>{children}</h4>
+          <H4 className={twMerge(styles.heading4, styles.all)}>{children}</H4>
         ),
         heading5: ({ children }) => (
-          <h5 className={twMerge(styles.heading5, styles.all)}>{children}</h5>
+          <H5 className={twMerge(styles.heading5, styles.all)}>{children}</H5>
         ),
         heading6: ({ children }) => (
-          <h6 className={twMerge(styles.heading6, styles.all)}>{children}</h6>
+          <H6 className={twMerge(styles.heading6, styles.all)}>{children}</H6>
         ),
         image: ({ node }) => (
           <PrismicNextImage className={twMerge(styles.image, styles.all)} field={node} />
