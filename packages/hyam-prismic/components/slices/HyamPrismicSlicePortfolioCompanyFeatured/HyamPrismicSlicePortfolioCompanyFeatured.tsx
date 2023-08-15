@@ -8,7 +8,6 @@ import { withConfigure } from "hyam-core/utils/withConfigure";
 import {
   HyamPrismicBadge,
   HyamPrismicButton,
-  HyamPrismicHeadlines,
   HyamPrismicPortfolioCompanyTags,
   HyamPrismicRichText,
 } from "hyam-prismic/components";

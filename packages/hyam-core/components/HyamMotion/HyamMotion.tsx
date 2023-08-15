@@ -11,6 +11,9 @@ type TagNames = "h1" | "h2" | "h3" | "h4" | "h5" | "h6" | "p" | "div";
 const make = (tagName: TagNames) => {
   const Motion = motion[tagName];
 
+  // TODO create simpler withConfigure function that doesn't have styles and
+  // stylesReplace
+
   return (props: HyamMotionProps) => {
     return (
       <Motion className={props.className} {...animationProps[tagName]}>
