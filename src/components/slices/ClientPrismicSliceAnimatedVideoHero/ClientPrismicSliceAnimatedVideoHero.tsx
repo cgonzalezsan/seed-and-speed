@@ -9,7 +9,7 @@ import { HyamPrismicVimeoVideo } from "hyam-prismic/components";
 import { ResponsiveVideos } from "hyam-prismic/scripts/vimeoTypes";
 import { motion } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
-import { useInterval, useWindowSize } from "usehooks-ts";
+import { useDebounce, useInterval, useWindowSize } from "usehooks-ts";
 
 export type ClientPrismicSliceAnimatedVideoHeroProps = {
   slice: AnimatedVideoHeroSlice;
@@ -36,16 +36,22 @@ const _ClientPrismicSliceAnimatedVideoHero = (
   const [currentIndex, setCurrentIndex] = useState(1);
   const [durationTime, setDurationTime] = useState(1);
 
+  const [stop, setStop] = useState(true);
+  let animationRef = useRef<any>(null);
   const ref = useRef<any>(null);
-  const [translateValues, SetTranslateValues] = useState<any>();
+  const [translateValues, setTranslateValues] = useState<any>();
   let screenCenter: { x: number; y: number } = { x: 0, y: 0 };
 
+  const debouncedWidth = useDebounce(windowSize, 1000);
+
+  let animationInterval = stop ? null : durationTime === 0 ? 100 : 3000;
+  console.log("___ interval", animationInterval);
   useInterval(
     () => {
       timerFunction();
     },
     // Delay in milliseconds or null to stop it
-    durationTime == 0 ? 100 : 3000,
+    animationInterval,
   );
 
   const timerFunction = () => {
@@ -63,27 +69,40 @@ const _ClientPrismicSliceAnimatedVideoHero = (
   };
 
   useEffect(() => {
-    if (ref != null) {
-      screenCenter.x = windowSize.width / 2;
-      screenCenter.y = windowSize.height / 2;
-      let el = Array.from(ref?.current?.querySelectorAll("h1"));
-      console.log("___ query", el);
-
-      let elementsCenter = el.map((el: any) => {
-        let elementPosition = el.getBoundingClientRect();
-        let elementCenter = {
-          x: screenCenter.x - (elementPosition.left + elementPosition.width / 2),
-          y: screenCenter.y - (elementPosition.top + elementPosition.height / 2),
-        };
-        return elementCenter;
-      });
-      console.log("___ Positions", elementsCenter[0]);
-      console.log("___ Scren", screenCenter);
-      SetTranslateValues(elementsCenter);
-      console.log("___ Translate", translateValues);
+    console.log("___ window comparison", windowSize.width, debouncedWidth.width);
+    if (windowSize.width != debouncedWidth.width) {
+      setStop(true);
+    } else {
+      setStop(false);
     }
-    console.log("___ resize");
-  }, [windowSize]);
+  }, [windowSize, debouncedWidth]);
+
+  useEffect(() => {
+    if (!stop) {
+      if (ref.current != null) {
+        screenCenter.x = debouncedWidth.width / 2;
+        screenCenter.y = debouncedWidth.height / 2;
+        let el = Array.from(ref.current.querySelectorAll("h1"));
+        let elementsCenter = el.map((el: any) => {
+          let elementPosition = el.getBoundingClientRect();
+          let elementCenter = {
+            x: screenCenter.x - (elementPosition.left + elementPosition.width / 2),
+            y: screenCenter.y - (elementPosition.top + elementPosition.height / 2),
+          };
+          return elementCenter;
+        });
+        //  ref.current.style.transform = `translatex(${elementsCenter[1].x}px)`;
+        animationRef.current = elementsCenter;
+        setTranslateValues(elementsCenter);
+      }
+    }
+    console.log("___ window", windowSize, debouncedWidth);
+    console.log("___ debounced", debouncedWidth);
+  }, [stop]);
+  let animation = undefined;
+  if (translateValues != null && !stop) {
+    animation = { x: translateValues[currentIndex].x };
+  }
 
   return (
     <div className={styles.container}>
@@ -107,10 +126,10 @@ const _ClientPrismicSliceAnimatedVideoHero = (
           className="flex w-screen  items-center gap-20 "
           initial={translateValues && { x: translateValues[1].x }}
           transition={{ duration: durationTime, type: "tween" }}
-          animate={translateValues && { x: translateValues[currentIndex].x }}
+          animate={animation}
         >
           <h1 className="hyam-text-h1 h-full text-m-6xl  text-hyam-black sm:text-6xl ">
-            {windowSize.width}
+            {keywords[0].keyword}
           </h1>
 
           <div className="h-full shrink-0">
