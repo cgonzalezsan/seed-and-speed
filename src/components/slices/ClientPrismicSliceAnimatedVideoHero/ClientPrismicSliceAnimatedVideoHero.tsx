@@ -39,7 +39,6 @@ const _ClientPrismicSliceAnimatedVideoHero = (
   const ref = useRef<any>(null);
   const [translateValues, SetTranslateValues] = useState<any>();
   let screenCenter: { x: number; y: number } = { x: 0, y: 0 };
-  let interval: any;
 
   useInterval(
     () => {
