@@ -4,7 +4,14 @@ import { PrismicNextImage } from "@prismicio/next";
 import { mergeStyles } from "hyam-core/utils";
 import { styles as moduleStyles } from "./styles";
 import { twMerge } from "hyam-core/utils/tailwindMerge";
-import { H1, H2, H3, H4, H5, H6 } from "hyam-core/components";
+import {
+  MotionH1,
+  MotionH2,
+  MotionH3,
+  MotionH4,
+  MotionH5,
+  MotionH6,
+} from "hyam-core/components";
 
 export type HyamPrismicRichTextProps = {
   field: RichTextField;
@@ -36,22 +43,22 @@ export const HyamPrismicRichText = ({
           <p className={twMerge(styles.paragraph, styles.all)}>{children}</p>
         ),
         heading1: ({ children }) => (
-          <H1 className={twMerge(styles.heading1, styles.all)}>{children}</H1>
+          <MotionH1 className={twMerge(styles.heading1, styles.all)}>{children}</MotionH1>
         ),
         heading2: ({ children }) => (
-          <H2 className={twMerge(styles.heading2, styles.all)}>{children}</H2>
+          <MotionH2 className={twMerge(styles.heading2, styles.all)}>{children}</MotionH2>
         ),
         heading3: ({ children }) => (
-          <H3 className={twMerge(styles.heading3, styles.all)}>{children}</H3>
+          <MotionH3 className={twMerge(styles.heading3, styles.all)}>{children}</MotionH3>
         ),
         heading4: ({ children }) => (
-          <H4 className={twMerge(styles.heading4, styles.all)}>{children}</H4>
+          <MotionH4 className={twMerge(styles.heading4, styles.all)}>{children}</MotionH4>
         ),
         heading5: ({ children }) => (
-          <H5 className={twMerge(styles.heading5, styles.all)}>{children}</H5>
+          <MotionH5 className={twMerge(styles.heading5, styles.all)}>{children}</MotionH5>
         ),
         heading6: ({ children }) => (
-          <H6 className={twMerge(styles.heading6, styles.all)}>{children}</H6>
+          <MotionH6 className={twMerge(styles.heading6, styles.all)}>{children}</MotionH6>
         ),
         image: ({ node }) => (
           <PrismicNextImage className={twMerge(styles.image, styles.all)} field={node} />

@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 import { animationProps } from "./styles";
 
-export type AtomsProps = {
+export type HyamMotionProps = {
   className?: string;
   children?: React.ReactNode;
 };
@@ -11,7 +11,7 @@ type TagNames = "h1" | "h2" | "h3" | "h4" | "h5" | "h6" | "p" | "div";
 const make = (tagName: TagNames) => {
   const Motion = motion[tagName];
 
-  return (props: AtomsProps) => {
+  return (props: HyamMotionProps) => {
     return (
       <Motion className={props.className} {...animationProps[tagName]}>
         {props.children}
@@ -20,11 +20,11 @@ const make = (tagName: TagNames) => {
   };
 };
 
-export const H1 = make("h1");
-export const H2 = make("h2");
-export const H3 = make("h3");
-export const H4 = make("h4");
-export const H5 = make("h5");
-export const H6 = make("h6");
-export const P = make("p");
-export const Div = make("div");
+export const MotionH1 = make("h1");
+export const MotionH2 = make("h2");
+export const MotionH3 = make("h3");
+export const MotionH4 = make("h4");
+export const MotionH5 = make("h5");
+export const MotionH6 = make("h6");
+export const MotionP = make("p");
+export const MotionDiv = make("div");
