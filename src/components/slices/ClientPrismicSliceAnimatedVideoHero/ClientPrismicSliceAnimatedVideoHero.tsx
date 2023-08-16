@@ -81,10 +81,15 @@ const _ClientPrismicSliceAnimatedVideoHero = (
         screenCenter.x = debouncedWidth.width / 2;
         screenCenter.y = debouncedWidth.height / 2;
         let el = Array.from(ref.current.querySelectorAll("h1"));
+
+        const firstElementLeft = (el?.[0] as any)?.getBoundingClientRect().left;
+
         let elementsCenter = el.map((el: any) => {
           let elementPosition = el.getBoundingClientRect();
+          const elLeft = elementPosition.left - firstElementLeft;
+
           let elementCenter = {
-            x: screenCenter.x - (elementPosition.left + elementPosition.width / 2),
+            x: screenCenter.x - (elLeft + elementPosition.width / 2),
             y: screenCenter.y - (elementPosition.top + elementPosition.height / 2),
           };
           return elementCenter;
