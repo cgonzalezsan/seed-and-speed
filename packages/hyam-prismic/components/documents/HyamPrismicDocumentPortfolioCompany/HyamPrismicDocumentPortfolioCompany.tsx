@@ -36,19 +36,19 @@ const Hero = (props: HyamPrismicDocumentPortfolioCompanyProps) => {
   return (
     <div className={styles.hero_container}>
       <div className={styles.hero_image_container}>
-        <PrismicNextImage className={styles.hero_image} field={data.hero_image} />
+        <PrismicNextImage className={styles?.hero_image} field={data?.hero_image} />
       </div>
-      <div className={styles.hero_content_container}>
+      <div className={styles?.hero_content_container}>
         <PrismicNextImage
-          className={styles.hero_content_logo}
-          field={data.company_logo}
+          className={styles?.hero_content_logo}
+          field={data?.company_logo}
         />
-        <div className={styles.hero_content_founders}>
-          <p className={styles.hero_content_founders_label}>
+        <div className={styles?.hero_content_founders}>
+          <p className={styles?.hero_content_founders_label}>
             <FormattedMessage id="portfolio_company_founders" />
           </p>
           <HyamPrismicRichText
-            field={data.founders}
+            field={data?.founders}
             styles={{
               paragraph: styles.hero_content_founders_paragraph,
             }}
@@ -87,7 +87,7 @@ const MetadataItem = ({
           }}
         />
       )}
-      {link && <HyamPrismicButton field={link.field}>{link.label}</HyamPrismicButton>}
+      {link && <HyamPrismicButton field={link?.field}>{link?.label}</HyamPrismicButton>}
       {badges?.[0] && (
         <div className={styles.body_metadata_badges}>
           {_.map(badges, (badge, key) => (
@@ -108,9 +108,9 @@ const Body = (props: HyamPrismicDocumentPortfolioCompanyProps) => {
   return (
     <div className={styles.body_container}>
       <div className={styles.body_description_container}>
-        <h1 className={styles.body_title}>{data.company_name}</h1>
+        <h1 className={styles.body_title}>{data?.company_name}</h1>
         <HyamPrismicRichText
-          field={data.company_description}
+          field={data?.company_description}
           styles={{
             paragraph: styles.body_description_paragraph,
           }}
@@ -121,34 +121,34 @@ const Body = (props: HyamPrismicDocumentPortfolioCompanyProps) => {
           styles={styles}
           titleId="portfolio_company_website"
           link={{
-            field: data.website,
-            label: data.website_button_label || "MISSING DATA",
+            field: data?.website,
+            label: data?.website_button_label || "MISSING DATA",
           }}
         />
         <MetadataItem
           styles={styles}
           titleId="portfolio_company_year_founded"
-          badges={[data.year_founded]}
+          badges={[data?.year_founded]}
         />
         <MetadataItem
           styles={styles}
           titleId="portfolio_company_invested_in"
-          badges={[data.invested_in]}
+          badges={[data?.invested_in]}
         />
         <MetadataItem
           styles={styles}
           titleId="portfolio_company_phase"
-          badges={getPortfolioCompanyPhaseBadges(data.phase_tags)}
+          badges={getPortfolioCompanyPhaseBadges(data?.phase_tags)}
         />
         <MetadataItem
           styles={styles}
           titleId="portfolio_company_sector"
-          badges={getPortfolioCompanyIndustrySectorBadges(data.industry_sector_tags)}
+          badges={getPortfolioCompanyIndustrySectorBadges(data?.industry_sector_tags)}
         />
         <MetadataItem
           styles={styles}
           titleId="portfolio_company_co_investors"
-          richTextField={data.co_investor}
+          richTextField={data?.co_investor}
         />
       </div>
     </div>

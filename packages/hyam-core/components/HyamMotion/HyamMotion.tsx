@@ -6,7 +6,7 @@ export type HyamMotionProps = {
   children?: React.ReactNode;
 };
 
-type TagNames = "h1" | "h2" | "h3" | "h4" | "h5" | "h6" | "p" | "div";
+type TagNames = "h1" | "h2" | "h3" | "h4" | "h5" | "h6" | "p" | "ul" | "ol" | "div";
 
 const make = (tagName: TagNames) => {
   const Motion = motion[tagName];
@@ -30,4 +30,6 @@ export const MotionH4 = make("h4");
 export const MotionH5 = make("h5");
 export const MotionH6 = make("h6");
 export const MotionP = make("p");
+export const MotionUl = make("ul");
+export const MotionOl = make("ol");
 export const MotionDiv = make("div");

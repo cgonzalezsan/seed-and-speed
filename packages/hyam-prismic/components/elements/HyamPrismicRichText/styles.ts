@@ -12,5 +12,5 @@ export const styles = {
   image: "w-full",
   oList: "list-decimal list-inside",
   oListItem: "",
-  list: "list-disc list-inside",
+  list: "list-disc list-outside mx-6",
 };
