@@ -17,6 +17,7 @@ export type ClientPrismicSliceAnimatedVideoHeroProps = {
   styles?: Partial<ClientPrismicSliceAnimatedVideoHeroStyles>;
   stylesReplace?: Partial<ClientPrismicSliceAnimatedVideoHeroStyles>;
 };
+import Scroll from "packages/hyam-core/svg/scroll.svg";
 
 type PrimaryVimeos = {
   vimeo_data_desktop: ResponsiveVideos;
@@ -45,7 +46,7 @@ const _ClientPrismicSliceAnimatedVideoHero = (
 
   const [elements, setElements] = useState<any[]>();
 
-  const debouncedWidth = useDebounce(windowSize, 1000);
+  const debouncedWidth = useDebounce(windowSize, 200);
 
   let animationInterval = stop ? null : durationTime === 0 ? 100 : 3000;
 
@@ -74,11 +75,11 @@ const _ClientPrismicSliceAnimatedVideoHero = (
       elements?.forEach((el, index) => {
         if (currentIndex + 1 == index) {
           console.log("___ color", currentIndex);
-          el.classList.remove("text-hyam-black/20");
+          el.classList.remove("text-hyam-black/25");
           el.classList.add("text-hyam-black");
         } else {
           el.classList.remove("text-hyam-black");
-          el.classList.add("text-hyam-black/20");
+          el.classList.add("text-hyam-black/25");
         }
       });
     }
@@ -121,9 +122,9 @@ const _ClientPrismicSliceAnimatedVideoHero = (
   }, [stop]);
   let animation = undefined;
   if (translateValues != null && !stop) {
-    animation = { x: translateValues[currentIndex].x };
+    animation = { x: translateValues[currentIndex].x, opacity: 1 };
   }
-
+  //TODO: make a component and move style to css file
   return (
     <div className={styles.container}>
       <HyamPrismicVimeoVideo
@@ -144,7 +145,7 @@ const _ClientPrismicSliceAnimatedVideoHero = (
       >
         <motion.div
           className="flex w-screen  items-center gap-20 "
-          initial={translateValues && { x: translateValues[1].x }}
+          initial={{ opacity: 0.5 }}
           transition={{ duration: durationTime, ease: "easeInOut" }}
           animate={animation}
         >
@@ -154,8 +155,8 @@ const _ClientPrismicSliceAnimatedVideoHero = (
                 <h1
                   className={
                     index == 1
-                      ? "hyam-text-h1 h-full text-m-6xl text-hyam-black sm:text-6xl"
-                      : "hyam-text-h1 h-full text-m-6xl text-hyam-black/20 sm:text-6xl"
+                      ? "hyam-text-h1 h-full text-m-6xl text-hyam-black transition duration-1000 sm:text-6xl"
+                      : "hyam-text-h1 h-full text-m-6xl text-hyam-black/25 transition duration-1000 sm:text-6xl"
                   }
                 >
                   {keyword}
@@ -187,7 +188,7 @@ const _ClientPrismicSliceAnimatedVideoHero = (
           {keywords.map(({ keyword }) => {
             return (
               <>
-                <h1 className="hyam-text-h1 h-full text-m-6xl   text-hyam-black/20 sm:text-6xl">
+                <h1 className="hyam-text-h1 h-full text-m-6xl text-hyam-black/25 transition duration-1000 sm:text-6xl">
                   {keyword}
                 </h1>
 
@@ -223,12 +224,15 @@ const _ClientPrismicSliceAnimatedVideoHero = (
         field={primary.button_label_link}
         styles={{
           prismic_link_wrapper:
-            "absolute bottom-18 lg:bottom-36 mx-auto w-fit block left-0 right-0",
+            "absolute bottom-12 lg:bottom-36 mx-auto w-fit block left-0 right-0",
         }}
         variant={"Contained Secondary Button"}
       >
         {primary.button_label}
       </HyamPrismicButton>
+      <div className="absolute bottom-0 left-1/2 hidden w-fit -translate-x-1/2 animate-pulse rounded-t-2xl p-10 px-60 transition-all duration-1000 hover:translate-y-2 lg:block">
+        <Scroll className={"mx-auto"} />
+      </div>
     </div>
   );
 };
