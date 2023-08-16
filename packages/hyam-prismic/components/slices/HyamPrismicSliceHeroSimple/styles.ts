@@ -8,10 +8,10 @@ export const styles = {
     "hyam-slice-container hyam-cols",
   ),
   container_full: cn(
-    "hyam-slice-container hyam-layout-full-width  ml-0 -translate-x-1/2",
+    "hyam-slice-container hyam-layout-full-width hyam-layout-full-height ml-0 -translate-x-1/2",
   ),
   container_full_colored: cn(
-    "hyam-slice-container hyam-layout-full-width  ml-0 -translate-x-1/2",
+    "hyam-slice-container hyam-layout-full-width hyam-layout-full-height  ml-0 -translate-x-1/2",
   ),
 
   content_flex_left: cn(
