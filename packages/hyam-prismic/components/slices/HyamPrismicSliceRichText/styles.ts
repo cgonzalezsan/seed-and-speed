@@ -10,6 +10,8 @@ export const styles = {
   heading6: "mb-8",
   image: "my-8",
   oList: "mb-8",
+  list: "mb-8",
 };
 
-export type HyamPrismicSliceRichTextStyles = typeof styles;
+export type HyamPrismicSliceRichTextStyles =
+  typeof styles;

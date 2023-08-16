@@ -1,6 +1,5 @@
 import { RichTextSlice } from ".slicemachine/prismicio";
 import { styles as moduleStyles, HyamPrismicSliceRichTextStyles } from "./styles";
-import { mergeStyles } from "hyam-core/utils";
 import { HyamPrismicRichText } from "hyam-prismic/components";
 import { withConfigure } from "hyam-core/utils/withConfigure";
 
@@ -11,11 +10,7 @@ export type HyamPrismicSliceRichTextProps = {
 };
 
 export const _HyamPrismicSliceRichText = (props: HyamPrismicSliceRichTextProps) => {
-  const {
-    styles: propsStyles = {},
-    slice,
-    stylesReplace: propsStylesReplace = {},
-  } = props;
+  const { slice } = props;
   const styles = props.styles as HyamPrismicSliceRichTextStyles;
 
   return (

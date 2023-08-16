@@ -55,6 +55,8 @@ export const animationProps = {
   h4: animationPropText,
   h5: animationPropText,
   h6: animationPropText,
+  ol: animationPropText,
+  ul: animationPropText,
   p: animationPropText,
   div: animationPropDiv,
 };

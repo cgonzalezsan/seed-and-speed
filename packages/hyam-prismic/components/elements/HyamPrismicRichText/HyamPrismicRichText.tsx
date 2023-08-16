@@ -11,6 +11,9 @@ import {
   MotionH4,
   MotionH5,
   MotionH6,
+  MotionP,
+  MotionOl,
+  MotionUl,
 } from "hyam-core/components";
 
 export type HyamPrismicRichTextProps = {
@@ -40,7 +43,7 @@ export const HyamPrismicRichText = ({
       field={field}
       components={{
         paragraph: ({ children }) => (
-          <p className={twMerge(styles.paragraph, styles.all)}>{children}</p>
+          <MotionP className={twMerge(styles.paragraph, styles.all)}>{children}</MotionP>
         ),
         heading1: ({ children }) => (
           <MotionH1 className={twMerge(styles.heading1, styles.all)}>{children}</MotionH1>
@@ -75,13 +78,13 @@ export const HyamPrismicRichText = ({
           );
         },
         oList: ({ children }) => (
-          <ol className={twMerge(styles.oList, styles.all)}>{children}</ol>
+          <MotionOl className={twMerge(styles.oList, styles.all)}>{children}</MotionOl>
         ),
         oListItem: ({ children }) => (
           <li className={twMerge(styles.oListItem, styles.all)}>{children}</li>
         ),
         list: ({ children }) => (
-          <ol className={twMerge(styles.list, styles.all)}>{children}</ol>
+          <MotionUl className={twMerge(styles.list, styles.all)}>{children}</MotionUl>
         ),
         listItem: ({ children }) => (
           <li className={twMerge(styles.listItem, styles.all)}>{children}</li>
