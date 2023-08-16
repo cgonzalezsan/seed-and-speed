@@ -46,7 +46,7 @@ const _ClientPrismicSliceAnimatedVideoHero = (
 
   const [elements, setElements] = useState<any[]>();
 
-  const debouncedWidth = useDebounce(windowSize, 200);
+  const debouncedWidth = useDebounce(windowSize, 500);
 
   let animationInterval = stop ? null : durationTime === 0 ? 100 : 3000;
 
@@ -144,7 +144,7 @@ const _ClientPrismicSliceAnimatedVideoHero = (
         className="relative flex h-full w-screen -translate-y-14 flex-nowrap items-center "
       >
         <motion.div
-          className="flex w-screen  items-center gap-20 "
+          className="flex w-screen  items-center gap-8 lg:gap-20 "
           initial={{ opacity: 0.5 }}
           transition={{ duration: durationTime, ease: "easeInOut" }}
           animate={animation}
