@@ -106,11 +106,11 @@ const TeamCard = ({
   styles: HyamPrismicSliceTeamMemberOverviewStyles;
 }) => {
   return (
-    <HyamPrismicLink href={team_member.url}>
-      <div className={styles.image_container}>
+    <HyamPrismicLink href={team_member?.url}>
+      <div className={styles?.image_container}>
         <PrismicNextImage
-          className={styles.image}
-          field={member.profile_image}
+          className={styles?.image}
+          field={member?.profile_image}
         ></PrismicNextImage>
         <span className={styles.button}>
           <svg
@@ -140,9 +140,9 @@ const TeamCard = ({
       </div>
       <div>
         <h5 className={styles.name}>
-          {member.first_name} {member.last_name}
+          {member?.first_name} {member?.last_name}
         </h5>
-        <p className={styles.role}>{member.role}</p>
+        <p className={styles.role}>{member?.role}</p>
       </div>
     </HyamPrismicLink>
   );
