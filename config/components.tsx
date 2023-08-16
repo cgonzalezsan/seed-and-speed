@@ -440,9 +440,14 @@ export const componentsConfig: ComponentsConfig =
         content_flex_center: "pt-32",
         headline_full:
           "[&>span]:whitespace-nowrap [&>span]:decoration-hyam-primary-600 [&>span]:underline-offset-[10px] md:[&>span]:underline-offset-[15px]",
-        container_full:
-          "mt-4 pb-0 md:h-screen min-h-[75vh] flex items-center sm:m-0 pt-0 overflow-hidden",
-        content_full: "px-0 md:px-8",
+        container_full: cn(
+          "flex items-center overflow-hidden",
+          "pb-0 pt-0",
+          "md:hyam-layout-full-height min-h-[75vh]",
+          "mt-4 sm:m-0",
+        ),
+        content_full:
+          "px-0 md:px-8 -translate-y-[70px]",
         subheadline_full: cn(
           "mx-8 max-w-2xl text-left ",
           "mt-8 sm:mt-14 md:mt-32",
@@ -454,8 +459,13 @@ export const componentsConfig: ComponentsConfig =
           "max-w-2xl px-8 font-light lg:px-24",
           "mt-12 mb-6 sm:mt-14 md:mt-16 md:mb-6",
         ),
-        container_full_colored:
-          "bg-hyam-primary-600 mt-4 pb-0 h-screen flex items-center sm:m-0 pt-0 overflow-hidden",
+        container_full_colored: cn(
+          "overflow-hidden bg-hyam-primary-600",
+          "flex items-center",
+          "hyam-layout-full-height",
+          "pb-0 pt-0",
+          "mt-4 sm:m-0",
+        ),
       },
     },
     HyamPrismicSliceRichText: {
