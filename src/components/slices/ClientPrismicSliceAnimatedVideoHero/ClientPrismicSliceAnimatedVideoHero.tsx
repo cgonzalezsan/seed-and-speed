@@ -45,7 +45,6 @@ const _ClientPrismicSliceAnimatedVideoHero = (
   const debouncedWidth = useDebounce(windowSize, 1000);
 
   let animationInterval = stop ? null : durationTime === 0 ? 100 : 3000;
-  console.log("___ interval", animationInterval);
   useInterval(
     () => {
       timerFunction();
@@ -69,7 +68,6 @@ const _ClientPrismicSliceAnimatedVideoHero = (
   };
 
   useEffect(() => {
-    console.log("___ window comparison", windowSize.width, debouncedWidth.width);
     if (windowSize.width != debouncedWidth.width) {
       setStop(true);
     } else {
@@ -96,8 +94,6 @@ const _ClientPrismicSliceAnimatedVideoHero = (
         setTranslateValues(elementsCenter);
       }
     }
-    console.log("___ window", windowSize, debouncedWidth);
-    console.log("___ debounced", debouncedWidth);
   }, [stop]);
   let animation = undefined;
   if (translateValues != null && !stop) {

@@ -3,6 +3,16 @@ import { ComponentsConfig } from "hyam-prismic/types/componentsConfig";
 import Hamburger from "src/svg/hamburger-36px.svg";
 import HamburgerClose from "src/svg/hamburger-close-36px.svg";
 
+const slice_rich_text_children = cn(
+  "col-span-2 md:col-span-6 xl:col-span-6",
+  "col-start-1 md:col-start-1 xl:col-start-4",
+  "px-0",
+);
+const slice_rich_text_heading = cn(
+  slice_rich_text_children,
+  "h-fit",
+);
+
 export const componentsConfig: ComponentsConfig =
   {
     HyamPrismicPortfolioCompanyTags: {
@@ -452,16 +462,44 @@ export const componentsConfig: ComponentsConfig =
       styles: {
         container: "block",
         content_container: "hyam-cols w-full",
-        heading1:
-          "text-center h-fit mb-16 xl:col-start-3 xl:col-span-8 md:col-start-1 md:col-span-6 col-start-1 col-span-2",
-        heading2:
-          "text-center h-fit mb-16 xl:col-start-3 xl:col-span-8 md:col-start-1 md:col-span-6 col-start-1 col-span-2",
-        heading3:
-          "text-center h-fit mb-16 xl:col-start-3 xl:col-span-8 md:col-start-1 md:col-span-6 col-start-1 col-span-2",
-        heading4:
-          "text-center h-fit mb-16 xl:col-start-3 xl:col-span-8 md:col-start-1 md:col-span-6 col-start-1 col-span-2",
-        paragraph:
-          "px-0 md:px-0 hyam-text-h5 xl:col-start-4 xl:col-span-6 md:col-start-1 md:col-span-6 col-start-1 col-span-2",
+        heading1: cn(
+          slice_rich_text_heading,
+          "mt-16",
+          "mb-16",
+        ),
+        heading2: cn(
+          slice_rich_text_heading,
+          "mb-10",
+        ),
+        heading3: cn(
+          slice_rich_text_heading,
+          "mb-10",
+        ),
+        heading4: cn(
+          slice_rich_text_heading,
+          "mb-6",
+        ),
+        heading5: cn(
+          slice_rich_text_heading,
+          "font-medium",
+          "mb-4",
+        ),
+        heading6: cn(
+          slice_rich_text_heading,
+          "mb-4",
+        ),
+        paragraph: cn(
+          slice_rich_text_children,
+          "hyam-text-body font-light",
+        ),
+        oList: cn(
+          slice_rich_text_children,
+          "hyam-text-body font-light",
+        ),
+        list: cn(
+          slice_rich_text_children,
+          "hyam-text-body font-light",
+        ),
       },
     },
   };
