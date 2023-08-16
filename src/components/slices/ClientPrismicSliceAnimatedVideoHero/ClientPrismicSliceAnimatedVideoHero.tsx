@@ -42,9 +42,12 @@ const _ClientPrismicSliceAnimatedVideoHero = (
   const [translateValues, setTranslateValues] = useState<any>();
   let screenCenter: { x: number; y: number } = { x: 0, y: 0 };
 
+  const [elements, setElements] = useState<any[]>();
+
   const debouncedWidth = useDebounce(windowSize, 1000);
 
   let animationInterval = stop ? null : durationTime === 0 ? 100 : 3000;
+
   useInterval(
     () => {
       timerFunction();
@@ -54,18 +57,32 @@ const _ClientPrismicSliceAnimatedVideoHero = (
   );
 
   const timerFunction = () => {
-    setCurrentIndex((prevIndex) => {
-      let index = (prevIndex % (translateValues.length / 2 + 2)) + 1;
-      if (index <= 4) {
-        setDurationTime(1);
-        return index;
-      } else if (index == 5) {
-        setDurationTime(0);
-        return 1;
-      }
-      return 0;
-    });
+    if (translateValues != undefined) {
+      setCurrentIndex((prevIndex) => {
+        let index = (prevIndex % (translateValues.length / 2 + 2)) + 1;
+        if (index <= 4) {
+          setDurationTime(1);
+          return index;
+        } else if (index == 5) {
+          setDurationTime(0);
+          return 1;
+        }
+        return 0;
+      });
+    }
   };
+  useEffect(() => {
+    elements?.forEach((el, index) => {
+      if (currentIndex == index) {
+        console.log("___ color", currentIndex);
+        el.classList.remove("text-hyam-black/20");
+        el.classList.add("text-hyam-black");
+      } else {
+        el.classList.remove("text-hyam-black");
+        el.classList.add("text-hyam-black/20");
+      }
+    });
+  }, [currentIndex]);
 
   useEffect(() => {
     if (windowSize.width != debouncedWidth.width) {
@@ -81,10 +98,10 @@ const _ClientPrismicSliceAnimatedVideoHero = (
         screenCenter.x = debouncedWidth.width / 2;
         screenCenter.y = debouncedWidth.height / 2;
         let el = Array.from(ref.current.querySelectorAll("h1"));
-
+        setElements(el);
         const firstElementLeft = (el?.[0] as any)?.getBoundingClientRect().left;
 
-        let elementsCenter = el.map((el: any) => {
+        let elementsCenter = el?.map((el: any) => {
           let elementPosition = el.getBoundingClientRect();
           const elLeft = elementPosition.left - firstElementLeft;
 
@@ -96,6 +113,7 @@ const _ClientPrismicSliceAnimatedVideoHero = (
         });
         //  ref.current.style.transform = `translatex(${elementsCenter[1].x}px)`;
         animationRef.current = elementsCenter;
+        //console.log("___ elementsCenter", el);
         setTranslateValues(elementsCenter);
       }
     }
@@ -126,139 +144,69 @@ const _ClientPrismicSliceAnimatedVideoHero = (
         <motion.div
           className="flex w-screen  items-center gap-20 "
           initial={translateValues && { x: translateValues[1].x }}
-          transition={{ duration: durationTime, type: "tween" }}
+          transition={{ duration: durationTime, ease: "easeInOut" }}
           animate={animation}
         >
-          <h1 className="hyam-text-h1 h-full text-m-6xl  text-hyam-black sm:text-6xl ">
-            {keywords[0].keyword}
-          </h1>
+          {keywords.map(({ keyword }) => {
+            return (
+              <>
+                <h1 className="hyam-text-h1 h-full text-m-6xl   sm:text-6xl ">
+                  {keyword}
+                </h1>
 
-          <div className="h-full shrink-0">
-            <svg
-              className="w-full"
-              xmlns="http://www.w3.org/2000/svg"
-              width="80"
-              height="80"
-              viewBox="0 0 80 80"
-              fill="none"
-            >
-              <rect x="38" width="1" height="80" fill="#1B1E1C" />
-              <rect
-                x="80"
-                y="38"
-                width="1"
-                height="80"
-                transform="rotate(90 80 38)"
-                fill="#1B1E1C"
-              />
-            </svg>
-          </div>
+                <div className="w-12 shrink-0  pt-6  md:w-20 md:pt-14">
+                  <svg
+                    className="w-full"
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="80"
+                    height="80"
+                    viewBox="0 0 80 80"
+                    fill="none"
+                  >
+                    <rect x="38" width="1" height="80" fill="#1B1E1C" />
+                    <rect
+                      x="80"
+                      y="38"
+                      width="1"
+                      height="80"
+                      transform="rotate(90 80 38)"
+                      fill="#1B1E1C"
+                    />
+                  </svg>
+                </div>
+              </>
+            );
+          })}
+          {keywords.map(({ keyword }) => {
+            return (
+              <>
+                <h1 className="hyam-text-h1 h-full text-m-6xl   sm:text-6xl ">
+                  {keyword}
+                </h1>
 
-          <h1 className="hyam-text-h1  h-full text-m-6xl  text-hyam-black sm:text-6xl  ">
-            {keywords[1].keyword}
-          </h1>
-
-          <div className="h-full shrink-0">
-            <svg
-              className="w-full"
-              xmlns="http://www.w3.org/2000/svg"
-              width="80"
-              height="80"
-              viewBox="0 0 80 80"
-              fill="none"
-            >
-              <rect x="38" width="1" height="80" fill="#1B1E1C" />
-              <rect
-                x="80"
-                y="38"
-                width="1"
-                height="80"
-                transform="rotate(90 80 38)"
-                fill="#1B1E1C"
-              />
-            </svg>
-          </div>
-
-          <h1 className="hyam-text-h1 h-full text-m-6xl  text-hyam-black sm:text-6xl  ">
-            {keywords[2].keyword}
-          </h1>
-
-          <div className="h-full shrink-0">
-            <svg
-              className="w-full"
-              xmlns="http://www.w3.org/2000/svg"
-              width="80"
-              height="80"
-              viewBox="0 0 80 80"
-              fill="none"
-            >
-              <rect x="38" width="1" height="80" fill="#1B1E1C" />
-              <rect
-                x="80"
-                y="38"
-                width="1"
-                height="80"
-                transform="rotate(90 80 38)"
-                fill="#1B1E1C"
-              />
-            </svg>
-          </div>
-
-          {/* Second */}
-
-          <h1 className="hyam-text-h1 h-full text-m-6xl  text-hyam-black sm:text-6xl ">
-            {keywords[0].keyword}
-          </h1>
-
-          <div className="h-full shrink-0">
-            <svg
-              className="w-full"
-              xmlns="http://www.w3.org/2000/svg"
-              width="80"
-              height="80"
-              viewBox="0 0 80 80"
-              fill="none"
-            >
-              <rect x="38" width="1" height="80" fill="#1B1E1C" />
-              <rect
-                x="80"
-                y="38"
-                width="1"
-                height="80"
-                transform="rotate(90 80 38)"
-                fill="#1B1E1C"
-              />
-            </svg>
-          </div>
-
-          <h1 className="hyam-text-h1  h-full text-m-6xl  text-hyam-black sm:text-6xl  ">
-            {keywords[1].keyword}
-          </h1>
-
-          <div className="h-full shrink-0">
-            <svg
-              className="w-full"
-              xmlns="http://www.w3.org/2000/svg"
-              width="80"
-              height="80"
-              viewBox="0 0 80 80"
-              fill="none"
-            >
-              <rect x="38" width="1" height="80" fill="#1B1E1C" />
-              <rect
-                x="80"
-                y="38"
-                width="1"
-                height="80"
-                transform="rotate(90 80 38)"
-                fill="#1B1E1C"
-              />
-            </svg>
-          </div>
-
-          <h1 className="hyam-text-h1 h-full text-m-6xl  text-hyam-black sm:text-6xl  ">
-            {keywords[2].keyword}
-          </h1>
+                <div className="w-12 shrink-0  pt-6  md:w-20 md:pt-14">
+                  <svg
+                    className="w-full"
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="80"
+                    height="80"
+                    viewBox="0 0 80 80"
+                    fill="none"
+                  >
+                    <rect x="38" width="1" height="80" fill="#1B1E1C" />
+                    <rect
+                      x="80"
+                      y="38"
+                      width="1"
+                      height="80"
+                      transform="rotate(90 80 38)"
+                      fill="#1B1E1C"
+                    />
+                  </svg>
+                </div>
+              </>
+            );
+          })}
         </motion.div>
       </div>
       <button className="hyam-text-caption relative z-10 mx-auto block w-fit rounded-full  bg-hyam-black px-4 py-2 uppercase text-hyam-primary-600">
@@ -268,26 +216,6 @@ const _ClientPrismicSliceAnimatedVideoHero = (
   );
 };
 
-{
-  /* <svg
-            className="w-full"
-            xmlns="http://www.w3.org/2000/svg"
-            width="80"
-            height="80"
-            viewBox="0 0 80 80"
-            fill="none"
-          >
-            <rect x="38" width="1" height="80" fill="#1B1E1C" />
-            <rect
-              x="80"
-              y="38"
-              width="1"
-              height="80"
-              transform="rotate(90 80 38)"
-              fill="#1B1E1C"
-            />
-          </svg> */
-}
 export const ClientPrismicSliceAnimatedVideoHero = withConfigure<
   ClientPrismicSliceAnimatedVideoHeroProps,
   ClientPrismicSliceAnimatedVideoHeroStyles
