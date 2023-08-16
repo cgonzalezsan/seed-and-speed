@@ -11,16 +11,19 @@ import { PrismicNextImage, PrismicNextImageProps } from "@prismicio/next";
 export type HyamPrismicImageProps = PrismicNextImageProps & {
   styles?: Partial<HyamPrismicImageStyles>;
   stylesReplace?: Partial<HyamPrismicImageStyles>;
+  zoomFinal?: number;
 };
 
 const _HyamPrismicImage = (props: HyamPrismicImageProps) => {
   const ref = useRef(null);
   const styles = props.styles as HyamPrismicImageStyles;
+  const { zoomFinal = 1.05 } = props;
+
   const { scrollYProgress } = useScroll({
     target: ref,
     offset: ["start end", "end end"],
   });
-  const scale = useTransform(scrollYProgress, [0, 1], [1, 1.05]);
+  const scale = useTransform(scrollYProgress, [0, 1], [1, zoomFinal]);
 
   return (
     <motion.div

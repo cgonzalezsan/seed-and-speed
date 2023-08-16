@@ -76,10 +76,10 @@ export const _HyamPrismicSliceHeroBackgroundMedia = (
         <div className={styles.fullscreen_image_container}>
           <HyamPrismicImage
             fill
+            field={slice.primary.image}
             styles={{
               image: styles.image,
             }}
-            field={slice.primary.image}
             {...imageProps}
           />
           <div className={styles.fullscreen_image_overlay}></div>
