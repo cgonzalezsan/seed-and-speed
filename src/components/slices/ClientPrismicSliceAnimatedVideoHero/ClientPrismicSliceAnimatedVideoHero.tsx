@@ -5,7 +5,7 @@ import {
   // animationProps as moduleAnimationProps,
   ClientPrismicSliceAnimatedVideoHeroStyles,
 } from "./styles";
-import { HyamPrismicVimeoVideo } from "hyam-prismic/components";
+import { HyamPrismicButton, HyamPrismicVimeoVideo } from "hyam-prismic/components";
 import { ResponsiveVideos } from "hyam-prismic/scripts/vimeoTypes";
 import { motion } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
@@ -69,20 +69,31 @@ const _ClientPrismicSliceAnimatedVideoHero = (
         }
         return 0;
       });
+
+      elements?.forEach((el, index) => {
+        if (currentIndex + 1 == index) {
+          console.log("___ color", currentIndex);
+          el.classList.remove("text-hyam-black/20");
+          el.classList.add("text-hyam-black");
+        } else {
+          el.classList.remove("text-hyam-black");
+          el.classList.add("text-hyam-black/20");
+        }
+      });
     }
   };
-  useEffect(() => {
-    elements?.forEach((el, index) => {
-      if (currentIndex == index) {
-        console.log("___ color", currentIndex);
-        el.classList.remove("text-hyam-black/20");
-        el.classList.add("text-hyam-black");
-      } else {
-        el.classList.remove("text-hyam-black");
-        el.classList.add("text-hyam-black/20");
-      }
-    });
-  }, [currentIndex]);
+  // useEffect(() => {
+  //   elements?.forEach((el, index) => {
+  //     if (currentIndex == index) {
+  //       console.log("___ color", currentIndex);
+  //       el.classList.remove("text-hyam-black/20");
+  //       el.classList.add("text-hyam-black");
+  //     } else {
+  //       el.classList.remove("text-hyam-black");
+  //       el.classList.add("text-hyam-black/20");
+  //     }
+  //   });
+  // }, [currentIndex]);
 
   useEffect(() => {
     if (windowSize.width != debouncedWidth.width) {
@@ -150,7 +161,7 @@ const _ClientPrismicSliceAnimatedVideoHero = (
           {keywords.map(({ keyword }) => {
             return (
               <>
-                <h1 className="hyam-text-h1 h-full text-m-6xl   sm:text-6xl ">
+                <h1 className="hyam-text-h1 h-full text-m-6xl   text-hyam-black/20 sm:text-6xl">
                   {keyword}
                 </h1>
 
@@ -180,7 +191,7 @@ const _ClientPrismicSliceAnimatedVideoHero = (
           {keywords.map(({ keyword }) => {
             return (
               <>
-                <h1 className="hyam-text-h1 h-full text-m-6xl   sm:text-6xl ">
+                <h1 className="hyam-text-h1 h-full text-m-6xl   text-hyam-black/20 sm:text-6xl">
                   {keyword}
                 </h1>
 
@@ -209,9 +220,19 @@ const _ClientPrismicSliceAnimatedVideoHero = (
           })}
         </motion.div>
       </div>
-      <button className="hyam-text-caption relative z-10 mx-auto block w-fit rounded-full  bg-hyam-black px-4 py-2 uppercase text-hyam-primary-600">
-        Submit pitch deck +
-      </button>
+      {/* <button className="hyam-text-caption relative z-10 mx-auto block w-fit rounded-full  bg-hyam-black px-4 py-2 uppercase text-hyam-primary-600">
+         +
+      </button> */}
+      <HyamPrismicButton
+        field={primary.button_label_link}
+        styles={{
+          prismic_link_wrapper:
+            "absolute bottom-18 lg:bottom-36 mx-auto w-fit block left-0 right-0",
+        }}
+        variant={"Contained Secondary Button"}
+      >
+        {primary.button_label}
+      </HyamPrismicButton>
     </div>
   );
 };
