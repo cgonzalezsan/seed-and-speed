@@ -12,8 +12,6 @@ export const _HyamGridZigZag = (props: HyamGridZigZagProps) => {
   const styles = props.styles as HyamGridZigZagStyles;
   const { items } = props;
 
-  console.log("___ HyamGridZigZag", props);
-
   return (
     <div className={styles.container}>
       {/* Mobile */}

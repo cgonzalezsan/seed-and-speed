@@ -3,7 +3,7 @@ export const styles = {
     "hyam-slice-container pb-[4rem] xl:pb-[3rem]",
 
   image_container:
-    "relative mb-4 aspect-hyam-34",
+    "relative mb-4 aspect-hyam-34 group",
   image: "h-full w-full",
   name: "hyam-text-h5 mb-1",
   role: "hyam-text-body font-light",
