@@ -8,7 +8,6 @@ import { withConfigure } from "hyam-core/utils/withConfigure";
 import {
   HyamPrismicBadge,
   HyamPrismicButton,
-  HyamPrismicHeadlines,
   HyamPrismicPortfolioCompanyTags,
   HyamPrismicRichText,
 } from "hyam-prismic/components";
@@ -112,7 +111,7 @@ const RowPortfolioCompanyFeatured = ({
         return (
           <div key={itemKey} className={styles.content_container}>
             <div className={styles.image_container}>
-              <PrismicImage field={company.featured_image}></PrismicImage>
+              <PrismicImage field={company?.featured_image}></PrismicImage>
             </div>
             <div className={styles.text_container}>
               <h3 className={styles.headline}>{company?.company_name}</h3>
@@ -194,13 +193,13 @@ const CardCompany = ({
       <div className={styles.carousel_overlay}></div>
       <div className={styles.carousel_image_container}>
         <PrismicNextImage
-          field={company.featured_image}
+          field={company?.featured_image}
           className={styles.carousel_image}
         ></PrismicNextImage>
       </div>
       <div className={styles.carousel_badges_container}>
         <HyamPrismicBadge
-          label={company.invested_in}
+          label={company?.invested_in}
           styles={{
             container_primary: styles.carousel_badges,
             label_primary: styles.carousel_badges_text,

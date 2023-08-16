@@ -27,3 +27,5 @@ export * from "./HyamPrismicPortfolioCompanyTags";
 
 export * from "./HyamPrismicVimeoVideo";
 
+export * from "./HyamPrismicImage";
+

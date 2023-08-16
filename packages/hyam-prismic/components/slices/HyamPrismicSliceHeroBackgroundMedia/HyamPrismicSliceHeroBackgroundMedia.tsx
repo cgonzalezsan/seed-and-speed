@@ -1,6 +1,6 @@
 import cn from "classnames";
 import { HeroBackgroundMediaSlice } from ".slicemachine/prismicio";
-import { PrismicNextImage, PrismicNextImageProps } from "@prismicio/next";
+import { PrismicNextImageProps } from "@prismicio/next";
 import { HyamPrismicRichText, HyamPrismicButton } from "hyam-prismic/components";
 import {
   styles as moduleStyles,
@@ -8,6 +8,7 @@ import {
   HyamPrismicSliceHeroBackgroundMediaStyles,
 } from "./styles";
 import { withConfigure } from "hyam-core/utils/withConfigure";
+import { HyamPrismicImage } from "hyam-prismic/components";
 
 export type HyamPrismicSliceHeroBackgroundMediaProps = {
   slice: HeroBackgroundMediaSlice;
@@ -73,10 +74,12 @@ export const _HyamPrismicSliceHeroBackgroundMedia = (
       </div>
       {variation === "fullscreen_image_background" ? (
         <div className={styles.fullscreen_image_container}>
-          <PrismicNextImage
+          <HyamPrismicImage
             fill
-            className={styles.image}
             field={slice.primary.image}
+            styles={{
+              image: styles.image,
+            }}
             {...imageProps}
           />
           <div className={styles.fullscreen_image_overlay}></div>

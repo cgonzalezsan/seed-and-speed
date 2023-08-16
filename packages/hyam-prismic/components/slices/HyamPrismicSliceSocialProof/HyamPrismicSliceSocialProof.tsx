@@ -13,6 +13,7 @@ import {
 } from "hyam-prismic/components";
 import { twMerge } from "hyam-core/utils/tailwindMerge";
 import { withConfigure } from "hyam-core/utils/withConfigure";
+import { MotionDiv, MotionH2, MotionH5, MotionP } from "hyam-core/components";
 
 export type HyamPrismicSliceSocialProofProps = {
   slice: SocialProofSlice;
@@ -60,7 +61,7 @@ const _HyamPrismicSliceSocialProof = (props: HyamPrismicSliceSocialProofProps) =
       <div className={styles.content_grid}>
         {_.map(items, (item) => {
           return (
-            <div className={styles_item_container}>
+            <MotionDiv className={styles_item_container}>
               <div className={styles.item_icon}>
                 <PrismicNextImage
                   width={constants.icon_width}
@@ -68,10 +69,10 @@ const _HyamPrismicSliceSocialProof = (props: HyamPrismicSliceSocialProofProps) =
                   field={item.icon}
                 />
               </div>
-              <h2 className={styles_item_headline}>{item.headline}</h2>
-              <h5 className={styles_item_subheadline}>{item.subheadline}</h5>
-              <div className={styles.item_description}>{item.description}</div>
-            </div>
+              <MotionH2 className={styles_item_headline}>{item.headline}</MotionH2>
+              <MotionH5 className={styles_item_subheadline}>{item.subheadline}</MotionH5>
+              <MotionP className={styles.item_description}>{item.description}</MotionP>
+            </MotionDiv>
           );
         })}
       </div>
