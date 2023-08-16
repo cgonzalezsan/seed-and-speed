@@ -7,8 +7,8 @@ import {
 } from "./styles";
 import { PrismicNextImage } from "@prismicio/next";
 import { HyamPrismicLink } from "hyam-prismic/components/elements";
-import { MotionValue, motion, useScroll, useSpring, useTransform } from "framer-motion";
-import { RefObject, use, useEffect, useRef, useState } from "react";
+import { motion, useScroll, useSpring, useTransform } from "framer-motion";
+import { RefObject, useRef } from "react";
 
 export type HyamPrismicSliceTeamMemberOverviewProps = {
   slice: TeamMemberOverviewSlice;
@@ -16,20 +16,27 @@ export type HyamPrismicSliceTeamMemberOverviewProps = {
   stylesReplace?: Partial<HyamPrismicSliceTeamMemberOverviewStyles>;
 };
 
-function animationSettings(ref: RefObject<HTMLElement>, offsets: any) {
-  const { scrollYProgress }: any = useScroll({
-    target: ref,
-    offset: ["start center", "80% center"],
-  });
+function animationSettings(ref: RefObject<HTMLElement>) {
+  //Easing
+  // const easingCustom = { stiffness: 15, mass: 1, damping: 10 };
+  // const easingCustom2 = { stiffness: 20, mass: 2, damping: 10 };
+
+  const { scrollYProgress } = useScroll({ target: ref });
+
+  //Smooth the Easing
+  // const smoothEasing = useSpring(scrollYProgress, easingCustom);
+  // const smoothEasing2 = useSpring(scrollYProgress, easingCustom2);
+  const smoothEasing = scrollYProgress;
+  const smoothEasing2 = scrollYProgress;
 
   //Desktop Animation
-  const yFirstCol = useTransform(scrollYProgress, [0, 1], offsets[0]);
-  const ySecondCol = useTransform(scrollYProgress, [0, 1], offsets[1]);
-  const yThirdCol = useTransform(scrollYProgress, [0, 1], offsets[2]);
+  const yFirstCol = useTransform(smoothEasing, [0, 1], ["70px", "0px"]);
+  const ySecondCol = useTransform(smoothEasing, [0, 1], ["200px", "0px"]);
+  const yThirdCol = useTransform(smoothEasing2, [0, 1], ["70px", "0px"]);
 
   //Mobile Animation
-  const yMobileFirstCol = useTransform(scrollYProgress, [0, 1], ["-30px", "0px"]);
-  const yMobileSecondCol = useTransform(scrollYProgress, [0, 1], ["80px", "0px"]);
+  const yMobileFirstCol = useTransform(smoothEasing2, [0, 1], ["-30px", "0px"]);
+  const yMobileSecondCol = useTransform(smoothEasing2, [0, 1], ["80px", "0px"]);
 
   // [[Desktop animation],[Mobile animation]]
   return [
@@ -37,29 +44,6 @@ function animationSettings(ref: RefObject<HTMLElement>, offsets: any) {
     [yMobileFirstCol, yMobileSecondCol],
   ];
 }
-
-const calculateOffset = (cols: any, scenario: any, hCard: number) => {
-  switch (scenario) {
-    case 1:
-      return [
-        ["0px", "0px"],
-        ["200px", "0px"],
-        ["0px", "0px"],
-      ];
-    case 2:
-      return [
-        ["0px", `-${hCard}px`],
-        ["200px", "0px"],
-        ["0px", `-${hCard}px`],
-      ];
-    case 3:
-      return [
-        ["0px", "0px"],
-        ["200px", "0px"],
-        ["0px", `-${hCard}px`],
-      ];
-  }
-};
 
 const _HyamPrismicSliceTeamMemberOverview = (
   props: HyamPrismicSliceTeamMemberOverviewProps,
@@ -71,75 +55,14 @@ const _HyamPrismicSliceTeamMemberOverview = (
     slice?.primary?.sorting as any
   )?.data?.team_members;
 
-  const ref = useRef<any>(null);
-  const refSecondCol = useRef<any>();
-  let firstColumnDesktop: TeamMemberDocument[] = [];
-  let secondColumnDesktop: TeamMemberDocument[] = [];
-  let thirdColumnDesktop: TeamMemberDocument[] = [];
-  const [hCard, setHcard] = useState(700);
-  team_members.forEach(({ team_member }, index) => {
-    switch (index % 3) {
-      case 0:
-        firstColumnDesktop.push(team_member);
-        break;
-      case 1:
-        secondColumnDesktop.push(team_member);
-        break;
-      case 2:
-        thirdColumnDesktop.push(team_member);
-        break;
-    }
-  });
+  const ref = useRef(null);
+  const [animationsDesktop, animationsMobile] = animationSettings(ref);
 
-  useEffect(() => {
-    let h = refSecondCol.current.clientHeight;
-    setHcard(h / secondColumnDesktop.length);
-    console.log("___ h", hCard);
-    console.log("___ hCard", hCard);
-    if (window.innerWidth >= 1280) {
-      ref.current.style.height = `${h}px`;
-    }
-  }, []);
-
-  let scenario = 3;
-  let tmp;
-  console.log(
-    "___ test",
-    firstColumnDesktop.length,
-    secondColumnDesktop.length,
-    thirdColumnDesktop.length,
-  );
-  //same amount of items
-  if (
-    firstColumnDesktop.length == secondColumnDesktop.length &&
-    firstColumnDesktop.length == thirdColumnDesktop.length
-  ) {
-    scenario = 1;
-    //the last col is empty
-  } else if (firstColumnDesktop.length == secondColumnDesktop.length) {
-    scenario = 2;
-    tmp = secondColumnDesktop;
-    secondColumnDesktop = thirdColumnDesktop;
-    thirdColumnDesktop = tmp;
-  } else {
-    tmp = thirdColumnDesktop;
-    thirdColumnDesktop = firstColumnDesktop;
-    firstColumnDesktop = tmp;
-  }
-  console.log("___ scenario", scenario);
-  let offsets = calculateOffset(
-    [firstColumnDesktop, secondColumnDesktop, thirdColumnDesktop],
-    scenario,
-    hCard,
-  );
-
-  const [animationsDesktop, animationsMobile] = animationSettings(ref, offsets);
-  console.log("___ test", firstColumnDesktop);
   //It wasn't possible to have just one component and have differents animations
   //by changing the style prop on the motion.div
   return (
     <div className={styles.container}>
-      <div ref={ref} className={styles.container_ref}>
+      <div ref={ref}>
         {/* Mobile */}
         <div className={styles.grid_container_mobile}>
           {team_members.map(({ team_member }, index) => {
@@ -156,50 +79,17 @@ const _HyamPrismicSliceTeamMemberOverview = (
         </div>
         {/* Desktop */}
         <div className={styles.grid_container_desktop}>
-          <motion.div
-            className={styles.content_container_desktop}
-            layout
-            style={{ translateY: animationsDesktop[0] }}
-          >
-            {firstColumnDesktop.map((team_member) => {
-              return (
-                <TeamCard
-                  team_member={team_member}
-                  member={team_member.data}
-                  styles={styles}
-                />
-              );
-            })}
-          </motion.div>
-          <motion.div
-            ref={refSecondCol}
-            className={styles.content_container_desktop}
-            style={{ translateY: animationsDesktop[1] }}
-          >
-            {secondColumnDesktop.map((team_member) => {
-              return (
-                <TeamCard
-                  team_member={team_member}
-                  member={team_member.data}
-                  styles={styles}
-                />
-              );
-            })}
-          </motion.div>
-          <motion.div
-            className={styles.content_container_desktop}
-            style={{ translateY: animationsDesktop[2] }}
-          >
-            {thirdColumnDesktop.map((team_member) => {
-              return (
-                <TeamCard
-                  team_member={team_member}
-                  member={team_member.data}
-                  styles={styles}
-                />
-              );
-            })}
-          </motion.div>
+          {team_members.map(({ team_member }, index) => {
+            const { data: member } = team_member;
+            return (
+              <motion.div
+                className={styles.content_container}
+                style={{ translateY: animationsDesktop[index % 3] }}
+              >
+                <TeamCard team_member={team_member} member={member} styles={styles} />
+              </motion.div>
+            );
+          })}
         </div>
       </div>
     </div>
