@@ -10,6 +10,7 @@ import { ResponsiveVideos } from "hyam-prismic/scripts/vimeoTypes";
 import { motion } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 import { useDebounce, useInterval, useWindowSize } from "usehooks-ts";
+import cn from "classnames";
 
 export type ClientPrismicSliceAnimatedVideoHeroProps = {
   slice: AnimatedVideoHeroSlice;
@@ -82,18 +83,6 @@ const _ClientPrismicSliceAnimatedVideoHero = (
       });
     }
   };
-  // useEffect(() => {
-  //   elements?.forEach((el, index) => {
-  //     if (currentIndex == index) {
-  //       console.log("___ color", currentIndex);
-  //       el.classList.remove("text-hyam-black/20");
-  //       el.classList.add("text-hyam-black");
-  //     } else {
-  //       el.classList.remove("text-hyam-black");
-  //       el.classList.add("text-hyam-black/20");
-  //     }
-  //   });
-  // }, [currentIndex]);
 
   useEffect(() => {
     if (windowSize.width != debouncedWidth.width) {
@@ -103,6 +92,7 @@ const _ClientPrismicSliceAnimatedVideoHero = (
     }
   }, [windowSize, debouncedWidth]);
 
+  //TODO: improve code legibility
   useEffect(() => {
     if (!stop) {
       if (ref.current != null) {
@@ -158,10 +148,16 @@ const _ClientPrismicSliceAnimatedVideoHero = (
           transition={{ duration: durationTime, ease: "easeInOut" }}
           animate={animation}
         >
-          {keywords.map(({ keyword }) => {
+          {keywords.map(({ keyword }, index) => {
             return (
               <>
-                <h1 className="hyam-text-h1 h-full text-m-6xl   text-hyam-black/20 sm:text-6xl">
+                <h1
+                  className={
+                    index == 1
+                      ? "hyam-text-h1 h-full text-m-6xl text-hyam-black sm:text-6xl"
+                      : "hyam-text-h1 h-full text-m-6xl text-hyam-black/20 sm:text-6xl"
+                  }
+                >
                   {keyword}
                 </h1>
 
