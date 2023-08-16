@@ -2,11 +2,6 @@ export const styles = {
   container:
     "hyam-slice-container pb-[4rem] xl:pb-[3rem]",
 
-  grid_container_desktop:
-    "hyam-cols hidden xl:grid",
-  content_container:
-    "group col-span-1 mb-6 md:col-span-3 md:mb-20 xl:col-span-4",
-  grid_container_mobile: "hyam-cols xl:hidden",
   image_container:
     "relative mb-4 aspect-hyam-34",
   image: "h-full w-full",

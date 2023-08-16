@@ -2,48 +2,17 @@ import { TeamMemberOverviewSlice, TeamMemberDocument } from ".slicemachine/prism
 import { withConfigure } from "hyam-core/utils/withConfigure";
 import {
   styles as moduleStyles,
-  // animationProps as moduleAnimationProps,
   HyamPrismicSliceTeamMemberOverviewStyles,
 } from "./styles";
 import { PrismicNextImage } from "@prismicio/next";
-import { HyamPrismicLink } from "hyam-prismic/components/elements";
-import { motion, useScroll, useSpring, useTransform } from "framer-motion";
-import { RefObject, useRef } from "react";
+import { HyamPrismicLink } from "hyam-prismic/components";
+import { HyamGridZigZag } from "hyam-core/components";
 
 export type HyamPrismicSliceTeamMemberOverviewProps = {
   slice: TeamMemberOverviewSlice;
   styles?: Partial<HyamPrismicSliceTeamMemberOverviewStyles>;
   stylesReplace?: Partial<HyamPrismicSliceTeamMemberOverviewStyles>;
 };
-
-function animationSettings(ref: RefObject<HTMLElement>) {
-  //Easing
-  // const easingCustom = { stiffness: 15, mass: 1, damping: 10 };
-  // const easingCustom2 = { stiffness: 20, mass: 2, damping: 10 };
-
-  const { scrollYProgress } = useScroll({ target: ref });
-
-  //Smooth the Easing
-  // const smoothEasing = useSpring(scrollYProgress, easingCustom);
-  // const smoothEasing2 = useSpring(scrollYProgress, easingCustom2);
-  const smoothEasing = scrollYProgress;
-  const smoothEasing2 = scrollYProgress;
-
-  //Desktop Animation
-  const yFirstCol = useTransform(smoothEasing, [0, 1], ["70px", "0px"]);
-  const ySecondCol = useTransform(smoothEasing, [0, 1], ["200px", "0px"]);
-  const yThirdCol = useTransform(smoothEasing2, [0, 1], ["70px", "0px"]);
-
-  //Mobile Animation
-  const yMobileFirstCol = useTransform(smoothEasing2, [0, 1], ["-30px", "0px"]);
-  const yMobileSecondCol = useTransform(smoothEasing2, [0, 1], ["80px", "0px"]);
-
-  // [[Desktop animation],[Mobile animation]]
-  return [
-    [yFirstCol, ySecondCol, yThirdCol],
-    [yMobileFirstCol, yMobileSecondCol],
-  ];
-}
 
 const _HyamPrismicSliceTeamMemberOverview = (
   props: HyamPrismicSliceTeamMemberOverviewProps,
@@ -55,43 +24,13 @@ const _HyamPrismicSliceTeamMemberOverview = (
     slice?.primary?.sorting as any
   )?.data?.team_members;
 
-  const ref = useRef(null);
-  const [animationsDesktop, animationsMobile] = animationSettings(ref);
-
-  //It wasn't possible to have just one component and have differents animations
-  //by changing the style prop on the motion.div
   return (
     <div className={styles.container}>
-      <div ref={ref}>
-        {/* Mobile */}
-        <div className={styles.grid_container_mobile}>
-          {team_members.map(({ team_member }, index) => {
-            const { data: member } = team_member;
-            return (
-              <motion.div
-                className={styles.content_container}
-                style={{ translateY: animationsMobile[index % 2] }}
-              >
-                <TeamCard team_member={team_member} member={member} styles={styles} />
-              </motion.div>
-            );
-          })}
-        </div>
-        {/* Desktop */}
-        <div className={styles.grid_container_desktop}>
-          {team_members.map(({ team_member }, index) => {
-            const { data: member } = team_member;
-            return (
-              <motion.div
-                className={styles.content_container}
-                style={{ translateY: animationsDesktop[index % 3] }}
-              >
-                <TeamCard team_member={team_member} member={member} styles={styles} />
-              </motion.div>
-            );
-          })}
-        </div>
-      </div>
+      <HyamGridZigZag
+        items={team_members.map(({ team_member }) => (
+          <TeamCard team_member={team_member} member={team_member.data} styles={styles} />
+        ))}
+      />
     </div>
   );
 };
@@ -155,5 +94,4 @@ export const HyamPrismicSliceTeamMemberOverview = withConfigure<
   componentName: "HyamPrismicSliceTeamMemberOverview",
   Component: _HyamPrismicSliceTeamMemberOverview,
   moduleStyles,
-  // moduleAnimationProps,
 });
