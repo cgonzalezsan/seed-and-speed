@@ -446,8 +446,9 @@ export const componentsConfig: ComponentsConfig =
           "md:hyam-layout-full-height min-h-[75vh]",
           "mt-4 sm:m-0",
         ),
+        //Translating by the heigth of the Navbar so the text is centered
         content_full:
-          "px-0 md:px-8 -translate-y-[70px]",
+          "px-0 md:px-8 -translate-y-[52px] xl:-translate-y-[80px] ",
         subheadline_full: cn(
           "mx-8 max-w-2xl text-left ",
           "mt-8 sm:mt-14 md:mt-32",

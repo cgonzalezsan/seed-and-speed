@@ -2,15 +2,16 @@ import cn from "classnames";
 
 export const styles = {
   container:
-    "pt-hyam-navbar-h-sm xl:pt-hyam-navbar-h-xl xl:hyam-cols",
+    "hyam-slice-container pt-hyam-navbar-h-sm xl:pt-hyam-navbar-h-xl xl:hyam-cols",
   image_container: cn(
     "aspect-hyam-34",
+    "xl:pt-10",
     "mb-10 xl:mb-24",
     "xl:col-span-5 xl:w-full",
     "hyam-layout-full-width xl:left-0 xl:ml-0 xl:-translate-x-0",
   ),
   text_container:
-    "xl:col-span-5 xl:col-start-7",
+    "xl:col-span-5 xl:col-start-7 xl:pt-10",
   headline: "hyam-text-h1 mb-10 xl:mb-4",
   subheadline: "hyam-text-h5 mb-12 xl:mb-19",
   quote_container: "mb-16",
