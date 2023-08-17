@@ -74,7 +74,7 @@ const _ClientPrismicSliceAnimatedVideoHero = (
 
       elements?.forEach((el, index) => {
         if (currentIndex + 1 == index) {
-          console.log("___ color", currentIndex);
+          //console.log("___ color", currentIndex);
           el.classList.remove("text-hyam-black/25");
           el.classList.add("text-hyam-black");
         } else {
