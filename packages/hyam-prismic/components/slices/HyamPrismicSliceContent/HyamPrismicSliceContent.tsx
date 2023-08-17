@@ -152,6 +152,7 @@ const ContentVideoBackground = (props: ContentVideoBackgroundProps) => {
           muted: true,
           autoPlay: true,
           loop: true,
+          playsInline: true,
         }}
         videoMobile={primaryVimeos?.vimeo_data_mobile}
         videoDesktop={primaryVimeos?.vimeo_data_desktop}
