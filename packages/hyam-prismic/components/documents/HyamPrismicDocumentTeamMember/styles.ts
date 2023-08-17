@@ -2,9 +2,9 @@ import cn from "classnames";
 
 export const styles = {
   container:
-    "hyam-slice-container pt-hyam-navbar-h-sm xl:pt-hyam-navbar-h-xl xl:hyam-cols",
+    "  xl:pt-hyam-navbar-h-xl xl:hyam-cols",
   image_container: cn(
-    "aspect-hyam-34",
+    "aspect-hyam-34 -translate-y-1",
     "xl:pt-10",
     "mb-10 xl:mb-24",
     "xl:col-span-5 xl:w-full",
