@@ -57,14 +57,17 @@ export const componentsConfig: ComponentsConfig =
           "last:hidden xl:last:block",
           "xl:hyam-w-cols-2",
         ),
-
         copyright_information:
           "font-light xl:order-first xl:col-span-11",
       },
     },
     HyamPrismicSliceFooterLinkColumn: {
       styles: {
-        item_link: "text-hyam-black",
+        item_link: cn(
+          "w-fit text-hyam-black transition-all duration-200",
+          " decoration-transparent hover:decoration-hyam-primary-600",
+          "underline underline-offset-4",
+        ),
       },
     },
     HyamPrismicSliceFaqs: {
