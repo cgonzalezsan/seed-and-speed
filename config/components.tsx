@@ -329,8 +329,12 @@ export const componentsConfig: ComponentsConfig =
         ),
         fullscreen_image_overlay:
           "bg-gradient-to-t from-hyam-black bottom-0 top-auto h-1/2",
+        fullscreen_image_container:
+          "[&_img]:!relative",
       },
-      imageProps: { fill: false },
+      imageProps: {
+        fill: false,
+      },
     },
 
     HyamPrismicSliceLogoSlider: {
