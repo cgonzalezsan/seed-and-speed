@@ -135,6 +135,7 @@ const _ClientPrismicSliceAnimatedVideoHero = (
           muted: true,
           autoPlay: true,
           loop: true,
+          playsInline: true,
         }}
         videoDesktop={primaryVimeos?.vimeo_data_desktop}
         videoMobile={primaryVimeos?.vimeo_data_mobile}
