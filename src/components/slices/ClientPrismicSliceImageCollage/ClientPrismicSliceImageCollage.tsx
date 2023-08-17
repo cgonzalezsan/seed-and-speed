@@ -23,19 +23,19 @@ const _ClientPrismicSliceImageCollage = (props: ClientPrismicSliceImageCollagePr
     target: ref,
     offset: ["start end", "end start"],
   });
-  const physics = { stiffness: 20, mass: 1, damping: 10 };
+  const physics = { stiffness: 10, mass: 1, damping: 10 };
 
   let spring1 = useSpring(scrollYProgress, physics);
   let y1 = useTransform(spring1, [0, 1], ["300px", "-300px"]);
 
   let spring2 = useSpring(scrollYProgress, physics);
-  let y2 = useTransform(spring2, [0, 1], ["600px", "-600px"]);
+  let y2 = useTransform(spring2, [0, 1], ["400px", "-300px"]);
 
   let spring3 = useSpring(scrollYProgress, physics);
   let y3 = useTransform(spring3, [0, 1], ["300px", "-300px"]);
 
   let spring4 = useSpring(scrollYProgress, physics);
-  let y4 = useTransform(spring4, [0, 1], ["600px", "-600px"]);
+  let y4 = useTransform(spring4, [0, 1], ["400px", "-400px"]);
 
   let spring5 = useSpring(scrollYProgress, physics);
   let y5 = useTransform(spring5, [0, 1], ["200px", "-100px"]);
