@@ -29,7 +29,7 @@ const useVimeoVideo = (
 
   if (typeof window === "undefined" || breakpoint === "ssg") return "ssg";
 
-  const xs = mobile?.["540p"] || desktop?.["540p"];
+  const xs = mobile?.["720p"] || desktop?.["720p"];
   const sm = mobile?.["720p"] || desktop?.["720p"] || xs;
   const md = mobile?.["1080p"] || desktop?.["1080p"] || sm;
   const lg = desktop?.["1080p"];
