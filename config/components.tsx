@@ -480,17 +480,17 @@ export const componentsConfig: ComponentsConfig =
         heading1: cn(
           slice_rich_text_heading,
           "mx-auto",
-          "mt-8 xl:mt-16",
-          "mb-6 xl:mb-16",
+          "mt-8 lg:mt-16",
+          "mb-6 lg:mb-16",
         ),
         heading2: cn(
           slice_rich_text_heading,
           "mx-auto",
-          "mb-16",
+          "mb-6 lg:mb-16 ",
         ),
         heading3: cn(
           slice_rich_text_heading,
-          "mx-auto mb-6 pt-8 xl:mb-16 xl:pt-20",
+          "mx-auto mb-6 pt-8 lg:mb-16 lg:pt-20",
         ),
         heading4: cn(
           slice_rich_text_heading,
