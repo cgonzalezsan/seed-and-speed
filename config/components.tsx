@@ -485,7 +485,8 @@ export const componentsConfig: ComponentsConfig =
         ),
         heading2: cn(
           slice_rich_text_heading,
-          "mb-10",
+          "mx-auto",
+          "mb-16",
         ),
         heading3: cn(
           slice_rich_text_heading,
