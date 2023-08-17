@@ -479,8 +479,9 @@ export const componentsConfig: ComponentsConfig =
         content_container: "hyam-cols w-full",
         heading1: cn(
           slice_rich_text_heading,
-          "mt-16",
-          "mb-16",
+          "mx-auto",
+          "mt-8 xl:mt-16",
+          "mb-6 xl:mb-16",
         ),
         heading2: cn(
           slice_rich_text_heading,
@@ -488,7 +489,7 @@ export const componentsConfig: ComponentsConfig =
         ),
         heading3: cn(
           slice_rich_text_heading,
-          "mb-10",
+          "mx-auto mb-6 pt-8 xl:mb-16 xl:pt-20",
         ),
         heading4: cn(
           slice_rich_text_heading,
@@ -505,7 +506,7 @@ export const componentsConfig: ComponentsConfig =
         ),
         paragraph: cn(
           slice_rich_text_children,
-          "hyam-text-body font-light",
+          "hyam-text-body mb-5 font-light text-hyam-black",
         ),
         oList: cn(
           slice_rich_text_children,
