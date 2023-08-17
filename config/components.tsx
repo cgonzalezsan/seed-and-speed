@@ -441,7 +441,7 @@ export const componentsConfig: ComponentsConfig =
       styles: {
         headline:
           "[&>span]:whitespace-nowrap [&>span]:decoration-hyam-primary-600 [&>span]:underline-offset-[10px] md:[&>span]:underline-offset-[15px]",
-        content_flex_center: "pt-32",
+        content_flex_center: "pt-8 xl:pt-20",
         headline_full:
           "[&>span]:whitespace-nowrap [&>span]:decoration-hyam-primary-600 [&>span]:underline-offset-[10px] md:[&>span]:underline-offset-[15px]",
         container_full: cn(

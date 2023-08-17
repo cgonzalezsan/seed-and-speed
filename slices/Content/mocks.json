@@ -207,7 +207,7 @@
       },
       "button_style": {
         "__TYPE__": "FieldContent",
-        "value": "Outline Button",
+        "value": "Contained Secondary Button",
         "type": "Select"
       },
       "vimeo_id_desktop": {

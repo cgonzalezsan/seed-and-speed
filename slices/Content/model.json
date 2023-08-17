@@ -213,7 +213,8 @@
             "options": [
               "Contained Button",
               "Outline Button",
-              "Text Button"
+              "Text Button",
+              "Contained Secondary Button"
             ]
           }
         },
