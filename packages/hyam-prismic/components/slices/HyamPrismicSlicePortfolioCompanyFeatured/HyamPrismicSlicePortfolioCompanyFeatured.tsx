@@ -137,7 +137,7 @@ const RowPortfolioCompanyFeatured = ({
                 />
               </MotionDiv>
               <MotionDiv className={styles.button_container}>
-                <HyamPrismicButton>More</HyamPrismicButton>
+                <HyamPrismicButton href={portfolio_company.url}>More</HyamPrismicButton>
               </MotionDiv>
             </div>
           </MotionDiv>
@@ -169,7 +169,9 @@ const CarouselPortfolioCompanyFeatured = ({
         />
       </div>
       <div className={styles.carousel_cta_desktop}>
-        <HyamPrismicButton>{slice?.primary.button_label}</HyamPrismicButton>
+        <HyamPrismicButton field={slice?.primary.button_link}>
+          {slice?.primary.button_label}
+        </HyamPrismicButton>
       </div>
       {/* Carousel */}
       <div className={styles.carousel_container}>
@@ -180,7 +182,9 @@ const CarouselPortfolioCompanyFeatured = ({
         </Carousel>
       </div>
       <div className={styles.carousel_cta_mobile}>
-        <HyamPrismicButton>{slice?.primary.button_label}</HyamPrismicButton>
+        <HyamPrismicButton field={slice?.primary.button_link}>
+          {slice?.primary.button_label}
+        </HyamPrismicButton>
       </div>
     </div>
   );
@@ -192,6 +196,7 @@ const CardCompany = ({
   portfolio_company: PortfolioCompanyDocument;
 }) => {
   const { data: company } = portfolio_company;
+  //console.log("___ comp", portfolio_company);
   return (
     <div className={styles.carousel_company_container}>
       <div className={styles.carousel_top_gradient}></div>
@@ -223,7 +228,7 @@ const CardCompany = ({
         />
       </div>
       <div className={styles.carousel_company_button}>
-        <HyamPrismicButton>More</HyamPrismicButton>
+        <HyamPrismicButton href={portfolio_company.url}>More</HyamPrismicButton>
       </div>
     </div>
   );

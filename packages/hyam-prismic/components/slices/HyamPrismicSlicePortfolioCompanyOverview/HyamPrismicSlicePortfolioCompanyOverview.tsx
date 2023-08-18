@@ -35,10 +35,10 @@ const _HyamPrismicSlicePortfolioCompanyOverview = (
 
   if (_.isEmpty(portfolio_companies))
     return <div>PortfolioCompanyOverview: Missing Data</div>;
-
   return (
     <div className={styles.container}>
       {portfolio_companies.map(({ portfolio_company }) => {
+        // console.log("___ portfolio", portfolio_company);
         const { data: company } = portfolio_company;
 
         return (
@@ -72,7 +72,7 @@ const _HyamPrismicSlicePortfolioCompanyOverview = (
                 </MotionDiv>
               </div>
               <MotionDiv className={styles.button_container}>
-                <HyamPrismicButton>More</HyamPrismicButton>
+                <HyamPrismicButton href={portfolio_company.url}>More</HyamPrismicButton>
               </MotionDiv>
             </MotionDiv>
           </>
