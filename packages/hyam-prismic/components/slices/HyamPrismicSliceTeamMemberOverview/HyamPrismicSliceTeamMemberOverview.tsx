@@ -4,9 +4,8 @@ import {
   styles as moduleStyles,
   HyamPrismicSliceTeamMemberOverviewStyles,
 } from "./styles";
-import { PrismicNextImage } from "@prismicio/next";
 import { HyamPrismicImage, HyamPrismicLink } from "hyam-prismic/components";
-import { HyamGridZigZag, MotionH5, MotionP } from "hyam-core/components";
+import { HyamGridZigZag } from "hyam-core/components";
 
 export type HyamPrismicSliceTeamMemberOverviewProps = {
   slice: TeamMemberOverviewSlice;
@@ -78,10 +77,10 @@ const TeamCard = ({
         </span>
       </div>
       <div>
-        <MotionH5 className={styles.name}>
+        <h5 className={styles.name}>
           {member?.first_name} {member?.last_name}
-        </MotionH5>
-        <MotionP className={styles.role}>{member?.role}</MotionP>
+        </h5>
+        <p className={styles.role}>{member?.role}</p>
       </div>
     </HyamPrismicLink>
   );
