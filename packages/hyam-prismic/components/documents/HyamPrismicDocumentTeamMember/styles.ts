@@ -4,7 +4,7 @@ export const styles = {
   container:
     "  xl:pt-hyam-navbar-h-xl xl:hyam-cols",
   image_container: cn(
-    "aspect-hyam-34 -translate-y-1",
+    "aspect-hyam-34 -translate-y-1 overflow-hidden",
     "xl:pt-10",
     "mb-10 xl:mb-24",
     "xl:col-span-5 xl:w-full",

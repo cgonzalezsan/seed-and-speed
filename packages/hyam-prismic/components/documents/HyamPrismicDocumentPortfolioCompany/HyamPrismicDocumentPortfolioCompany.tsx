@@ -12,12 +12,14 @@ import {
   HyamPrismicBadge,
   getPortfolioCompanyPhaseBadges,
   getPortfolioCompanyIndustrySectorBadges,
+  HyamPrismicImage,
 } from "hyam-prismic/components";
 import {
   styles as moduleStyles,
   // animationProps as moduleAnimationProps,
   HyamPrismicDocumentPortfolioCompanyStyles,
 } from "./styles";
+import { MotionP, MotionDiv, MotionH1 } from "hyam-core/components";
 
 export type HyamPrismicDocumentPortfolioCompanyProps = {
   document: PortfolioCompanyDocument;
@@ -36,24 +38,24 @@ const Hero = (props: HyamPrismicDocumentPortfolioCompanyProps) => {
   return (
     <div className={styles.hero_container}>
       <div className={styles.hero_image_container}>
-        <PrismicNextImage className={styles?.hero_image} field={data?.hero_image} />
+        <HyamPrismicImage className={styles?.hero_image} field={data?.hero_image} />
       </div>
       <div className={styles?.hero_content_container}>
         <PrismicNextImage
           className={styles?.hero_content_logo}
           field={data?.company_logo}
         />
-        <div className={styles?.hero_content_founders}>
-          <p className={styles?.hero_content_founders_label}>
+        <MotionDiv className={styles?.hero_content_founders}>
+          <MotionP className={styles?.hero_content_founders_label}>
             <FormattedMessage id="portfolio_company_founders" />
-          </p>
+          </MotionP>
           <HyamPrismicRichText
             field={data?.founders}
             styles={{
               paragraph: styles.hero_content_founders_paragraph,
             }}
           />
-        </div>
+        </MotionDiv>
       </div>
     </div>
   );
@@ -75,10 +77,10 @@ const MetadataItem = ({
   badges,
 }: MetadataItemProps) => {
   return (
-    <div className={styles.body_metadata_item}>
-      <p className={styles.body_metadata_item_title}>
+    <MotionDiv className={styles.body_metadata_item}>
+      <MotionP className={styles.body_metadata_item_title}>
         <FormattedMessage id={titleId} />
-      </p>
+      </MotionP>
       {richTextField && (
         <HyamPrismicRichText
           field={richTextField}
@@ -95,7 +97,7 @@ const MetadataItem = ({
           ))}
         </div>
       )}
-    </div>
+    </MotionDiv>
   );
 };
 
@@ -108,7 +110,7 @@ const Body = (props: HyamPrismicDocumentPortfolioCompanyProps) => {
   return (
     <div className={styles.body_container}>
       <div className={styles.body_description_container}>
-        <h1 className={styles.body_title}>{data?.company_name}</h1>
+        <MotionH1 className={styles.body_title}>{data?.company_name}</MotionH1>
         <HyamPrismicRichText
           field={data?.company_description}
           styles={{
@@ -116,7 +118,7 @@ const Body = (props: HyamPrismicDocumentPortfolioCompanyProps) => {
           }}
         />
       </div>
-      <div className={styles.body_metadata_container}>
+      <MotionDiv className={styles.body_metadata_container}>
         <MetadataItem
           styles={styles}
           titleId="portfolio_company_website"
@@ -150,7 +152,7 @@ const Body = (props: HyamPrismicDocumentPortfolioCompanyProps) => {
           titleId="portfolio_company_co_investors"
           richTextField={data?.co_investor}
         />
-      </div>
+      </MotionDiv>
     </div>
   );
 };
@@ -167,7 +169,9 @@ const _HyamPrismicDocumentPortfolioCompany = (
     <div className={styles.container}>
       <Hero {...props} />
       <Body {...props} />
-      <HyamPrismicPageNavRow prevPage={props.prevPage} nextPage={props.nextPage} />
+      <MotionDiv>
+        <HyamPrismicPageNavRow prevPage={props.prevPage} nextPage={props.nextPage} />
+      </MotionDiv>
     </div>
   );
 };

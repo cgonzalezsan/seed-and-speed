@@ -8,6 +8,7 @@ import { withConfigure } from "hyam-core/utils/withConfigure";
 import {
   HyamPrismicBadge,
   HyamPrismicButton,
+  HyamPrismicImage,
   HyamPrismicPortfolioCompanyTags,
   HyamPrismicRichText,
 } from "hyam-prismic/components";
@@ -21,6 +22,7 @@ import { PrismicImage, PrismicRichText } from "@prismicio/react";
 import Carousel from "nuka-carousel";
 import { PrismicNextImage } from "@prismicio/next";
 import { useWindowSize } from "usehooks-ts";
+import { MotionDiv, MotionH3, MotionP } from "hyam-core/components";
 
 export type HyamPrismicSlicePortfolioCompanyFeaturedProps = {
   slice: PortfolioCompanyFeaturedSlice;
@@ -109,32 +111,36 @@ const RowPortfolioCompanyFeatured = ({
       {portfolio_companies.map(({ portfolio_company }, itemKey) => {
         const { data: company } = portfolio_company;
         return (
-          <div key={itemKey} className={styles.content_container}>
+          <MotionDiv key={itemKey} className={styles.content_container}>
             <div className={styles.image_container}>
-              <PrismicImage field={company?.featured_image}></PrismicImage>
+              <HyamPrismicImage field={company?.featured_image}></HyamPrismicImage>
             </div>
             <div className={styles.text_container}>
-              <h3 className={styles.headline}>{company?.company_name}</h3>
-              <p className={styles.subheadline}>{company?.company_abstract}</p>
-              <HyamPrismicBadge
-                label={company?.invested_in}
-                styles={{ container_primary: "mr-4 mt-2" }}
-              ></HyamPrismicBadge>
-              <HyamPrismicPortfolioCompanyTags
-                document={portfolio_company}
-                tagsType="phase_tags"
-                badgeProps={{ styles: { container_primary: "mr-4 mt-2" } }}
-              />
-              <HyamPrismicPortfolioCompanyTags
-                document={portfolio_company}
-                tagsType="industry_sector_tags"
-                badgeProps={{ styles: { container_primary: "mr-4 mt-2" } }}
-              />
-              <div className={styles.button_container}>
+              <MotionH3 className={styles.headline}>{company?.company_name}</MotionH3>
+              <MotionP className={styles.subheadline}>
+                {company?.company_abstract}
+              </MotionP>
+              <MotionDiv>
+                <HyamPrismicBadge
+                  label={company?.invested_in}
+                  styles={{ container_primary: "mr-4 mt-2" }}
+                ></HyamPrismicBadge>
+                <HyamPrismicPortfolioCompanyTags
+                  document={portfolio_company}
+                  tagsType="phase_tags"
+                  badgeProps={{ styles: { container_primary: "mr-4 mt-2" } }}
+                />
+                <HyamPrismicPortfolioCompanyTags
+                  document={portfolio_company}
+                  tagsType="industry_sector_tags"
+                  badgeProps={{ styles: { container_primary: "mr-4 mt-2" } }}
+                />
+              </MotionDiv>
+              <MotionDiv className={styles.button_container}>
                 <HyamPrismicButton>More</HyamPrismicButton>
-              </div>
+              </MotionDiv>
             </div>
-          </div>
+          </MotionDiv>
         );
       })}
     </div>

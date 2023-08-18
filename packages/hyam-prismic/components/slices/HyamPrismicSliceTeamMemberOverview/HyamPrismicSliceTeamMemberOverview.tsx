@@ -5,8 +5,8 @@ import {
   HyamPrismicSliceTeamMemberOverviewStyles,
 } from "./styles";
 import { PrismicNextImage } from "@prismicio/next";
-import { HyamPrismicLink } from "hyam-prismic/components";
-import { HyamGridZigZag } from "hyam-core/components";
+import { HyamPrismicImage, HyamPrismicLink } from "hyam-prismic/components";
+import { HyamGridZigZag, MotionH5, MotionP } from "hyam-core/components";
 
 export type HyamPrismicSliceTeamMemberOverviewProps = {
   slice: TeamMemberOverviewSlice;
@@ -47,10 +47,10 @@ const TeamCard = ({
   return (
     <HyamPrismicLink href={team_member?.url}>
       <div className={styles?.image_container}>
-        <PrismicNextImage
+        <HyamPrismicImage
           className={styles?.image}
           field={member?.profile_image}
-        ></PrismicNextImage>
+        ></HyamPrismicImage>
         <span className={styles.button}>
           <svg
             className="close fill-inherit"
@@ -78,10 +78,10 @@ const TeamCard = ({
         </span>
       </div>
       <div>
-        <h5 className={styles.name}>
+        <MotionH5 className={styles.name}>
           {member?.first_name} {member?.last_name}
-        </h5>
-        <p className={styles.role}>{member?.role}</p>
+        </MotionH5>
+        <MotionP className={styles.role}>{member?.role}</MotionP>
       </div>
     </HyamPrismicLink>
   );

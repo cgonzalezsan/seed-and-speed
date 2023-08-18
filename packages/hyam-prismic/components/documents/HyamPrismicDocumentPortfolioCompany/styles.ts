@@ -44,7 +44,7 @@ export const styles = {
     "mb-6 xl:mb-24",
   ),
   hero_image: cn(
-    "w-full",
+    "w-full overflow-hidden",
     "aspect-square",
     "object-cover",
   ),

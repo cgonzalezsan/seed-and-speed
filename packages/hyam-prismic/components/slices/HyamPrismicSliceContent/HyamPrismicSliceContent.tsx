@@ -16,6 +16,7 @@ import { twMerge } from "hyam-core/utils/tailwindMerge";
 import { withConfigure } from "hyam-core/utils/withConfigure";
 import { ResponsiveVideos } from "hyam-prismic/scripts/vimeoTypes";
 import { HyamPrismicVimeoVideo } from "hyam-prismic/components";
+import { MotionDiv } from "hyam-core/components";
 
 export type HyamPrismicSliceContentProps = {
   slice: ContentSlice;
@@ -51,7 +52,7 @@ const ContentSplitImage = (props: ContentSplitImageProps) => {
 
   return (
     <div className={styles.container}>
-      <div className={styles_info}>
+      <MotionDiv className={styles_info}>
         <HyamPrismicHeadlines
           layout="Left"
           slice={slice}
@@ -67,10 +68,11 @@ const ContentSplitImage = (props: ContentSplitImageProps) => {
         >
           {slice.primary.button_label}
         </HyamPrismicButton>
-      </div>
+      </MotionDiv>
       <PrismicNextImage className={styles_image} field={slice.primary.image} />
     </div>
   );
+  //Todo Find a way to make the animation work for this image
 };
 
 type ContentCroppedImageProps = {

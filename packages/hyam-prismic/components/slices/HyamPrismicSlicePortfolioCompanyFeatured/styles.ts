@@ -5,6 +5,7 @@ export const styles = {
   content_container:
     "lg:hyam-cols lg:items-center mb-16 md:mb-20",
   image_container: cn(
+    "overflow-hidden",
     "ml-[50%] mb-6 w-screen -translate-x-[50vw] lg:mb-0",
     "lg:col-span-2 xl:col-span-4",
     "lg:col-start-1 xl:col-start-2",

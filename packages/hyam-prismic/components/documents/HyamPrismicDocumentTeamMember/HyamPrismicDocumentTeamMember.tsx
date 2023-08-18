@@ -14,6 +14,7 @@ import {
 } from "./styles";
 import {
   HyamPrismicBadge,
+  HyamPrismicImage,
   HyamPrismicLink,
   HyamPrismicPageNavRow,
   HyamPrismicPageNavRowPage,
@@ -21,6 +22,7 @@ import {
 } from "hyam-prismic/components";
 import { RichText } from "root/slices";
 import { PrismicImage, PrismicRichText } from "@prismicio/react";
+import { MotionDiv, MotionH1, MotionH5, MotionH6 } from "hyam-core/components";
 
 export type HyamPrismicDocumentTeamMemberProps = {
   document: TeamMemberDocument;
@@ -39,22 +41,22 @@ const _HyamPrismicDocumentTeamMember = (props: HyamPrismicDocumentTeamMemberProp
   const { data: person } = props?.document;
   return (
     <div className={styles.container}>
-      <div className={styles.image_container}>
-        <PrismicImage field={person?.profile_image} />
-      </div>
+      <MotionDiv className={styles.image_container}>
+        <HyamPrismicImage field={person?.profile_image} />
+      </MotionDiv>
       <div className={styles.text_container}>
-        <h1 className={styles.headline}>
+        <MotionH1 className={styles.headline}>
           {person?.first_name} {person?.last_name}
-        </h1>
-        <h5 className={styles.subheadline}>{person?.role}</h5>
-        <div className={styles.quote_container}>
+        </MotionH1>
+        <MotionH5 className={styles.subheadline}>{person?.role}</MotionH5>
+        <MotionDiv className={styles.quote_container}>
           <HyamPrismicRichText
             field={person?.quote}
             styles={{
               paragraph: styles.quote,
             }}
           />
-        </div>
+        </MotionDiv>
       </div>
       <div className={styles.content_container}>
         <div className={styles.description_container}>
@@ -65,16 +67,16 @@ const _HyamPrismicDocumentTeamMember = (props: HyamPrismicDocumentTeamMemberProp
             }}
           />
         </div>
-        <h6 className={styles.tag_headline}>MY INVESTMENTS</h6>
-        <div className={styles.company_name}>
+        <MotionH6 className={styles.tag_headline}>MY INVESTMENTS</MotionH6>
+        <MotionDiv className={styles.company_name}>
           {person.portfolio_companies.map(({ company_name }) => {
             return <HyamPrismicBadge label={company_name}></HyamPrismicBadge>;
           })}
-        </div>
+        </MotionDiv>
       </div>
       <div className={styles.information_container}>
-        <h6 className={styles.tag_headline}>FOLLOW ME ON</h6>
-        <div className={styles.social_container}>
+        <MotionH6 className={styles.tag_headline}>FOLLOW ME ON</MotionH6>
+        <MotionDiv className={styles.social_container}>
           {person.social_media_links.map(({ social_media_link, social_media_type }) => {
             let icon = selectIcon(social_media_type, styles);
             return (
@@ -83,18 +85,18 @@ const _HyamPrismicDocumentTeamMember = (props: HyamPrismicDocumentTeamMemberProp
               </HyamPrismicLink>
             );
           })}
-        </div>
-        <h6 className={styles.tag_headline}>LIKES TO TALK ABOUT</h6>
-        <div className={styles.passions_container}>
+        </MotionDiv>
+        <MotionH6 className={styles.tag_headline}>LIKES TO TALK ABOUT</MotionH6>
+        <MotionDiv className={styles.passions_container}>
           <HyamPrismicRichText
             field={person?.additional_information}
             styles={{
               paragraph: styles.passions,
             }}
           />
-        </div>
+        </MotionDiv>
       </div>
-      <div className={styles.navigation}>
+      <MotionDiv className={styles.navigation}>
         <HyamPrismicPageNavRow
           prevPage={props.prevPage}
           nextPage={props.nextPage}
@@ -102,7 +104,7 @@ const _HyamPrismicDocumentTeamMember = (props: HyamPrismicDocumentTeamMemberProp
             image: styles.navigation_image,
           }}
         />
-      </div>
+      </MotionDiv>
     </div>
   );
 };

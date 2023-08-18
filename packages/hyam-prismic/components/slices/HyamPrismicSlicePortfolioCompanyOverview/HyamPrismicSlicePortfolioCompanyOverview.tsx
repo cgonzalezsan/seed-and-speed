@@ -15,6 +15,7 @@ import {
   HyamPrismicBadge,
 } from "hyam-prismic/components";
 import { PrismicImage } from "@prismicio/react";
+import { MotionDiv, MotionP } from "hyam-core/components";
 
 export type HyamPrismicSlicePortfolioCompanyOverviewProps = {
   slice: PortfolioCompanyOverviewSlice;
@@ -42,34 +43,38 @@ const _HyamPrismicSlicePortfolioCompanyOverview = (
 
         return (
           <>
-            <div className={styles.company_container}>
-              <div className={styles.image_container}>
+            <MotionDiv className={styles.company_container}>
+              <MotionDiv className={styles.image_container}>
                 <PrismicImage
                   field={company.company_logo}
                   className={styles.image}
                 ></PrismicImage>
-              </div>
+              </MotionDiv>
               <div className={styles.info_container}>
-                <p className={styles.subheadline}>{company.company_one_liner}</p>
-                <HyamPrismicBadge
-                  styles={{ container_primary: styles.badges }}
-                  label={company.invested_in}
-                />
-                <HyamPrismicPortfolioCompanyTags
-                  document={portfolio_company}
-                  tagsType="phase_tags"
-                  badgeProps={{ styles: { container_primary: styles.badges } }}
-                />
-                <HyamPrismicPortfolioCompanyTags
-                  document={portfolio_company}
-                  tagsType="industry_sector_tags"
-                  badgeProps={{ styles: { container_primary: styles.badges } }}
-                />
+                <MotionP className={styles.subheadline}>
+                  {company.company_one_liner}
+                </MotionP>
+                <MotionDiv>
+                  <HyamPrismicBadge
+                    styles={{ container_primary: styles.badges }}
+                    label={company.invested_in}
+                  />
+                  <HyamPrismicPortfolioCompanyTags
+                    document={portfolio_company}
+                    tagsType="phase_tags"
+                    badgeProps={{ styles: { container_primary: styles.badges } }}
+                  />
+                  <HyamPrismicPortfolioCompanyTags
+                    document={portfolio_company}
+                    tagsType="industry_sector_tags"
+                    badgeProps={{ styles: { container_primary: styles.badges } }}
+                  />
+                </MotionDiv>
               </div>
-              <div className={styles.button_container}>
+              <MotionDiv className={styles.button_container}>
                 <HyamPrismicButton>More</HyamPrismicButton>
-              </div>
-            </div>
+              </MotionDiv>
+            </MotionDiv>
           </>
         );
       })}
