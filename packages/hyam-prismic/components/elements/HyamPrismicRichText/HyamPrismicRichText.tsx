@@ -18,6 +18,7 @@ import {
 
 export type HyamPrismicRichTextProps = {
   field: RichTextField;
+  animation?: boolean;
   styles?: {
     paragraph?: string;
     heading1?: string;
@@ -34,11 +35,12 @@ export type HyamPrismicRichTextProps = {
 
 export const HyamPrismicRichText = ({
   field,
+  animation = true,
   styles: propsStyles = {},
 }: HyamPrismicRichTextProps) => {
   const styles = mergeStyles(moduleStyles, propsStyles);
 
-  return (
+  return animation ? (
     <PrismicRichText
       field={field}
       components={{
@@ -85,6 +87,59 @@ export const HyamPrismicRichText = ({
         ),
         list: ({ children }) => (
           <MotionUl className={twMerge(styles.list, styles.all)}>{children}</MotionUl>
+        ),
+        listItem: ({ children }) => (
+          <li className={twMerge(styles.listItem, styles.all)}>{children}</li>
+        ),
+      }}
+    />
+  ) : (
+    <PrismicRichText
+      field={field}
+      components={{
+        paragraph: ({ children }) => (
+          <p className={twMerge(styles.paragraph, styles.all)}>{children}</p>
+        ),
+        heading1: ({ children }) => (
+          <h1 className={twMerge(styles.heading1, styles.all)}>{children}</h1>
+        ),
+        heading2: ({ children }) => (
+          <h2 className={twMerge(styles.heading2, styles.all)}>{children}</h2>
+        ),
+        heading3: ({ children }) => (
+          <h3 className={twMerge(styles.heading3, styles.all)}>{children}</h3>
+        ),
+        heading4: ({ children }) => (
+          <h4 className={twMerge(styles.heading4, styles.all)}>{children}</h4>
+        ),
+        heading5: ({ children }) => (
+          <h5 className={twMerge(styles.heading5, styles.all)}>{children}</h5>
+        ),
+        heading6: ({ children }) => (
+          <h6 className={twMerge(styles.heading6, styles.all)}>{children}</h6>
+        ),
+        image: ({ node }) => (
+          <PrismicNextImage className={twMerge(styles.image, styles.all)} field={node} />
+        ),
+        hyperlink: ({ node, children, key }) => {
+          return (
+            <PrismicLink
+              className={twMerge(styles.hyperlink, styles.all)}
+              key={key}
+              field={node.data}
+            >
+              {children}
+            </PrismicLink>
+          );
+        },
+        oList: ({ children }) => (
+          <ol className={twMerge(styles.oList, styles.all)}>{children}</ol>
+        ),
+        oListItem: ({ children }) => (
+          <li className={twMerge(styles.oListItem, styles.all)}>{children}</li>
+        ),
+        list: ({ children }) => (
+          <ul className={twMerge(styles.list, styles.all)}>{children}</ul>
         ),
         listItem: ({ children }) => (
           <li className={twMerge(styles.listItem, styles.all)}>{children}</li>
