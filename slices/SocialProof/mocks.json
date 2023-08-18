@@ -36,9 +36,11 @@
         "type": "Text"
       },
       "button_link": {
-        "__TYPE__": "FieldContent",
-        "value": "car",
-        "type": "Text"
+        "__TYPE__": "LinkContent",
+        "value": {
+          "__TYPE__": "ExternalLink",
+          "url": "https://slicemachine.dev"
+        }
       }
     },
     "items": [
@@ -136,9 +138,11 @@
         "type": "Text"
       },
       "button_link": {
-        "__TYPE__": "FieldContent",
-        "value": "order",
-        "type": "Text"
+        "__TYPE__": "LinkContent",
+        "value": {
+          "__TYPE__": "ExternalLink",
+          "url": "http://twitter.com"
+        }
       }
     },
     "items": [

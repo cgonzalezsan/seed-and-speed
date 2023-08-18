@@ -4432,13 +4432,13 @@ interface SocialProofSliceDefaultPrimary {
     /**
      * Button Link field in *SocialProof → Primary*
      *
-     * - **Field Type**: Text
+     * - **Field Type**: Link
      * - **Placeholder**: *None*
      * - **API ID Path**: social_proof.primary.button_link
-     * - **Documentation**: https://prismic.io/docs/core-concepts/key-text
+     * - **Documentation**: https://prismic.io/docs/core-concepts/link-content-relationship
      *
      */
-    button_link: prismicT.KeyTextField;
+    button_link: prismicT.LinkField;
 }
 /**
  * Item in SocialProof → Items
@@ -4543,13 +4543,13 @@ interface SocialProofSliceSecondaryPrimary {
     /**
      * Button Link field in *SocialProof → Primary*
      *
-     * - **Field Type**: Text
+     * - **Field Type**: Link
      * - **Placeholder**: *None*
      * - **API ID Path**: social_proof.primary.button_link
-     * - **Documentation**: https://prismic.io/docs/core-concepts/key-text
+     * - **Documentation**: https://prismic.io/docs/core-concepts/link-content-relationship
      *
      */
-    button_link: prismicT.KeyTextField;
+    button_link: prismicT.LinkField;
 }
 /**
  * Item in SocialProof → Items
