@@ -48,7 +48,7 @@ const _ClientPrismicSliceAnimatedVideoHero = (
 
   const debouncedWidth = useDebounce(windowSize, 500);
 
-  let animationInterval = stop ? null : durationTime === 0 ? 100 : 3000;
+  let animationInterval = stop ? null : durationTime === 0 ? 100 : 5000;
 
   useInterval(
     () => {
@@ -164,7 +164,15 @@ const _ClientPrismicSliceAnimatedVideoHero = (
                 </h1>
 
                 <div className="w-12 shrink-0  pt-6  md:w-20 md:pt-14">
-                  <svg
+                  {/* Note: The sum of the transition timing should be the duration of the timer */}
+                  <motion.svg
+                    animate={{ rotateZ: 90 }}
+                    transition={{
+                      duration: 1.5,
+                      repeat: Infinity,
+                      repeatDelay: 3.5,
+                      ease: "easeInOut",
+                    }}
                     className="w-full"
                     xmlns="http://www.w3.org/2000/svg"
                     width="80"
@@ -181,7 +189,7 @@ const _ClientPrismicSliceAnimatedVideoHero = (
                       transform="rotate(90 80 38)"
                       fill="#1B1E1C"
                     />
-                  </svg>
+                  </motion.svg>
                 </div>
               </>
             );
@@ -194,8 +202,15 @@ const _ClientPrismicSliceAnimatedVideoHero = (
                 </h1>
 
                 <div className="w-12 shrink-0  pt-6  md:w-20 md:pt-14">
-                  <svg
+                  <motion.svg
                     className="w-full"
+                    animate={{ rotateZ: 90 }}
+                    transition={{
+                      duration: 1.5,
+                      repeat: Infinity,
+                      repeatDelay: 3.5,
+                      ease: "easeInOut",
+                    }}
                     xmlns="http://www.w3.org/2000/svg"
                     width="80"
                     height="80"
@@ -211,7 +226,7 @@ const _ClientPrismicSliceAnimatedVideoHero = (
                       transform="rotate(90 80 38)"
                       fill="#1B1E1C"
                     />
-                  </svg>
+                  </motion.svg>
                 </div>
               </>
             );
