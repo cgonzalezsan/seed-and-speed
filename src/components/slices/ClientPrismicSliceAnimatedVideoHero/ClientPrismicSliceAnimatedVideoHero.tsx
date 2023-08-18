@@ -173,22 +173,15 @@ const _ClientPrismicSliceAnimatedVideoHero = (
                       repeatDelay: 3.5,
                       ease: "easeInOut",
                     }}
-                    className="w-full"
+                    className="w-full origin-center"
                     xmlns="http://www.w3.org/2000/svg"
                     width="80"
                     height="80"
                     viewBox="0 0 80 80"
                     fill="none"
                   >
-                    <rect x="38" width="1" height="80" fill="#1B1E1C" />
-                    <rect
-                      x="80"
-                      y="38"
-                      width="1"
-                      height="80"
-                      transform="rotate(90 80 38)"
-                      fill="#1B1E1C"
-                    />
+                    <path d="M40 0V80" stroke="#1B1E1C" />
+                    <path d="M0 40L80 40" stroke="#1B1E1C" />
                   </motion.svg>
                 </div>
               </>
@@ -203,7 +196,6 @@ const _ClientPrismicSliceAnimatedVideoHero = (
 
                 <div className="w-12 shrink-0  pt-6  md:w-20 md:pt-14">
                   <motion.svg
-                    className="w-full"
                     animate={{ rotateZ: 90 }}
                     transition={{
                       duration: 1.5,
@@ -211,21 +203,15 @@ const _ClientPrismicSliceAnimatedVideoHero = (
                       repeatDelay: 3.5,
                       ease: "easeInOut",
                     }}
+                    className="w-full origin-center"
                     xmlns="http://www.w3.org/2000/svg"
                     width="80"
                     height="80"
                     viewBox="0 0 80 80"
                     fill="none"
                   >
-                    <rect x="38" width="1" height="80" fill="#1B1E1C" />
-                    <rect
-                      x="80"
-                      y="38"
-                      width="1"
-                      height="80"
-                      transform="rotate(90 80 38)"
-                      fill="#1B1E1C"
-                    />
+                    <path d="M40 0V80" stroke="#1B1E1C" />
+                    <path d="M0 40L80 40" stroke="#1B1E1C" />
                   </motion.svg>
                 </div>
               </>
