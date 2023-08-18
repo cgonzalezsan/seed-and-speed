@@ -41,6 +41,7 @@ export const HyamPrismicRichText = ({
   const styles = mergeStyles(moduleStyles, propsStyles);
 
   return animation ? (
+    //Rich text with animation
     <PrismicRichText
       field={field}
       components={{
@@ -94,6 +95,7 @@ export const HyamPrismicRichText = ({
       }}
     />
   ) : (
+    //Rich Text with without Animation
     <PrismicRichText
       field={field}
       components={{

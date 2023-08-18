@@ -5,34 +5,35 @@ import {
 } from "framer-motion";
 
 const offText: Variant = {
-  y: 25,
-  opacity: 0.5,
+  y: 20,
+  opacity: 0.3,
 };
 
 const onText: Variant = {
   y: 0,
   opacity: 1,
   transition: {
-    duration: 0.5,
-    ease: "easeInOut",
+    duration: 0.6,
+    ease: "easeOut",
   },
 };
 
 const offDiv: Variant = {
-  y: 25,
+  y: 20,
 };
 
 const onDiv: Variant = {
   y: 0,
   transition: {
-    duration: 0.5,
-    ease: "easeInOut",
+    duration: 0.6,
+    ease: "easeOut",
   },
 };
 
 const animationPropText: MotionProps = {
   whileInView: "on",
   initial: "off",
+  viewport: { once: true },
   variants: {
     off: offText,
     on: onText,
@@ -42,6 +43,7 @@ const animationPropText: MotionProps = {
 const animationPropDiv: MotionProps = {
   whileInView: "on",
   initial: "off",
+  viewport: { once: true },
   variants: {
     off: offDiv,
     on: onDiv,

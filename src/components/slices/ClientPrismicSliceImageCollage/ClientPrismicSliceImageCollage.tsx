@@ -8,6 +8,7 @@ import {
 import { PrismicNextImage } from "@prismicio/next";
 import { useScroll, useTransform, motion, useSpring } from "framer-motion";
 import { useRef } from "react";
+import { MotionDiv, MotionH1, MotionP } from "hyam-core/components";
 
 export type ClientPrismicSliceImageCollageProps = {
   slice: ImageCollageSlice;
@@ -45,10 +46,10 @@ const _ClientPrismicSliceImageCollage = (props: ClientPrismicSliceImageCollagePr
 
   return (
     <div ref={ref} className={styles.container}>
-      <div className="relative z-20 mx-auto flex h-full max-w-lg flex-col justify-center text-center">
-        <h1 className="hyam-text-h4 mb-6">{slice.primary.headline}</h1>
-        <p className="hyam-text-h5">{slice.primary.subheadline}</p>
-      </div>
+      <MotionDiv className="relative z-20 mx-auto flex h-full max-w-lg flex-col justify-center text-center">
+        <MotionH1 className="hyam-text-h4 mb-6">{slice.primary.headline}</MotionH1>
+        <MotionP className="hyam-text-h5">{slice.primary.subheadline}</MotionP>
+      </MotionDiv>
       {/* Static image */}
       <div className="block lg:hidden">
         <div className="absolute top-0 left-0 max-w-[9rem] md:max-w-[16rem]">
