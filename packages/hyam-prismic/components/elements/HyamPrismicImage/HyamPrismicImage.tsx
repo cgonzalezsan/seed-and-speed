@@ -17,7 +17,7 @@ export type HyamPrismicImageProps = PrismicNextImageProps & {
 const _HyamPrismicImage = (props: HyamPrismicImageProps) => {
   const ref = useRef(null);
   const styles = props.styles as HyamPrismicImageStyles;
-  const { zoomFinal = 1.05 } = props;
+  const { zoomFinal = 1.08 } = props;
 
   const { scrollYProgress } = useScroll({
     target: ref,
