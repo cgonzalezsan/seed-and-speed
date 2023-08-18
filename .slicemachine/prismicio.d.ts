@@ -967,7 +967,7 @@ interface PageDocumentData {
  * Slice for *Page → Slice Zone*
  *
  */
-type PageDocumentDataSlicesSlice = SuccessStoriesSlice | TestimonialsSlice | LogoSliderSlice | HeroSplitSlice | HeroSimpleSlice | HeroBackgroundMediaSlice | FeaturesSlice | ContentSlice | CallToActionSlice | SocialProofSlice | ShowcaseSlice | RichTextSlice | BlogPostOverviewSlice | FaqsSlice | JobsOverviewSlice | IFrameSlice | FormLinkSlice | IubendaDocumentSlice | ContactSlice | HorizontalDividerSlice | ImageGallerySlice | ImageCollageSlice | PortfolioCompanyOverviewSlice | PortfolioCompanyFeaturedSlice | NewsPostOverviewSlice | TeamMemberOverviewSlice;
+type PageDocumentDataSlicesSlice = SuccessStoriesSlice | TestimonialsSlice | LogoSliderSlice | HeroSplitSlice | HeroSimpleSlice | HeroBackgroundMediaSlice | FeaturesSlice | ContentSlice | CallToActionSlice | SocialProofSlice | ShowcaseSlice | RichTextSlice | BlogPostOverviewSlice | FaqsSlice | JobsOverviewSlice | IFrameSlice | FormLinkSlice | IubendaDocumentSlice | ContactSlice | HorizontalDividerSlice | ImageGallerySlice | ImageCollageSlice | PortfolioCompanyOverviewSlice | PortfolioCompanyFeaturedSlice | NewsPostOverviewSlice | TeamMemberOverviewSlice | NewsOverviewSlice;
 /**
  * Page document from Prismic
  *
@@ -4019,6 +4019,75 @@ type LogoSliderSliceVariation = LogoSliderSliceDefault;
  */
 export type LogoSliderSlice = prismicT.SharedSlice<"logo_slider", LogoSliderSliceVariation>;
 /**
+ * Item in NewsOverview → Items
+ *
+ */
+export interface NewsOverviewSliceDefaultItem {
+    /**
+     * Image field in *NewsOverview → Items*
+     *
+     * - **Field Type**: Image
+     * - **Placeholder**: *None*
+     * - **API ID Path**: news_overview.items[].image
+     * - **Documentation**: https://prismic.io/docs/core-concepts/image
+     *
+     */
+    image: prismicT.ImageField<never>;
+    /**
+     * Link field in *NewsOverview → Items*
+     *
+     * - **Field Type**: Link
+     * - **Placeholder**: *None*
+     * - **API ID Path**: news_overview.items[].link
+     * - **Documentation**: https://prismic.io/docs/core-concepts/link-content-relationship
+     *
+     */
+    link: prismicT.LinkField;
+    /**
+     * Date field in *NewsOverview → Items*
+     *
+     * - **Field Type**: Date
+     * - **Placeholder**: *None*
+     * - **API ID Path**: news_overview.items[].date
+     * - **Documentation**: https://prismic.io/docs/core-concepts/date
+     *
+     */
+    date: prismicT.DateField;
+    /**
+     * Headline field in *NewsOverview → Items*
+     *
+     * - **Field Type**: Rich Text
+     * - **Placeholder**: *None*
+     * - **API ID Path**: news_overview.items[].headline
+     * - **Documentation**: https://prismic.io/docs/core-concepts/rich-text-title
+     *
+     */
+    headline: prismicT.RichTextField;
+}
+/**
+ * Default variation for NewsOverview Slice
+ *
+ * - **API ID**: `default`
+ * - **Description**: `NewsOverview`
+ * - **Documentation**: https://prismic.io/docs/core-concepts/reusing-slices
+ *
+ */
+export type NewsOverviewSliceDefault = prismicT.SharedSliceVariation<"default", Record<string, never>, Simplify<NewsOverviewSliceDefaultItem>>;
+/**
+ * Slice variation for *NewsOverview*
+ *
+ */
+type NewsOverviewSliceVariation = NewsOverviewSliceDefault;
+/**
+ * NewsOverview Shared Slice
+ *
+ * - **API ID**: `news_overview`
+ * - **Description**: `NewsOverview`
+ * - **Documentation**: https://prismic.io/docs/core-concepts/reusing-slices
+ *
+ */
+export type NewsOverviewSlice = prismicT.SharedSlice<"news_overview", NewsOverviewSliceVariation>;
+/**
  * Default variation for NewsPostOverview Slice
  *
  * - **API ID**: `default`
@@ -4983,6 +5052,6 @@ declare module "@prismicio/client" {
         (repositoryNameOrEndpoint: string, options?: prismic.ClientConfig): prismic.Client<AllDocumentTypes>;
     }
     namespace Content {
-        export type { AuthorDocumentData, AuthorDocument, BlogCategoryDocumentData, BlogCategoryDocument, BlogPostDocumentData, BlogPostDocumentDataSlicesSlice, BlogPostDocument, CaseStudyDocumentData, CaseStudyDocumentDataSlicesSlice, CaseStudyDocument, DepartmentDocumentData, DepartmentDocument, FooterSimpleDocumentData, FooterSimpleDocumentDataLinksItem, FooterSimpleDocument, FooterDocumentData, FooterDocumentDataSocialMediaLinksItem, FooterDocumentDataSlicesSlice, FooterDocument, FormDocumentData, FormDocumentDataSlicesSlice, FormDocument, HomePageDocumentData, HomePageDocumentDataSlicesSlice, HomePageDocument, JobPostDocumentData, JobPostDocumentDataSlicesSlice, JobPostDocument, LocaleConfigDocumentData, LocaleConfigDocument, NavBarDocumentData, NavBarDocumentDataNavLinksItem, NavBarDocumentDataButtonsItem, NavBarDocumentDataSlicesSlice, NavBarDocument, PageDocumentData, PageDocumentDataSlicesSlice, PageDocument, PortfolioCompanyIndustrySectorTagDocumentData, PortfolioCompanyIndustrySectorTagDocument, PortfolioCompanyPhaseTagDocumentData, PortfolioCompanyPhaseTagDocument, PortfolioCompanySortingDocumentData, PortfolioCompanySortingDocumentDataPortfolioCompaniesItem, PortfolioCompanySortingDocument, PortfolioCompanyDocumentData, PortfolioCompanyDocumentDataIndustrySectorTagsItem, PortfolioCompanyDocumentDataPhaseTagsItem, PortfolioCompanyDocument, SiteConfigDocumentData, SiteConfigDocument, TeamMemberSortingDocumentData, TeamMemberSortingDocumentDataTeamMembersItem, TeamMemberSortingDocument, TeamMemberDocumentData, TeamMemberDocumentDataPortfolioCompaniesItem, TeamMemberDocumentDataSocialMediaLinksItem, TeamMemberDocument, AllDocumentTypes, AnimatedVideoHeroSliceDefaultPrimary, AnimatedVideoHeroSliceDefaultItem, AnimatedVideoHeroSliceDefault, AnimatedVideoHeroSliceVariation, AnimatedVideoHeroSlice, BlogPostOverviewSliceDefaultPrimary, BlogPostOverviewSliceDefaultItem, BlogPostOverviewSliceDefault, BlogPostOverviewSliceVariation, BlogPostOverviewSlice, CallToActionSliceDefaultPrimary, CallToActionSliceDefault, CallToActionSliceVariation, CallToActionSlice, ContactSliceDefaultPrimary, ContactSliceDefaultItem, ContactSliceDefault, ContactSliceVariation, ContactSlice, ContentSliceSplitWithImagePrimary, ContentSliceSplitWithImage, ContentSliceCroppedImageBackgroundPrimary, ContentSliceCroppedImageBackground, ContentSliceVideoBackgroundPrimary, ContentSliceVideoBackground, ContentSliceVariation, ContentSlice, EmbedSliceDefaultPrimary, EmbedSliceDefault, EmbedSliceVariation, EmbedSlice, FaqsSliceSplitPrimary, FaqsSliceSplitItem, FaqsSliceSplit, FaqsSliceWithImagePrimary, FaqsSliceWithImageItem, FaqsSliceWithImage, FaqsSliceVariation, FaqsSlice, FeaturesSliceDefaultPrimary, FeaturesSliceDefaultItem, FeaturesSliceDefault, FeaturesSliceVariation, FeaturesSlice, FooterLinkColumnSliceDefaultPrimary, FooterLinkColumnSliceDefaultItem, FooterLinkColumnSliceDefault, FooterLinkColumnSliceVariation, FooterLinkColumnSlice, FormElementSliceEmailPrimary, FormElementSliceEmail, FormElementSliceTextInputPrimary, FormElementSliceTextInput, FormElementSliceTextAreaPrimary, FormElementSliceTextArea, FormElementSliceRadioButtonsPrimary, FormElementSliceRadioButtonsItem, FormElementSliceRadioButtons, FormElementSliceNumericSliderPrimary, FormElementSliceNumericSlider, FormElementSliceTogglePrimary, FormElementSliceToggle, FormElementSliceVariation, FormElementSlice, FormLinkSliceDefaultPrimary, FormLinkSliceDefault, FormLinkSliceVariation, FormLinkSlice, HeroBackgroundMediaSliceFullscreenImageBackgroundPrimary, HeroBackgroundMediaSliceFullscreenImageBackground, HeroBackgroundMediaSliceCroppedImageBackgroundPrimary, HeroBackgroundMediaSliceCroppedImageBackground, HeroBackgroundMediaSliceVariation, HeroBackgroundMediaSlice, HeroSimpleSliceDefaultPrimary, HeroSimpleSliceDefault, HeroSimpleSliceVariation, HeroSimpleSlice, HeroSplitSliceSplitWithImagePrimary, HeroSplitSliceSplitWithImage, HeroSplitSliceVariation, HeroSplitSlice, HorizontalDividerSliceDefault, HorizontalDividerSliceVariation, HorizontalDividerSlice, IFrameSliceDefaultPrimary, IFrameSliceDefault, IFrameSliceFullScreenPrimary, IFrameSliceFullScreen, IFrameSliceVariation, IFrameSlice, ImageSliceDefaultPrimary, ImageSliceDefault, ImageSliceVariation, ImageSlice, ImageCollageSliceDefaultPrimary, ImageCollageSliceDefaultItem, ImageCollageSliceDefault, ImageCollageSliceVariation, ImageCollageSlice, ImageGallerySliceDefaultItem, ImageGallerySliceDefault, ImageGallerySliceVariation, ImageGallerySlice, IubendaDocumentSliceDefaultPrimary, IubendaDocumentSliceDefault, IubendaDocumentSliceVariation, IubendaDocumentSlice, JobsOverviewSliceDefaultPrimary, JobsOverviewSliceDefaultItem, JobsOverviewSliceDefault, JobsOverviewSliceVariation, JobsOverviewSlice, LogoSliderSliceDefaultPrimary, LogoSliderSliceDefaultItem, LogoSliderSliceDefault, LogoSliderSliceVariation, LogoSliderSlice, NewsPostOverviewSliceDefault, NewsPostOverviewSliceVariation, NewsPostOverviewSlice, PortfolioCompanyFeaturedSliceRowsItem, PortfolioCompanyFeaturedSliceRows, PortfolioCompanyFeaturedSliceCarouselPrimary, PortfolioCompanyFeaturedSliceCarouselItem, PortfolioCompanyFeaturedSliceCarousel, PortfolioCompanyFeaturedSliceVariation, PortfolioCompanyFeaturedSlice, PortfolioCompanyOverviewSliceDefaultPrimary, PortfolioCompanyOverviewSliceDefault, PortfolioCompanyOverviewSliceVariation, PortfolioCompanyOverviewSlice, RichTextSliceDefaultPrimary, RichTextSliceDefault, RichTextSliceVariation, RichTextSlice, ShowcaseSliceDefaultPrimary, ShowcaseSliceDefaultItem, ShowcaseSliceDefault, ShowcaseSliceVariation, ShowcaseSlice, SocialProofSliceDefaultPrimary, SocialProofSliceDefaultItem, SocialProofSliceDefault, SocialProofSliceSecondaryPrimary, SocialProofSliceSecondaryItem, SocialProofSliceSecondary, SocialProofSliceVariation, SocialProofSlice, SuccessStoriesSliceDefaultPrimary, SuccessStoriesSliceDefaultItem, SuccessStoriesSliceDefault, SuccessStoriesSliceVariation, SuccessStoriesSlice, TeamMemberOverviewSliceDefaultPrimary, TeamMemberOverviewSliceDefault, TeamMemberOverviewSliceVariation, TeamMemberOverviewSlice, TestimonialsSliceDefaultPrimary, TestimonialsSliceDefaultItem, TestimonialsSliceDefault, TestimonialsSliceVariation, TestimonialsSlice, VideoSliceDefaultPrimary, VideoSliceDefault, VideoSliceVariation, VideoSlice };
+        export type { AuthorDocumentData, AuthorDocument, BlogCategoryDocumentData, BlogCategoryDocument, BlogPostDocumentData, BlogPostDocumentDataSlicesSlice, BlogPostDocument, CaseStudyDocumentData, CaseStudyDocumentDataSlicesSlice, CaseStudyDocument, DepartmentDocumentData, DepartmentDocument, FooterSimpleDocumentData, FooterSimpleDocumentDataLinksItem, FooterSimpleDocument, FooterDocumentData, FooterDocumentDataSocialMediaLinksItem, FooterDocumentDataSlicesSlice, FooterDocument, FormDocumentData, FormDocumentDataSlicesSlice, FormDocument, HomePageDocumentData, HomePageDocumentDataSlicesSlice, HomePageDocument, JobPostDocumentData, JobPostDocumentDataSlicesSlice, JobPostDocument, LocaleConfigDocumentData, LocaleConfigDocument, NavBarDocumentData, NavBarDocumentDataNavLinksItem, NavBarDocumentDataButtonsItem, NavBarDocumentDataSlicesSlice, NavBarDocument, PageDocumentData, PageDocumentDataSlicesSlice, PageDocument, PortfolioCompanyIndustrySectorTagDocumentData, PortfolioCompanyIndustrySectorTagDocument, PortfolioCompanyPhaseTagDocumentData, PortfolioCompanyPhaseTagDocument, PortfolioCompanySortingDocumentData, PortfolioCompanySortingDocumentDataPortfolioCompaniesItem, PortfolioCompanySortingDocument, PortfolioCompanyDocumentData, PortfolioCompanyDocumentDataIndustrySectorTagsItem, PortfolioCompanyDocumentDataPhaseTagsItem, PortfolioCompanyDocument, SiteConfigDocumentData, SiteConfigDocument, TeamMemberSortingDocumentData, TeamMemberSortingDocumentDataTeamMembersItem, TeamMemberSortingDocument, TeamMemberDocumentData, TeamMemberDocumentDataPortfolioCompaniesItem, TeamMemberDocumentDataSocialMediaLinksItem, TeamMemberDocument, AllDocumentTypes, AnimatedVideoHeroSliceDefaultPrimary, AnimatedVideoHeroSliceDefaultItem, AnimatedVideoHeroSliceDefault, AnimatedVideoHeroSliceVariation, AnimatedVideoHeroSlice, BlogPostOverviewSliceDefaultPrimary, BlogPostOverviewSliceDefaultItem, BlogPostOverviewSliceDefault, BlogPostOverviewSliceVariation, BlogPostOverviewSlice, CallToActionSliceDefaultPrimary, CallToActionSliceDefault, CallToActionSliceVariation, CallToActionSlice, ContactSliceDefaultPrimary, ContactSliceDefaultItem, ContactSliceDefault, ContactSliceVariation, ContactSlice, ContentSliceSplitWithImagePrimary, ContentSliceSplitWithImage, ContentSliceCroppedImageBackgroundPrimary, ContentSliceCroppedImageBackground, ContentSliceVideoBackgroundPrimary, ContentSliceVideoBackground, ContentSliceVariation, ContentSlice, EmbedSliceDefaultPrimary, EmbedSliceDefault, EmbedSliceVariation, EmbedSlice, FaqsSliceSplitPrimary, FaqsSliceSplitItem, FaqsSliceSplit, FaqsSliceWithImagePrimary, FaqsSliceWithImageItem, FaqsSliceWithImage, FaqsSliceVariation, FaqsSlice, FeaturesSliceDefaultPrimary, FeaturesSliceDefaultItem, FeaturesSliceDefault, FeaturesSliceVariation, FeaturesSlice, FooterLinkColumnSliceDefaultPrimary, FooterLinkColumnSliceDefaultItem, FooterLinkColumnSliceDefault, FooterLinkColumnSliceVariation, FooterLinkColumnSlice, FormElementSliceEmailPrimary, FormElementSliceEmail, FormElementSliceTextInputPrimary, FormElementSliceTextInput, FormElementSliceTextAreaPrimary, FormElementSliceTextArea, FormElementSliceRadioButtonsPrimary, FormElementSliceRadioButtonsItem, FormElementSliceRadioButtons, FormElementSliceNumericSliderPrimary, FormElementSliceNumericSlider, FormElementSliceTogglePrimary, FormElementSliceToggle, FormElementSliceVariation, FormElementSlice, FormLinkSliceDefaultPrimary, FormLinkSliceDefault, FormLinkSliceVariation, FormLinkSlice, HeroBackgroundMediaSliceFullscreenImageBackgroundPrimary, HeroBackgroundMediaSliceFullscreenImageBackground, HeroBackgroundMediaSliceCroppedImageBackgroundPrimary, HeroBackgroundMediaSliceCroppedImageBackground, HeroBackgroundMediaSliceVariation, HeroBackgroundMediaSlice, HeroSimpleSliceDefaultPrimary, HeroSimpleSliceDefault, HeroSimpleSliceVariation, HeroSimpleSlice, HeroSplitSliceSplitWithImagePrimary, HeroSplitSliceSplitWithImage, HeroSplitSliceVariation, HeroSplitSlice, HorizontalDividerSliceDefault, HorizontalDividerSliceVariation, HorizontalDividerSlice, IFrameSliceDefaultPrimary, IFrameSliceDefault, IFrameSliceFullScreenPrimary, IFrameSliceFullScreen, IFrameSliceVariation, IFrameSlice, ImageSliceDefaultPrimary, ImageSliceDefault, ImageSliceVariation, ImageSlice, ImageCollageSliceDefaultPrimary, ImageCollageSliceDefaultItem, ImageCollageSliceDefault, ImageCollageSliceVariation, ImageCollageSlice, ImageGallerySliceDefaultItem, ImageGallerySliceDefault, ImageGallerySliceVariation, ImageGallerySlice, IubendaDocumentSliceDefaultPrimary, IubendaDocumentSliceDefault, IubendaDocumentSliceVariation, IubendaDocumentSlice, JobsOverviewSliceDefaultPrimary, JobsOverviewSliceDefaultItem, JobsOverviewSliceDefault, JobsOverviewSliceVariation, JobsOverviewSlice, LogoSliderSliceDefaultPrimary, LogoSliderSliceDefaultItem, LogoSliderSliceDefault, LogoSliderSliceVariation, LogoSliderSlice, NewsOverviewSliceDefaultItem, NewsOverviewSliceDefault, NewsOverviewSliceVariation, NewsOverviewSlice, NewsPostOverviewSliceDefault, NewsPostOverviewSliceVariation, NewsPostOverviewSlice, PortfolioCompanyFeaturedSliceRowsItem, PortfolioCompanyFeaturedSliceRows, PortfolioCompanyFeaturedSliceCarouselPrimary, PortfolioCompanyFeaturedSliceCarouselItem, PortfolioCompanyFeaturedSliceCarousel, PortfolioCompanyFeaturedSliceVariation, PortfolioCompanyFeaturedSlice, PortfolioCompanyOverviewSliceDefaultPrimary, PortfolioCompanyOverviewSliceDefault, PortfolioCompanyOverviewSliceVariation, PortfolioCompanyOverviewSlice, RichTextSliceDefaultPrimary, RichTextSliceDefault, RichTextSliceVariation, RichTextSlice, ShowcaseSliceDefaultPrimary, ShowcaseSliceDefaultItem, ShowcaseSliceDefault, ShowcaseSliceVariation, ShowcaseSlice, SocialProofSliceDefaultPrimary, SocialProofSliceDefaultItem, SocialProofSliceDefault, SocialProofSliceSecondaryPrimary, SocialProofSliceSecondaryItem, SocialProofSliceSecondary, SocialProofSliceVariation, SocialProofSlice, SuccessStoriesSliceDefaultPrimary, SuccessStoriesSliceDefaultItem, SuccessStoriesSliceDefault, SuccessStoriesSliceVariation, SuccessStoriesSlice, TeamMemberOverviewSliceDefaultPrimary, TeamMemberOverviewSliceDefault, TeamMemberOverviewSliceVariation, TeamMemberOverviewSlice, TestimonialsSliceDefaultPrimary, TestimonialsSliceDefaultItem, TestimonialsSliceDefault, TestimonialsSliceVariation, TestimonialsSlice, VideoSliceDefaultPrimary, VideoSliceDefault, VideoSliceVariation, VideoSlice };
     }
 }

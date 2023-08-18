@@ -22,6 +22,7 @@ import ImageGallery from './ImageGallery';
 import IubendaDocument from './IubendaDocument';
 import JobsOverview from './JobsOverview';
 import LogoSlider from './LogoSlider';
+import NewsOverview from './NewsOverview';
 import NewsPostOverview from './NewsPostOverview';
 import PortfolioCompanyFeatured from './PortfolioCompanyFeatured';
 import PortfolioCompanyOverview from './PortfolioCompanyOverview';
@@ -56,6 +57,7 @@ export {
 	IubendaDocument,
 	JobsOverview,
 	LogoSlider,
+	NewsOverview,
 	NewsPostOverview,
 	PortfolioCompanyFeatured,
 	PortfolioCompanyOverview,
@@ -91,6 +93,7 @@ export const components = {
 	iubenda_document: IubendaDocument,
 	jobs_overview: JobsOverview,
 	logo_slider: LogoSlider,
+	news_overview: NewsOverview,
 	news_post_overview: NewsPostOverview,
 	portfolio_company_featured: PortfolioCompanyFeatured,
 	portfolio_company_overview: PortfolioCompanyOverview,

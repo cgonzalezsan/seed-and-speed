@@ -98,6 +98,9 @@
             },
             "team_member_overview": {
               "type": "SharedSlice"
+            },
+            "news_overview": {
+              "type": "SharedSlice"
             }
           }
         }
