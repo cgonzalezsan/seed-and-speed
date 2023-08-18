@@ -447,22 +447,31 @@ export const componentsConfig: ComponentsConfig =
         content_flex_center: "pt-8 xl:pt-20",
         headline_full:
           "[&>span]:whitespace-nowrap [&>span]:decoration-hyam-primary-600 [&>span]:underline-offset-[10px] md:[&>span]:underline-offset-[15px]",
+
+        //On mobile need to be around 70vh and on desktop full screen
+        //Use Important to ovvide the hyam-layout-full-height
         container_full: cn(
           "flex items-center overflow-hidden",
           "pb-0 pt-0",
-          "md:hyam-layout-full-height min-h-[75vh]",
+          "!h-auto !min-h-[70vh]  md:h-fit lg:!h-screen  landscape:min-h-fit ",
           "mt-4 sm:m-0",
         ),
         //Translating by the heigth of the Navbar so the text is centered
-        content_full:
-          "px-0 md:px-8 -translate-y-[52px] xl:-translate-y-[80px] ",
+        //Adding padding top on landscape otherwise the navbar will cover the text
+        content_full: cn(
+          "-translate-y-[10px] px-0 md:px-8 xl:-translate-y-[80px]",
+          "landscape:pt-20 lg:landscape:pt-0",
+        ),
         subheadline_full: cn(
           "mx-8 max-w-2xl text-left ",
           "mt-8 sm:mt-14 md:mt-32",
         ),
         headline_full_colored:
           "[&>span]:whitespace-nowrap [&>span]:decoration-hyam-primary-600 [&>span]:underline-offset-[10px] md:[&>span]:underline-offset-[15px]",
-        content_full_colored: "",
+        content_full_colored: cn(
+          "-translate-y-[10px] px-0 md:px-8 xl:-translate-y-[80px]",
+          "landscape:pt-20 lg:landscape:pt-0",
+        ),
         subheadline_full_colored: cn(
           "max-w-2xl px-8 font-light lg:px-24",
           "mt-12 mb-6 sm:mt-14 md:mt-16 md:mb-6",
@@ -471,6 +480,7 @@ export const componentsConfig: ComponentsConfig =
           "overflow-hidden bg-hyam-primary-600",
           "flex items-center",
           "hyam-layout-full-height",
+          "!h-auto !min-h-[70vh]  md:h-fit lg:!h-screen  landscape:min-h-fit ",
           "pb-0 pt-0",
           "mt-4 sm:m-0",
         ),
