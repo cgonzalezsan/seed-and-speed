@@ -18,6 +18,7 @@ export type ClientPrismicSliceAnimatedVideoHeroProps = {
   stylesReplace?: Partial<ClientPrismicSliceAnimatedVideoHeroStyles>;
 };
 import Scroll from "packages/hyam-core/svg/scroll.svg";
+import React from "react";
 
 type PrimaryVimeos = {
   vimeo_data_desktop: ResponsiveVideos;
@@ -151,8 +152,10 @@ const _ClientPrismicSliceAnimatedVideoHero = (
           animate={animation}
         >
           {keywords.map(({ keyword }, index) => {
+            //Using react Fragment because with the <></> syntax
+            //is not possible to add a key prop
             return (
-              <>
+              <React.Fragment key={index}>
                 <h1
                   className={
                     index == 1
@@ -184,12 +187,12 @@ const _ClientPrismicSliceAnimatedVideoHero = (
                     <path d="M0 40L80 40" stroke="#1B1E1C" />
                   </motion.svg>
                 </div>
-              </>
+              </React.Fragment>
             );
           })}
-          {keywords.map(({ keyword }) => {
+          {keywords.map(({ keyword }, index) => {
             return (
-              <>
+              <React.Fragment key={index}>
                 <h1 className="hyam-text-h1 h-full text-m-6xl text-hyam-black/25 transition duration-1000 sm:text-6xl">
                   {keyword}
                 </h1>
@@ -214,7 +217,7 @@ const _ClientPrismicSliceAnimatedVideoHero = (
                     <path d="M0 40L80 40" stroke="#1B1E1C" />
                   </motion.svg>
                 </div>
-              </>
+              </React.Fragment>
             );
           })}
         </motion.div>
