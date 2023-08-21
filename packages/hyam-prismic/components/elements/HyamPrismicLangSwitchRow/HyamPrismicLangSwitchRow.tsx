@@ -1,14 +1,11 @@
 import cn from "classnames";
-import { useContext } from "react";
 import _ from "lodash";
 import { useRouter } from "next/router";
 import { withConfigure } from "hyam-core/utils/withConfigure";
 import { styles as moduleStyles, HyamPrismicLangSwitchRowStyles } from "./styles";
-import { HyamPrismicGlobalData } from "hyam-prismic/components";
 import Globe from "hyam-core/svg/globe-24px.svg";
 import globalData from "data/globalData.json";
-import { linkResolverAltLang } from "hyam-prismic/utils/linkResolver";
-import Cookie from "js-cookie";
+import { useSwitchLang } from "hyam-prismic/utils/locale";
 
 const { all_languages } = globalData;
 
@@ -21,10 +18,9 @@ export type HyamPrismicLangSwitchRowProps = {
 const _HyamPrismicLangSwitchRow = (props: HyamPrismicLangSwitchRowProps) => {
   const _styles = props.styles as HyamPrismicLangSwitchRowStyles;
   const { variation = "light" } = props;
+  const { switchLang } = useSwitchLang();
 
   const router = useRouter();
-  const { page } = useContext(HyamPrismicGlobalData);
-
   const locale = router.locale;
 
   const styles = _.mapValues(_styles, (style, styleKey) => {
@@ -52,13 +48,7 @@ const _HyamPrismicLangSwitchRow = (props: HyamPrismicLangSwitchRowProps) => {
             className={cn(styles.button_label, {
               [styles.button_label_selected]: isCurrentLang,
             })}
-            onClick={() => {
-              if (isCurrentLang || !page) return;
-              const url = linkResolverAltLang(page, lang as string);
-
-              Cookie.set("NEXT_LOCALE", lang || "");
-              router.push(url, url, { locale: lang });
-            }}
+            onClick={() => switchLang(lang)}
           >
             {langLabel}
           </div>

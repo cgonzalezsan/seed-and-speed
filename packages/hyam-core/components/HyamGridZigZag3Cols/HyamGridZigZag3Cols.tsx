@@ -11,7 +11,7 @@ export type HyamGridZigZag3ColsProps = {
 };
 
 function useAnimations(ref: RefObject<HTMLElement>) {
-  const { scrollYProgress } = useScroll({ target: ref });
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["-500px start", "end"] });
 
   return [
     useTransform(scrollYProgress, [0, 1], ["0px", "0px"]),
