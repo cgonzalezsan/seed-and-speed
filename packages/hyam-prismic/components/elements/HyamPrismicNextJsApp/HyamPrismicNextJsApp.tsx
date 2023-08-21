@@ -92,7 +92,7 @@ export function HyamPrismicNextJsApp({
           >
             <FormspreeProvider project={process.env.NEXT_PUBLIC_FORMSPREE_PROJECT}>
               <HyamPrismicGlobalData.Provider
-                value={{ page: { ...doc, data: { ...doc.data, slices: null } } }}
+                value={{ page: { ...doc, data: { ...doc?.data, slices: null } } }}
               >
                 <HyamGridGuide />
                 <AnimatePresence mode="wait">
