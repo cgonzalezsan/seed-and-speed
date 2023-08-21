@@ -5,6 +5,19 @@ import { useRouter } from "next/router";
 import { HyamPrismicGlobalData } from "hyam-prismic/components";
 import { linkResolverAltLang } from "hyam-prismic/utils/linkResolver";
 
+/**
+ * Updates Usercentrics language only if Usercentrics is defined for the app
+ */
+const switchLangUsercentrics = (lang: string) => {
+  const windowAny = window as any;
+
+  if (!windowAny?.UC_UI?.updateLanguage) return;
+
+  const [shortLang] = lang.split("-");
+
+  windowAny.UC_UI.updateLanguage(shortLang);
+};
+
 export const useSwitchLang = () => {
   const router = useRouter();
   const { page } = useContext(HyamPrismicGlobalData);
@@ -19,6 +32,8 @@ export const useSwitchLang = () => {
 
       Cookie.set("NEXT_LOCALE", lang || "");
       router.push(url, url, { locale: lang });
+
+      switchLangUsercentrics(lang);
     },
     [router.asPath, page?.uid, page?.url],
   );

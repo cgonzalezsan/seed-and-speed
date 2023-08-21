@@ -1,7 +1,6 @@
 import { useContext, useState } from "react";
 import { motion } from "framer-motion";
 import _ from "lodash";
-import Cookie from "js-cookie";
 import { useRouter } from "next/router";
 import { withConfigure } from "hyam-core/utils/withConfigure";
 import globalData from "data/globalData.json";
@@ -11,12 +10,12 @@ import {
   animationProps,
   HyamPrismicLangSwitchDropdownStyles,
 } from "./styles";
-import { linkResolverAltLang } from "hyam-prismic/utils/linkResolver";
 import Globe from "hyam-core/svg/globe-24px.svg";
 import ChevronUp from "hyam-core/svg/chevron-up-24px.svg";
 import { HyamPrismicGlobalData } from "hyam-prismic/components";
 import { useEventListener } from "hyam-core/utils/eventTarget";
 import { classNamesWithMerge as cn } from "hyam-core/utils/tailwindMerge";
+import { useSwitchLang } from "hyam-prismic/utils/locale";
 
 export type HyamPrismicLangSwitchDropdownProps = {
   styles?: Partial<HyamPrismicLangSwitchDropdownStyles>;
@@ -31,6 +30,7 @@ const _HyamPrismicLangSwitchDropdown = (props: HyamPrismicLangSwitchDropdownProp
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const router = useRouter();
   const { page } = useContext(HyamPrismicGlobalData);
+  const { switchLang } = useSwitchLang();
 
   const locale = router.locale || "en";
   const currentLang = locale.split("-")[0];
@@ -87,10 +87,7 @@ const _HyamPrismicLangSwitchDropdown = (props: HyamPrismicLangSwitchDropdownProp
                 className={styles.lang_option_label}
                 onClick={() => {
                   if (!page || !dropdownOpen) return;
-                  const url = linkResolverAltLang(page, newLang as string);
-
-                  Cookie.set("NEXT_LOCALE", newLang || "");
-                  router.push(url, url, { locale: newLang });
+                  switchLang(lang);
                 }}
               >
                 {newLang.toUpperCase()}

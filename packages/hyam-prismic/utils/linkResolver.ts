@@ -19,7 +19,9 @@ export const linkResolverAltLang = (doc: LinkResolverDoc, lang: string) => {
 
   if (doc.type === "job_post") return "/jobs/" + altLang.uid;
 
-  if (doc.type === "case_study") return "/case-studies/" + altLang.uid;
+  if (doc.type === "portfolio_company") return "/portfolio/" + altLang.uid;
+
+  if (doc.type === "team_member") return "/team/" + altLang.uid;
 
   return "/";
 };
