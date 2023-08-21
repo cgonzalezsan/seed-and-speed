@@ -31,6 +31,7 @@ export const styles = {
   ),
 
   right_icon_container: "",
+  left_icon_container: "",
   prismic_link_wrapper: "",
   container_contained_secondary: cn(
     "px-12",
