@@ -59,9 +59,9 @@ const _HyamPrismicSliceSocialProof = (props: HyamPrismicSliceSocialProofProps) =
         }}
       />
       <div className={styles.content_grid}>
-        {_.map(items, (item) => {
+        {_.map(items, (item, index) => {
           return (
-            <MotionDiv className={styles_item_container}>
+            <MotionDiv key={index} className={styles_item_container}>
               <div className={styles.item_icon}>
                 <PrismicNextImage
                   width={constants.icon_width}

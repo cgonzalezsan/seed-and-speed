@@ -4,6 +4,7 @@ import NextHead from "next/head";
 import * as prismicH from "@prismicio/helpers";
 import { AnyPageDocument } from "hyam-prismic/types";
 import { getJsonSchema } from "./getJsonSchema";
+import { linkResolverAltLang } from "hyam-prismic/utils/linkResolver";
 
 export type HyamPrismicSeoHeadProps = {
   page: AnyPageDocument;
@@ -11,13 +12,6 @@ export type HyamPrismicSeoHeadProps = {
 };
 
 const rootUrl = `https://www.${process.env.NEXT_PUBLIC_DOMAIN_URL}`;
-
-type GetUrlProps = { root: string; lang: string; url?: string; defaultLang: string };
-const getUrl = ({ root, lang, url, defaultLang }: GetUrlProps) => {
-  if (lang === defaultLang) return urlJoin(root, url);
-
-  return urlJoin(root, lang, url);
-};
 
 export const HyamPrismicSeoHead = (props: HyamPrismicSeoHeadProps) => {
   const { page, defaultLanguage } = props;
@@ -32,19 +26,13 @@ export const HyamPrismicSeoHead = (props: HyamPrismicSeoHeadProps) => {
   const meta_title = data?.meta_title || "";
   const meta_description = data?.meta_description || "";
   const [shortLang] = lang.split("-");
-  const [shortDefaultLang] = defaultLanguage.split("-");
 
   const metaImageSrc =
     prismicH.asImageSrc(meta_image, {
       w: 1200,
     }) || "";
 
-  const canonicalUrl = getUrl({
-    root: rootUrl,
-    lang: shortLang,
-    url,
-    defaultLang: shortDefaultLang,
-  });
+  const canonicalUrl = urlJoin(rootUrl, url);
 
   return (
     <NextHead>
@@ -74,12 +62,13 @@ export const HyamPrismicSeoHead = (props: HyamPrismicSeoHeadProps) => {
       <link rel="alternate" hrefLang={shortLang} href={canonicalUrl} />;
       {_.map(alternate_languages, (altLang, key) => {
         const [altShortLang] = altLang.lang.split("-");
-        const altLangHref = getUrl({
-          root: rootUrl,
-          lang: altShortLang,
-          url: altLang?.uid,
-          defaultLang: shortDefaultLang,
-        });
+        const isDefaultLang = defaultLanguage === altLang.lang;
+        const altLangSlug = linkResolverAltLang(page, altLang.lang);
+        const altLangHref = urlJoin(
+          rootUrl,
+          isDefaultLang ? "" : altShortLang,
+          altLangSlug,
+        );
 
         return (
           <link key={key} rel="alternate" hrefLang={altShortLang} href={altLangHref} />

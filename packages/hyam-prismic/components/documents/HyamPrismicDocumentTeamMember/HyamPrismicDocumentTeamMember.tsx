@@ -69,22 +69,28 @@ const _HyamPrismicDocumentTeamMember = (props: HyamPrismicDocumentTeamMemberProp
         </div>
         <MotionH6 className={styles.tag_headline}>MY INVESTMENTS</MotionH6>
         <MotionDiv className={styles.company_name}>
-          {person.portfolio_companies.map(({ company_name }) => {
-            return <HyamPrismicBadge label={company_name}></HyamPrismicBadge>;
+          {person.portfolio_companies.map(({ company_name }, index) => {
+            return <HyamPrismicBadge key={index} label={company_name}></HyamPrismicBadge>;
           })}
         </MotionDiv>
       </div>
       <div className={styles.information_container}>
         <MotionH6 className={styles.tag_headline}>FOLLOW ME ON</MotionH6>
         <MotionDiv className={styles.social_container}>
-          {person.social_media_links.map(({ social_media_link, social_media_type }) => {
-            let icon = selectIcon(social_media_type, styles);
-            return (
-              <HyamPrismicLink field={social_media_link} className={styles.social_link}>
-                {icon}
-              </HyamPrismicLink>
-            );
-          })}
+          {person.social_media_links.map(
+            ({ social_media_link, social_media_type }, index) => {
+              let icon = selectIcon(social_media_type, styles);
+              return (
+                <HyamPrismicLink
+                  key={index}
+                  field={social_media_link}
+                  className={styles.social_link}
+                >
+                  {icon}
+                </HyamPrismicLink>
+              );
+            },
+          )}
         </MotionDiv>
         <MotionH6 className={styles.tag_headline}>LIKES TO TALK ABOUT</MotionH6>
         <MotionDiv className={styles.passions_container}>

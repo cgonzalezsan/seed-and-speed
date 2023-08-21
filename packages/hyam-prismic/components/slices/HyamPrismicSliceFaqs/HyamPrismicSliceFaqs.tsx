@@ -80,7 +80,11 @@ export const _HyamPrismicSliceFaqs = ({
       <div className={styles.right_container}>
         {_.map(items, (item, index) => {
           return (
-            <div className={styles.item_container} onClick={() => handleAccordion(index)}>
+            <div
+              key={index}
+              className={styles.item_container}
+              onClick={() => handleAccordion(index)}
+            >
               <div className={styles.item_heading}>
                 <h6 className={styles.item_question}>{item.question}</h6>
                 <div
