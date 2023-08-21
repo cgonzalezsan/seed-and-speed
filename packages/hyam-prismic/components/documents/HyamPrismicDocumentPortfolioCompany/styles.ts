@@ -52,7 +52,7 @@ export const styles = {
     "xl-less:-mt-hyam-navbar-h-sm",
     "xl-less:hyam-layout-full-width",
     "col-span-2 md:col-span-6 xl:col-span-5",
-    "aspect-square",
+    "aspect-square overflow-hidden",
   ),
 
   hero_content_container: cn(

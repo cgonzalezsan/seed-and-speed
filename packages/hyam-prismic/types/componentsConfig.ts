@@ -21,7 +21,7 @@ import {
   HyamPrismicPortfolioCompanyTagsProps,
 } from "hyam-prismic/components";
 
-import { HyamLayoutProps } from "hyam-core/components";
+import { HyamLayoutProps, HyamPage404Props } from "hyam-core/components";
 
 export type ComponentsConfig = {
   // hyam-prismic/components
@@ -49,4 +49,5 @@ export type ComponentsConfig = {
 
   // hyam-core/components
   HyamLayout?: Partial<HyamLayoutProps>;
+  HyamPage404?: Partial<HyamPage404Props>;
 };

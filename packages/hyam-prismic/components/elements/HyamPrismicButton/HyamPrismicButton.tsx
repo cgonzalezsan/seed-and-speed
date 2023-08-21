@@ -20,12 +20,13 @@ export type HyamPrismicButtonProps = {
     | null;
   onClick?: () => void;
   buttonType?: "button" | "submit";
-  rightIcon?: JSX.Element;
+  leftIcon?: JSX.Element | null;
+  rightIcon?: JSX.Element | null;
   rightIconExternalLink?: JSX.Element;
 };
 
 const _HyamPrismicButton = (props: HyamPrismicButtonProps) => {
-  const { children, field, href, onClick, buttonType = "button" } = props;
+  const { children, field, href, onClick, buttonType = "button", leftIcon } = props;
   const variant = props.variant || "Contained Button";
   const styles = props.styles as HyamPrismicButtonStyles;
   const styles_container = cn(
@@ -53,6 +54,7 @@ const _HyamPrismicButton = (props: HyamPrismicButtonProps) => {
       className={styles.prismic_link_wrapper}
     >
       <button type={buttonType} className={styles_container}>
+        {leftIcon && <span className={styles.left_icon_container}>{leftIcon}</span>}
         {children}
         {rightIcon && <span className={styles.right_icon_container}>{rightIcon}</span>}
       </button>

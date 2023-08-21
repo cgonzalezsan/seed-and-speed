@@ -2,6 +2,7 @@ import cn from "classnames";
 import { ComponentsConfig } from "hyam-prismic/types/componentsConfig";
 import Hamburger from "src/svg/hamburger-36px.svg";
 import HamburgerClose from "src/svg/hamburger-close-36px.svg";
+import ArrowLeftGreen16px from "src/svg/arrow-left-green-16px.svg";
 
 const slice_rich_text_children = cn(
   "col-span-2 md:col-span-6 xl:col-span-6",
@@ -15,6 +16,12 @@ const slice_rich_text_heading = cn(
 
 export const componentsConfig: ComponentsConfig =
   {
+    HyamPage404: {
+      buttonProps: {
+        leftIcon: <ArrowLeftGreen16px />,
+        variant: "Contained Secondary Button",
+      },
+    },
     HyamPrismicPortfolioCompanyTags: {
       styles: {
         container: "w-fit inline",

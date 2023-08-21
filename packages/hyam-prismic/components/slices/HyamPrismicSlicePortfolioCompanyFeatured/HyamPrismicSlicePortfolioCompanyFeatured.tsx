@@ -176,8 +176,8 @@ const CarouselPortfolioCompanyFeatured = ({
       {/* Carousel */}
       <div className={styles.carousel_container}>
         <Carousel slidesToShow={number_of_company} {...carouselOptions}>
-          {portfolio_companies.map(({ portfolio_company }) => {
-            return <CardCompany portfolio_company={portfolio_company} />;
+          {portfolio_companies.map(({ portfolio_company }, index) => {
+            return <CardCompany key={index} portfolio_company={portfolio_company} />;
           })}
         </Carousel>
       </div>

@@ -16,6 +16,7 @@ import {
 } from "hyam-prismic/components";
 import { PrismicImage } from "@prismicio/react";
 import { MotionDiv, MotionP } from "hyam-core/components";
+import React from "react";
 
 export type HyamPrismicSlicePortfolioCompanyOverviewProps = {
   slice: PortfolioCompanyOverviewSlice;
@@ -37,12 +38,13 @@ const _HyamPrismicSlicePortfolioCompanyOverview = (
     return <div>PortfolioCompanyOverview: Missing Data</div>;
   return (
     <div className={styles.container}>
-      {portfolio_companies.map(({ portfolio_company }) => {
+      {portfolio_companies.map(({ portfolio_company }, index) => {
         // console.log("___ portfolio", portfolio_company);
         const { data: company } = portfolio_company;
-
+        //React.Fragment is used because it is not possible to add a key
+        //props using this syntax <></>
         return (
-          <>
+          <React.Fragment key={index}>
             <MotionDiv className={styles.company_container}>
               <MotionDiv className={styles.image_container}>
                 <PrismicImage
@@ -75,7 +77,7 @@ const _HyamPrismicSlicePortfolioCompanyOverview = (
                 <HyamPrismicButton href={portfolio_company.url}>More</HyamPrismicButton>
               </MotionDiv>
             </MotionDiv>
-          </>
+          </React.Fragment>
         );
       })}
     </div>

@@ -59,7 +59,7 @@ const TeamCard = ({
             viewBox="0 0 16 17"
             fill="none"
           >
-            <g clip-path="url(#clip0_4384_1874)">
+            <g>
               <path d="M7.2 0.984375H8.8V16.9944H7.2V0.984375Z" />
               <path d="M16 8.18888V9.78988H0L8.74228e-08 8.18888H16Z" />
             </g>
