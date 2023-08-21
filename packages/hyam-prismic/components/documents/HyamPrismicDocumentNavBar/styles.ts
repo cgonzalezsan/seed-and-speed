@@ -11,7 +11,9 @@ export const styles = {
     "bg-hyam-white",
     "transition-colors duration-1000",
   ),
-  container_home_page: "",
+  container_color_primary: cn(
+    "bg-hyam-primary-600 xl:bg-hyam-primary-600",
+  ),
   container_scroll_top: "",
 
   logo_container: cn(
@@ -56,7 +58,6 @@ export const styles = {
   link_active: "underline",
 
   button: "ml-2 xl:ml-0",
-  button_home_page: "",
 };
 
 export type HyamPrismicDocumentNavBarStyle =

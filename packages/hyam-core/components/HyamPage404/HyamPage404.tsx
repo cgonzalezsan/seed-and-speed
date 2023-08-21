@@ -17,12 +17,16 @@ export const _HyamPage404 = (props: HyamPage404Props) => {
   return (
     <div className={styles.container}>
       <h1 className={styles.headline}>404</h1>
-      <p className={styles.message}>
-        <FormattedMessage id="page_404_error_message" />
-      </p>
-      <HyamPrismicButton rightIcon={null} leftIcon={<ArrowLeft />} {...buttonProps}>
-        <FormattedMessage id="page_404_button_label" />
-      </HyamPrismicButton>
+      <div className={styles.content}>
+        <p className={styles.message}>
+          <FormattedMessage id="page_404_error_message" />
+        </p>
+        <div className={styles.button_container}>
+          <HyamPrismicButton rightIcon={null} leftIcon={<ArrowLeft />} {...buttonProps}>
+            <FormattedMessage id="page_404_button_label" />
+          </HyamPrismicButton>
+        </div>
+      </div>
     </div>
   );
 };

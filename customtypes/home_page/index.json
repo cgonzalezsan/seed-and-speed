@@ -5,13 +5,6 @@
   "status": true,
   "json": {
     "Main": {
-      "test_field": {
-        "type": "Text",
-        "config": {
-          "label": "Test Field",
-          "placeholder": ""
-        }
-      },
       "slices": {
         "type": "Slices",
         "fieldset": "Slice Zone",
@@ -75,6 +68,26 @@
         }
       }
     },
+    "Layout": {
+      "nav_bar_color": {
+        "type": "Select",
+        "config": {
+          "label": "Nav Bar Color",
+          "placeholder": "",
+          "options": ["Default", "Primary"],
+          "default_value": "Default"
+        }
+      },
+      "nav_bar_hide_buttons": {
+        "type": "Boolean",
+        "config": {
+          "label": "Nav Bar Hide Buttons",
+          "placeholder_false": "false",
+          "placeholder_true": "true",
+          "default_value": false
+        }
+      }
+    },
     "SEO": {
       "meta_title": {
         "type": "Text",
@@ -101,3 +114,4 @@
     }
   }
 }
+

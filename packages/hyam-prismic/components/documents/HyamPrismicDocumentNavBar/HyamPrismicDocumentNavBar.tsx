@@ -1,4 +1,4 @@
-import { useEffect, useState, useRef, ComponentType } from "react";
+import { useContext, useEffect, useState, useRef, ComponentType } from "react";
 import { motion } from "framer-motion";
 import { useScrollPosition } from "@n8tb1t/use-scroll-position";
 import _ from "lodash";
@@ -17,6 +17,7 @@ import {
   HyamPrismicDocumentNavBar_Drawer,
   HyamPrismicLangSwitchDropdown,
   HyamPrismicLangSwitchRow,
+  HyamPrismicGlobalData,
 } from "hyam-prismic/components";
 import {
   useEventListener,
@@ -38,9 +39,14 @@ export type HyamPrismicDocumentNavBarProps = {
 
 const _HyamPrismicDocumentNavBar = (props: HyamPrismicDocumentNavBarProps) => {
   const { document, langSwitchUi = "dropdown", Hamburger = HamburgerOpen } = props;
+
   if (!document?.data) return <div>HyamPrismicDocumentNavBar: Missing data</div>;
 
   const styles = props.styles as HyamPrismicDocumentNavBarStyle;
+  const { page } = useContext(HyamPrismicGlobalData);
+
+  const nav_bar_color = page?.data?.nav_bar_color || "Default";
+  const nav_bar_hide_buttons = page?.data?.nav_bar_hide_buttons || false;
 
   const [showBar, setShowBar] = useState(true);
   const { routeStatusAction } = useOnRouteChange();
@@ -83,7 +89,6 @@ const _HyamPrismicDocumentNavBar = (props: HyamPrismicDocumentNavBarProps) => {
   );
 
   const { asPath } = useRouter();
-  const isHomePage = asPath === "/";
   const animations = moduleAnimationProps[routeStatusAction];
   const [animationsContainer, setAnimationsContainer] = useState(animations.container);
 
@@ -94,12 +99,9 @@ const _HyamPrismicDocumentNavBar = (props: HyamPrismicDocumentNavBarProps) => {
     });
   }, [routeStatusAction, showBar]);
 
-  // add *_home_page class names so we can target them differently when we're on the home page
-  const styles_button = cn(styles.button, { [styles.button_home_page]: isHomePage });
-
   const styles_container = cn(styles.container, {
-    [styles.container_home_page]: isHomePage,
     [styles.container_scroll_top]: isScrollTop,
+    [styles.container_color_primary]: nav_bar_color === "Primary",
   });
 
   return (
@@ -142,16 +144,17 @@ const _HyamPrismicDocumentNavBar = (props: HyamPrismicDocumentNavBarProps) => {
           ) : (
             <HyamPrismicLangSwitchRow />
           )}
-          {_.map(data.buttons, ({ button_link, button_label, button_style }, i) => (
-            <HyamPrismicButton
-              key={i}
-              field={button_link}
-              variant={button_style}
-              styles={{ container: styles_button }}
-            >
-              {button_label}
-            </HyamPrismicButton>
-          ))}
+          {!nav_bar_hide_buttons &&
+            _.map(data.buttons, ({ button_link, button_label, button_style }, i) => (
+              <HyamPrismicButton
+                key={i}
+                field={button_link}
+                variant={button_style}
+                styles={{ container: styles.button }}
+              >
+                {button_label}
+              </HyamPrismicButton>
+            ))}
         </div>
         <Hamburger
           className={styles.hamburger_md}

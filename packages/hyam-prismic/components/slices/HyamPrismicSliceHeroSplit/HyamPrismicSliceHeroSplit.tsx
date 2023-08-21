@@ -4,30 +4,7 @@ import { styles as moduleStyles, HyamPrismicSliceHeroSplitStyles } from "./style
 import { mergeStyles } from "hyam-core/utils";
 import { HyamPrismicButton } from "hyam-prismic/components";
 import { HyamPrismicRichText } from "hyam-prismic/components";
-
-type Defaults = {};
-type ConfigureProps = {
-  styles?: Partial<HyamPrismicSliceHeroSplitStyles>;
-  stylesReplace?: Partial<HyamPrismicSliceHeroSplitStyles>;
-  defaults?: Defaults;
-};
-const config = {
-  styles: moduleStyles,
-  defaults: {} as Defaults,
-};
-const configure = ({
-  styles = {},
-  stylesReplace = {},
-  defaults = {},
-}: ConfigureProps) => {
-  config.styles = mergeStyles(
-    moduleStyles,
-    styles,
-    stylesReplace,
-    "HyamPrismicSliceHeroSplit",
-  );
-  config.defaults = { ...config.defaults, ...defaults };
-};
+import { withConfigure } from "hyam-core/utils/withConfigure";
 
 export type HyamPrismicSliceHeroSplitProps = {
   slice: HeroSplitSlice;
@@ -35,19 +12,14 @@ export type HyamPrismicSliceHeroSplitProps = {
   stylesReplace?: Partial<HyamPrismicSliceHeroSplitStyles>;
 };
 
-export const HyamPrismicSliceHeroSplit = (props: HyamPrismicSliceHeroSplitProps) => {
+export const _HyamPrismicSliceHeroSplit = (props: HyamPrismicSliceHeroSplitProps) => {
   const {
     styles: propsStyles = {},
     slice,
     stylesReplace: propsStylesReplace = {},
   } = props;
+  const styles = props.styles as HyamPrismicSliceHeroSplitStyles;
   const layout = slice.primary.layout || "Left";
-  const styles = mergeStyles(
-    config.styles,
-    propsStyles,
-    propsStylesReplace,
-    "HyamPrismicSliceHeroSplit",
-  );
 
   const styles_image = {
     Left: styles.image_left,
@@ -82,4 +54,11 @@ export const HyamPrismicSliceHeroSplit = (props: HyamPrismicSliceHeroSplitProps)
   );
 };
 
-HyamPrismicSliceHeroSplit.configure = configure;
+export const HyamPrismicSliceHeroSplit = withConfigure<
+  HyamPrismicSliceHeroSplitProps,
+  HyamPrismicSliceHeroSplitStyles
+>({
+  componentName: "HyamPrismicSliceHeroSplit",
+  Component: _HyamPrismicSliceHeroSplit,
+  moduleStyles,
+});

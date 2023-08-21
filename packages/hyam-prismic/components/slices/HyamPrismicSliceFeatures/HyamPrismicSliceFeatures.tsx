@@ -8,6 +8,7 @@ import {
 } from "./styles";
 import { mergeStyles } from "hyam-core/utils";
 import { HyamPrismicHeadlines, HyamPrismicButton } from "hyam-prismic/components";
+import { withConfigure } from "hyam-core/utils/withConfigure";
 
 export type HyamPrismicSliceFeaturesProps = {
   slice: FeaturesSlice;
@@ -16,48 +17,14 @@ export type HyamPrismicSliceFeaturesProps = {
   showButton?: boolean;
 };
 
-type Defaults = {
-  showButton?: boolean;
-};
-type ConfigureProps = {
-  styles?: Partial<HyamPrismicSliceFeaturesStyles>;
-  stylesReplace?: Partial<HyamPrismicSliceFeaturesStyles>;
-  defaults?: Defaults;
-};
-const config = {
-  styles: moduleStyles,
-  defaults: {
-    showButton: true,
-  } as Defaults,
-};
-const configure = ({
-  styles = {},
-  stylesReplace = {},
-  defaults = {},
-}: ConfigureProps) => {
-  config.styles = mergeStyles(
-    moduleStyles,
-    styles,
-    stylesReplace,
-    "HyamPrismicSliceFeatures",
-  );
-  config.defaults = { ...config.defaults, ...defaults };
-};
-
-export const HyamPrismicSliceFeatures = (props: HyamPrismicSliceFeaturesProps) => {
+export const _HyamPrismicSliceFeatures = (props: HyamPrismicSliceFeaturesProps) => {
   const {
     styles: propsStyles = {},
     stylesReplace: propsStylesReplace = {},
     slice,
-    showButton = config.defaults.showButton,
+    showButton,
   } = props;
-
-  const styles = mergeStyles(
-    config.styles,
-    propsStyles,
-    propsStylesReplace,
-    "HyamPrismicSliceFeatures",
-  );
+  const styles = props.styles as HyamPrismicSliceFeaturesStyles;
 
   const { primary, items } = slice;
   const layout = primary.layout || "Split";
@@ -134,6 +101,12 @@ export const HyamPrismicSliceFeatures = (props: HyamPrismicSliceFeaturesProps) =
     </div>
   );
 };
-//
 
-HyamPrismicSliceFeatures.configure = configure;
+export const HyamPrismicSliceFeatures = withConfigure<
+  HyamPrismicSliceFeaturesProps,
+  HyamPrismicSliceFeaturesStyles
+>({
+  componentName: "HyamPrismicSliceFeatures",
+  Component: _HyamPrismicSliceFeatures,
+  moduleStyles,
+});

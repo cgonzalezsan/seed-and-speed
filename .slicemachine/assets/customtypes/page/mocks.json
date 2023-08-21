@@ -1,14 +1,9 @@
 {
-  "footer": {
-    "__TYPE__": "FieldContent",
-    "value": "Footer Simple",
-    "type": "Select"
-  },
   "slices": {
     "__TYPE__": "SliceContentType",
     "value": [
       {
-        "key": "success_stories$6e9ecab1-0712-48cd-84cf-833d2a658ee0",
+        "key": "success_stories$77f8dbab-3e87-42fb-93a9-7b919ebda78e",
         "name": "success_stories",
         "widget": {
           "__TYPE__": "SharedSliceContent",
@@ -16,7 +11,7 @@
           "primary": {
             "eyebrow_headline": {
               "__TYPE__": "FieldContent",
-              "value": "cotton",
+              "value": "planning",
               "type": "Text"
             },
             "headline": {
@@ -25,7 +20,7 @@
                 {
                   "type": "heading2",
                   "content": {
-                    "text": "Practical"
+                    "text": "Separate"
                   }
                 }
               ]
@@ -36,21 +31,21 @@
                 {
                   "type": "heading5",
                   "content": {
-                    "text": "Sugar"
+                    "text": "Remarkable"
                   }
                 }
               ]
             },
             "button_label": {
               "__TYPE__": "FieldContent",
-              "value": "nearby",
+              "value": "flat",
               "type": "Text"
             },
             "button_link": {
               "__TYPE__": "LinkContent",
               "value": {
                 "__TYPE__": "ExternalLink",
-                "url": "https://prismic.io"
+                "url": "http://google.com"
               }
             },
             "button_style": {
@@ -69,13 +64,13 @@
                     "__TYPE__": "ImageContent",
                     "origin": {
                       "id": "main",
-                      "url": "https://images.unsplash.com/photo-1499951360447-b19be8fe80f5",
-                      "width": 5848,
-                      "height": 3899
+                      "url": "https://images.unsplash.com/photo-1571126770897-2d612d1f7b89",
+                      "width": 3456,
+                      "height": 3456
                     },
-                    "url": "https://images.unsplash.com/photo-1499951360447-b19be8fe80f5",
-                    "width": 5848,
-                    "height": 3899,
+                    "url": "https://images.unsplash.com/photo-1571126770897-2d612d1f7b89",
+                    "width": 3456,
+                    "height": 3456,
                     "edit": {
                       "zoom": 1,
                       "crop": {
@@ -91,7 +86,7 @@
                   "eyebrow_headline",
                   {
                     "__TYPE__": "FieldContent",
-                    "value": "yesterday",
+                    "value": "greatest",
                     "type": "Text"
                   }
                 ],
@@ -103,7 +98,7 @@
                       {
                         "type": "heading4",
                         "content": {
-                          "text": "Stopped"
+                          "text": "Ordinary"
                         }
                       }
                     ]
@@ -117,7 +112,7 @@
                       {
                         "type": "heading5",
                         "content": {
-                          "text": "Furniture"
+                          "text": "Jungle"
                         }
                       }
                     ]
@@ -127,7 +122,7 @@
                   "button_label",
                   {
                     "__TYPE__": "FieldContent",
-                    "value": "thirty",
+                    "value": "nine",
                     "type": "Text"
                   }
                 ],
@@ -137,7 +132,7 @@
                     "__TYPE__": "LinkContent",
                     "value": {
                       "__TYPE__": "ExternalLink",
-                      "url": "http://twitter.com"
+                      "url": "https://slicemachine.dev"
                     }
                   }
                 ],
@@ -155,7 +150,7 @@
         }
       },
       {
-        "key": "testimonials$13eeeb34-9afd-485c-bbb4-19441cf870ea",
+        "key": "testimonials$b17f6f13-d1a2-4c00-aab6-243b2fffa1a4",
         "name": "testimonials",
         "widget": {
           "__TYPE__": "SharedSliceContent",
@@ -163,7 +158,7 @@
           "primary": {
             "eyebrow_headline": {
               "__TYPE__": "FieldContent",
-              "value": "nice",
+              "value": "definition",
               "type": "Text"
             },
             "headline": {
@@ -172,7 +167,7 @@
                 {
                   "type": "heading2",
                   "content": {
-                    "text": "Opposite"
+                    "text": "While"
                   }
                 }
               ]
@@ -183,7 +178,7 @@
                 {
                   "type": "heading5",
                   "content": {
-                    "text": "Forgot"
+                    "text": "Nodded"
                   }
                 }
               ]
@@ -201,7 +196,7 @@
                       {
                         "type": "paragraph",
                         "content": {
-                          "text": "Amet tempor aliquip fugiat aliquip eu velit fugiat ut. Officia nostrud esse ipsum labore sit consectetur minim pariatur culpa. Mollit id proident laborum minim excepteur occaecat id labore ullamco voluptate aliquip Lorem."
+                          "text": "Tempor et id magna cupidatat elit voluptate deserunt officia cupidatat magna qui. Est amet irure sunt ad. Ullamco eu cillum cupidatat nisi dolor fugiat culpa."
                         }
                       }
                     ]
@@ -213,13 +208,13 @@
                     "__TYPE__": "ImageContent",
                     "origin": {
                       "id": "main",
-                      "url": "https://images.unsplash.com/photo-1494173853739-c21f58b16055",
-                      "width": 3277,
-                      "height": 4092
+                      "url": "https://images.unsplash.com/photo-1596195689404-24d8a8d1c6ea",
+                      "width": 5000,
+                      "height": 4613
                     },
-                    "url": "https://images.unsplash.com/photo-1494173853739-c21f58b16055",
-                    "width": 3277,
-                    "height": 4092,
+                    "url": "https://images.unsplash.com/photo-1596195689404-24d8a8d1c6ea",
+                    "width": 5000,
+                    "height": 4613,
                     "edit": {
                       "zoom": 1,
                       "crop": {
@@ -235,7 +230,7 @@
                   "name",
                   {
                     "__TYPE__": "FieldContent",
-                    "value": "tropical",
+                    "value": "method",
                     "type": "Text"
                   }
                 ],
@@ -243,7 +238,7 @@
                   "role",
                   {
                     "__TYPE__": "FieldContent",
-                    "value": "how",
+                    "value": "valley",
                     "type": "Text"
                   }
                 ]
@@ -253,7 +248,7 @@
         }
       },
       {
-        "key": "logo_slider$e91dbbde-1103-4b85-8a24-ab07e1c9e632",
+        "key": "logo_slider$d1eb826d-6bbf-4415-a9a2-f9b32ea77fd5",
         "name": "logo_slider",
         "widget": {
           "__TYPE__": "SharedSliceContent",
@@ -261,7 +256,7 @@
           "primary": {
             "eyebrow_headline": {
               "__TYPE__": "FieldContent",
-              "value": "win",
+              "value": "rise",
               "type": "Text"
             },
             "headline": {
@@ -270,7 +265,7 @@
                 {
                   "type": "heading2",
                   "content": {
-                    "text": "Thousand"
+                    "text": "Kitchen"
                   }
                 }
               ]
@@ -281,7 +276,7 @@
                 {
                   "type": "heading5",
                   "content": {
-                    "text": "Memory"
+                    "text": "Couple"
                   }
                 }
               ]
@@ -293,14 +288,14 @@
             },
             "button_label": {
               "__TYPE__": "FieldContent",
-              "value": "table",
+              "value": "lesson",
               "type": "Text"
             },
             "button_link": {
               "__TYPE__": "LinkContent",
               "value": {
                 "__TYPE__": "ExternalLink",
-                "url": "http://google.com"
+                "url": "https://slicemachine.dev"
               }
             }
           },
@@ -314,13 +309,13 @@
                     "__TYPE__": "ImageContent",
                     "origin": {
                       "id": "main",
-                      "url": "https://images.unsplash.com/photo-1537498425277-c283d32ef9db",
-                      "width": 4380,
-                      "height": 2895
+                      "url": "https://images.unsplash.com/photo-1589652717521-10c0d092dea9",
+                      "width": 4752,
+                      "height": 3168
                     },
-                    "url": "https://images.unsplash.com/photo-1537498425277-c283d32ef9db",
-                    "width": 4380,
-                    "height": 2895,
+                    "url": "https://images.unsplash.com/photo-1589652717521-10c0d092dea9",
+                    "width": 4752,
+                    "height": 3168,
                     "edit": {
                       "zoom": 1,
                       "crop": {
@@ -338,7 +333,7 @@
                     "__TYPE__": "LinkContent",
                     "value": {
                       "__TYPE__": "ExternalLink",
-                      "url": "https://prismic.io"
+                      "url": "https://slicemachine.dev"
                     }
                   }
                 ]
@@ -348,7 +343,7 @@
         }
       },
       {
-        "key": "hero_split$77a11fd5-a4c2-4306-aca7-522927986464",
+        "key": "hero_split$516b288c-3879-468f-8472-5acc46a5db90",
         "name": "hero_split",
         "widget": {
           "__TYPE__": "SharedSliceContent",
@@ -360,7 +355,7 @@
                 {
                   "type": "heading1",
                   "content": {
-                    "text": "Hospital"
+                    "text": "Fourth"
                   }
                 }
               ]
@@ -371,39 +366,39 @@
                 {
                   "type": "heading5",
                   "content": {
-                    "text": "Correct"
+                    "text": "South"
                   }
                 }
               ]
             },
             "button_label": {
               "__TYPE__": "FieldContent",
-              "value": "busy",
+              "value": "rain",
               "type": "Text"
             },
             "button_link": {
               "__TYPE__": "LinkContent",
               "value": {
                 "__TYPE__": "ExternalLink",
-                "url": "https://prismic.io"
+                "url": "http://twitter.com"
               }
             },
             "button_style": {
               "__TYPE__": "FieldContent",
-              "value": "Outline Button",
+              "value": "Contained Button",
               "type": "Select"
             },
             "image": {
               "__TYPE__": "ImageContent",
               "origin": {
                 "id": "main",
-                "url": "https://images.unsplash.com/photo-1587653915936-5623ea0b949a",
-                "width": 4000,
-                "height": 4000
+                "url": "https://images.unsplash.com/photo-1560762484-813fc97650a0",
+                "width": 3344,
+                "height": 2509
               },
-              "url": "https://images.unsplash.com/photo-1587653915936-5623ea0b949a",
-              "width": 4000,
-              "height": 4000,
+              "url": "https://images.unsplash.com/photo-1560762484-813fc97650a0",
+              "width": 3344,
+              "height": 2509,
               "edit": {
                 "zoom": 1,
                 "crop": {
@@ -429,7 +424,7 @@
         }
       },
       {
-        "key": "hero_simple$b1fd72b4-74f8-4994-9b82-3a03759caaf5",
+        "key": "hero_simple$297e6e56-4df8-469e-a8f1-1e355d4102ea",
         "name": "hero_simple",
         "widget": {
           "__TYPE__": "SharedSliceContent",
@@ -441,7 +436,7 @@
                 {
                   "type": "heading1",
                   "content": {
-                    "text": "Broken"
+                    "text": "Depth"
                   }
                 }
               ]
@@ -452,14 +447,14 @@
                 {
                   "type": "heading5",
                   "content": {
-                    "text": "Thing"
+                    "text": "Rough"
                   }
                 }
               ]
             },
             "button_label": {
               "__TYPE__": "FieldContent",
-              "value": "win",
+              "value": "toward",
               "type": "Text"
             },
             "button_link": {
@@ -476,7 +471,7 @@
             },
             "layout": {
               "__TYPE__": "FieldContent",
-              "value": "Center",
+              "value": "Full",
               "type": "Select"
             }
           },
@@ -489,7 +484,7 @@
         }
       },
       {
-        "key": "hero_background_media$7daa21c5-1259-4c63-a062-e247003f7145",
+        "key": "hero_background_media$648a0f21-c017-46c1-b5fd-0ebace1b706f",
         "name": "hero_background_media",
         "widget": {
           "__TYPE__": "SharedSliceContent",
@@ -501,7 +496,7 @@
                 {
                   "type": "heading1",
                   "content": {
-                    "text": "Orbit"
+                    "text": "Swimming"
                   }
                 }
               ]
@@ -512,26 +507,26 @@
                 {
                   "type": "heading5",
                   "content": {
-                    "text": "Circle"
+                    "text": "Round"
                   }
                 }
               ]
             },
             "button_label": {
               "__TYPE__": "FieldContent",
-              "value": "lose",
+              "value": "capital",
               "type": "Text"
             },
             "button_link": {
               "__TYPE__": "LinkContent",
               "value": {
                 "__TYPE__": "ExternalLink",
-                "url": "http://google.com"
+                "url": "https://slicemachine.dev"
               }
             },
             "button_style": {
               "__TYPE__": "FieldContent",
-              "value": "Contained Button",
+              "value": "Text Button",
               "type": "Select"
             },
             "image": {
@@ -557,7 +552,7 @@
             },
             "layout": {
               "__TYPE__": "FieldContent",
-              "value": "Center",
+              "value": "Left",
               "type": "Select"
             }
           },
@@ -570,7 +565,7 @@
         }
       },
       {
-        "key": "features$a848f828-469d-43b3-9cd6-7929a812200b",
+        "key": "features$fb832586-a5fa-4832-86fd-9405f9d42d51",
         "name": "features",
         "widget": {
           "__TYPE__": "SharedSliceContent",
@@ -578,7 +573,7 @@
           "primary": {
             "eyebrow_headline": {
               "__TYPE__": "FieldContent",
-              "value": "interior",
+              "value": "cup",
               "type": "Text"
             },
             "headline": {
@@ -587,7 +582,7 @@
                 {
                   "type": "heading2",
                   "content": {
-                    "text": "Forty"
+                    "text": "Thousand"
                   }
                 }
               ]
@@ -598,21 +593,21 @@
                 {
                   "type": "heading5",
                   "content": {
-                    "text": "Worried"
+                    "text": "Beautiful"
                   }
                 }
               ]
             },
             "button_label": {
               "__TYPE__": "FieldContent",
-              "value": "thy",
+              "value": "element",
               "type": "Text"
             },
             "button_link": {
               "__TYPE__": "LinkContent",
               "value": {
                 "__TYPE__": "ExternalLink",
-                "url": "http://google.com"
+                "url": "http://twitter.com"
               }
             },
             "button_style": {
@@ -636,13 +631,13 @@
                     "__TYPE__": "ImageContent",
                     "origin": {
                       "id": "main",
-                      "url": "https://images.unsplash.com/photo-1593642532973-d31b6557fa68",
-                      "width": 8640,
-                      "height": 8640
+                      "url": "https://images.unsplash.com/photo-1571126770897-2d612d1f7b89",
+                      "width": 3456,
+                      "height": 3456
                     },
-                    "url": "https://images.unsplash.com/photo-1593642532973-d31b6557fa68",
-                    "width": 8640,
-                    "height": 8640,
+                    "url": "https://images.unsplash.com/photo-1571126770897-2d612d1f7b89",
+                    "width": 3456,
+                    "height": 3456,
                     "edit": {
                       "zoom": 1,
                       "crop": {
@@ -658,7 +653,7 @@
                   "headline",
                   {
                     "__TYPE__": "FieldContent",
-                    "value": "jack",
+                    "value": "rod",
                     "type": "Text"
                   }
                 ],
@@ -666,7 +661,7 @@
                   "description",
                   {
                     "__TYPE__": "FieldContent",
-                    "value": "parallel",
+                    "value": "ants",
                     "type": "Text"
                   }
                 ]
@@ -676,7 +671,7 @@
         }
       },
       {
-        "key": "content$1f321bd2-2a5f-4ddd-97b3-919f75a01205",
+        "key": "content$202ed01b-259c-474f-a15a-82b399999014",
         "name": "content",
         "widget": {
           "__TYPE__": "SharedSliceContent",
@@ -684,7 +679,7 @@
           "primary": {
             "eyebrow_headline": {
               "__TYPE__": "FieldContent",
-              "value": "notice",
+              "value": "string",
               "type": "Text"
             },
             "headline": {
@@ -693,7 +688,7 @@
                 {
                   "type": "heading2",
                   "content": {
-                    "text": "Matter"
+                    "text": "Happy"
                   }
                 }
               ]
@@ -704,14 +699,14 @@
                 {
                   "type": "paragraph",
                   "content": {
-                    "text": "Aliqua consequat cupidatat pariatur aliqua voluptate pariatur consectetur eiusmod minim ea aliqua nisi voluptate. Duis labore pariatur quis et eiusmod fugiat enim ex enim velit. Duis non incididunt magna enim eu enim eiusmod et qui Lorem est laborum ad veniam do."
+                    "text": "Duis quis voluptate do pariatur exercitation nisi duis consectetur."
                   }
                 }
               ]
             },
             "button_label": {
               "__TYPE__": "FieldContent",
-              "value": "simply",
+              "value": "why",
               "type": "Text"
             },
             "button_link": {
@@ -723,20 +718,20 @@
             },
             "button_style": {
               "__TYPE__": "FieldContent",
-              "value": "Contained Secondary Button",
+              "value": "Text Button",
               "type": "Select"
             },
             "image": {
               "__TYPE__": "ImageContent",
               "origin": {
                 "id": "main",
-                "url": "https://images.unsplash.com/photo-1589652717521-10c0d092dea9",
-                "width": 4752,
-                "height": 3168
+                "url": "https://images.unsplash.com/photo-1576662712957-9c79ae1280f8",
+                "width": 3456,
+                "height": 3456
               },
-              "url": "https://images.unsplash.com/photo-1589652717521-10c0d092dea9",
-              "width": 4752,
-              "height": 3168,
+              "url": "https://images.unsplash.com/photo-1576662712957-9c79ae1280f8",
+              "width": 3456,
+              "height": 3456,
               "edit": {
                 "zoom": 1,
                 "crop": {
@@ -762,7 +757,7 @@
         }
       },
       {
-        "key": "call_to_action$2d6d66b0-c88d-487d-a0bd-f53b5d11d6ad",
+        "key": "call_to_action$c5efb426-c859-454a-bc3a-d16d28c83d54",
         "name": "call_to_action",
         "widget": {
           "__TYPE__": "SharedSliceContent",
@@ -770,7 +765,7 @@
           "primary": {
             "eyebrow_headline": {
               "__TYPE__": "FieldContent",
-              "value": "clearly",
+              "value": "successful",
               "type": "Text"
             },
             "headline": {
@@ -779,7 +774,7 @@
                 {
                   "type": "heading2",
                   "content": {
-                    "text": "Front"
+                    "text": "Fighting"
                   }
                 }
               ]
@@ -790,14 +785,14 @@
                 {
                   "type": "heading5",
                   "content": {
-                    "text": "Power"
+                    "text": "Stream"
                   }
                 }
               ]
             },
             "button_label": {
               "__TYPE__": "FieldContent",
-              "value": "water",
+              "value": "if",
               "type": "Text"
             },
             "button_link": {
@@ -809,12 +804,12 @@
             },
             "button_style": {
               "__TYPE__": "FieldContent",
-              "value": "Text Button",
+              "value": "Contained Button",
               "type": "Select"
             },
             "email": {
               "__TYPE__": "FieldContent",
-              "value": "quickly",
+              "value": "loose",
               "type": "Text"
             }
           },
@@ -827,7 +822,7 @@
         }
       },
       {
-        "key": "social_proof$a2a724bc-4199-48b9-b481-e126772fb97b",
+        "key": "social_proof$ce4809e6-39dd-4c29-aa1f-e06579b0cbc8",
         "name": "social_proof",
         "widget": {
           "__TYPE__": "SharedSliceContent",
@@ -835,7 +830,7 @@
           "primary": {
             "eyebrow_headline": {
               "__TYPE__": "FieldContent",
-              "value": "cattle",
+              "value": "vertical",
               "type": "Text"
             },
             "headline": {
@@ -844,7 +839,7 @@
                 {
                   "type": "heading2",
                   "content": {
-                    "text": "Basis"
+                    "text": "State"
                   }
                 }
               ]
@@ -855,14 +850,14 @@
                 {
                   "type": "heading5",
                   "content": {
-                    "text": "Mistake"
+                    "text": "Helpful"
                   }
                 }
               ]
             },
             "button_label": {
               "__TYPE__": "FieldContent",
-              "value": "hot",
+              "value": "dead",
               "type": "Text"
             },
             "button_link": {
@@ -883,13 +878,13 @@
                     "__TYPE__": "ImageContent",
                     "origin": {
                       "id": "main",
-                      "url": "https://images.unsplash.com/photo-1593642532973-d31b6557fa68",
-                      "width": 8640,
-                      "height": 8640
+                      "url": "https://images.unsplash.com/photo-1544731612-de7f96afe55f",
+                      "width": 6000,
+                      "height": 4000
                     },
-                    "url": "https://images.unsplash.com/photo-1593642532973-d31b6557fa68",
-                    "width": 8640,
-                    "height": 8640,
+                    "url": "https://images.unsplash.com/photo-1544731612-de7f96afe55f",
+                    "width": 6000,
+                    "height": 4000,
                     "edit": {
                       "zoom": 1,
                       "crop": {
@@ -905,7 +900,7 @@
                   "headline",
                   {
                     "__TYPE__": "FieldContent",
-                    "value": "brown",
+                    "value": "library",
                     "type": "Text"
                   }
                 ],
@@ -913,7 +908,7 @@
                   "subheadline",
                   {
                     "__TYPE__": "FieldContent",
-                    "value": "rapidly",
+                    "value": "kids",
                     "type": "Text"
                   }
                 ],
@@ -921,7 +916,7 @@
                   "description",
                   {
                     "__TYPE__": "FieldContent",
-                    "value": "use",
+                    "value": "bare",
                     "type": "Text"
                   }
                 ]
@@ -931,7 +926,7 @@
         }
       },
       {
-        "key": "showcase$698fbaf5-bd47-4a56-abad-0c90682a0474",
+        "key": "showcase$99f52bf7-f687-4c26-961d-6d1371a10428",
         "name": "showcase",
         "widget": {
           "__TYPE__": "SharedSliceContent",
@@ -941,13 +936,13 @@
               "__TYPE__": "ImageContent",
               "origin": {
                 "id": "main",
-                "url": "https://images.unsplash.com/photo-1601933973783-43cf8a7d4c5f",
-                "width": 6597,
-                "height": 4398
+                "url": "https://images.unsplash.com/photo-1587614295999-6c1c13675117",
+                "width": 3810,
+                "height": 5715
               },
-              "url": "https://images.unsplash.com/photo-1601933973783-43cf8a7d4c5f",
-              "width": 6597,
-              "height": 4398,
+              "url": "https://images.unsplash.com/photo-1587614295999-6c1c13675117",
+              "width": 3810,
+              "height": 5715,
               "edit": {
                 "zoom": 1,
                 "crop": {
@@ -960,7 +955,7 @@
             },
             "eyebrow_headline": {
               "__TYPE__": "FieldContent",
-              "value": "rock",
+              "value": "lips",
               "type": "Text"
             },
             "headline": {
@@ -969,7 +964,7 @@
                 {
                   "type": "heading2",
                   "content": {
-                    "text": "Large"
+                    "text": "Finally"
                   }
                 }
               ]
@@ -980,7 +975,7 @@
                 {
                   "type": "heading5",
                   "content": {
-                    "text": "Honor"
+                    "text": "Heading"
                   }
                 }
               ]
@@ -996,13 +991,13 @@
                     "__TYPE__": "ImageContent",
                     "origin": {
                       "id": "main",
-                      "url": "https://images.unsplash.com/photo-1587653915936-5623ea0b949a",
-                      "width": 4000,
-                      "height": 4000
+                      "url": "https://images.unsplash.com/photo-1587840171670-8b850147754e",
+                      "width": 4480,
+                      "height": 4480
                     },
-                    "url": "https://images.unsplash.com/photo-1587653915936-5623ea0b949a",
-                    "width": 4000,
-                    "height": 4000,
+                    "url": "https://images.unsplash.com/photo-1587840171670-8b850147754e",
+                    "width": 4480,
+                    "height": 4480,
                     "edit": {
                       "zoom": 1,
                       "crop": {
@@ -1022,7 +1017,7 @@
                       {
                         "type": "heading6",
                         "content": {
-                          "text": "Already"
+                          "text": "Freedom"
                         }
                       }
                     ]
@@ -1036,7 +1031,7 @@
                       {
                         "type": "paragraph",
                         "content": {
-                          "text": "Elit ad et cupidatat laboris nostrud minim. Eu amet sit reprehenderit minim labore mollit excepteur id pariatur enim eu. Excepteur do exercitation nisi minim sit fugiat reprehenderit officia do."
+                          "text": "Irure ut incididunt aliquip pariatur consequat Lorem consectetur."
                         }
                       }
                     ]
@@ -1048,7 +1043,7 @@
         }
       },
       {
-        "key": "rich_text$7cb46046-a922-4b18-a7a3-b1e72185fac3",
+        "key": "rich_text$4c1399ef-5636-476c-a7bc-e971ac3f9ce2",
         "name": "rich_text",
         "widget": {
           "__TYPE__": "SharedSliceContent",
@@ -1060,7 +1055,7 @@
                 {
                   "type": "paragraph",
                   "content": {
-                    "text": "Reprehenderit ut Lorem pariatur aute in fugiat officia exercitation qui laborum nostrud. Eiusmod aute officia consequat consectetur nisi non commodo incididunt non."
+                    "text": "Aliqua deserunt ullamco qui qui ullamco officia occaecat officia. Deserunt sint veniam elit laboris Lorem."
                   }
                 }
               ]
@@ -1075,7 +1070,7 @@
         }
       },
       {
-        "key": "blog_post_overview$31a744b1-8d3b-4e59-91d7-8d32f1fced3d",
+        "key": "blog_post_overview$ec1eaa4b-6d97-491e-b82a-397242310b7d",
         "name": "blog_post_overview",
         "widget": {
           "__TYPE__": "SharedSliceContent",
@@ -1083,7 +1078,7 @@
           "primary": {
             "eyebrow_headline": {
               "__TYPE__": "FieldContent",
-              "value": "bend",
+              "value": "slight",
               "type": "Text"
             },
             "headline": {
@@ -1092,7 +1087,7 @@
                 {
                   "type": "heading2",
                   "content": {
-                    "text": "Simplest"
+                    "text": "Eventually"
                   }
                 }
               ]
@@ -1103,21 +1098,21 @@
                 {
                   "type": "heading5",
                   "content": {
-                    "text": "Leave"
+                    "text": "Exact"
                   }
                 }
               ]
             },
             "button_label": {
               "__TYPE__": "FieldContent",
-              "value": "ask",
+              "value": "arrange",
               "type": "Text"
             },
             "button_link": {
               "__TYPE__": "LinkContent",
               "value": {
                 "__TYPE__": "ExternalLink",
-                "url": "http://google.com"
+                "url": "https://prismic.io"
               }
             }
           },
@@ -1141,7 +1136,7 @@
         }
       },
       {
-        "key": "faqs$c53ef095-8ec2-4b97-ad7c-dc49e7213ffa",
+        "key": "faqs$4845666f-644c-485a-8b7e-54abad906013",
         "name": "faqs",
         "widget": {
           "__TYPE__": "SharedSliceContent",
@@ -1149,7 +1144,7 @@
           "primary": {
             "eyebrow_headline": {
               "__TYPE__": "FieldContent",
-              "value": "student",
+              "value": "your",
               "type": "Text"
             },
             "headline": {
@@ -1158,7 +1153,7 @@
                 {
                   "type": "heading2",
                   "content": {
-                    "text": "Weigh"
+                    "text": "Ahead"
                   }
                 }
               ]
@@ -1169,21 +1164,21 @@
                 {
                   "type": "heading5",
                   "content": {
-                    "text": "Studying"
+                    "text": "Might"
                   }
                 }
               ]
             },
             "button_label": {
               "__TYPE__": "FieldContent",
-              "value": "garden",
+              "value": "silver",
               "type": "Text"
             },
             "button_link": {
               "__TYPE__": "LinkContent",
               "value": {
                 "__TYPE__": "ExternalLink",
-                "url": "http://twitter.com"
+                "url": "http://google.com"
               }
             },
             "button_style": {
@@ -1200,7 +1195,7 @@
                   "question",
                   {
                     "__TYPE__": "FieldContent",
-                    "value": "last",
+                    "value": "gravity",
                     "type": "Text"
                   }
                 ],
@@ -1208,7 +1203,7 @@
                   "answer",
                   {
                     "__TYPE__": "FieldContent",
-                    "value": "bicycle",
+                    "value": "continued",
                     "type": "Text"
                   }
                 ]
@@ -1218,7 +1213,7 @@
         }
       },
       {
-        "key": "jobs_overview$afe1f7ec-f502-4728-be81-09ff603242ce",
+        "key": "jobs_overview$a8ddd8b7-3037-4cfe-9535-5b88144f2a99",
         "name": "jobs_overview",
         "widget": {
           "__TYPE__": "SharedSliceContent",
@@ -1226,7 +1221,7 @@
           "primary": {
             "eyebrow_headline": {
               "__TYPE__": "FieldContent",
-              "value": "press",
+              "value": "differ",
               "type": "Text"
             },
             "headline": {
@@ -1235,7 +1230,7 @@
                 {
                   "type": "heading2",
                   "content": {
-                    "text": "Castle"
+                    "text": "Driven"
                   }
                 }
               ]
@@ -1246,14 +1241,14 @@
                 {
                   "type": "heading5",
                   "content": {
-                    "text": "Burst"
+                    "text": "Chose"
                   }
                 }
               ]
             },
             "job_post_button_label": {
               "__TYPE__": "FieldContent",
-              "value": "bee",
+              "value": "baseball",
               "type": "Text"
             }
           },
@@ -1277,7 +1272,7 @@
         }
       },
       {
-        "key": "i_frame$2d10daa2-48f9-41f6-b6cc-bcaaabdc2486",
+        "key": "i_frame$57e0b78a-0b1d-47e3-88c9-7ad625dec43a",
         "name": "i_frame",
         "widget": {
           "__TYPE__": "SharedSliceContent",
@@ -1285,12 +1280,12 @@
           "primary": {
             "iframe_url": {
               "__TYPE__": "FieldContent",
-              "value": "ocean",
+              "value": "decide",
               "type": "Text"
             },
             "iframe_title": {
               "__TYPE__": "FieldContent",
-              "value": "outline",
+              "value": "breakfast",
               "type": "Text"
             }
           },
@@ -1303,7 +1298,7 @@
         }
       },
       {
-        "key": "form_link$98af1fbc-5186-4468-b212-4b2d939e7202",
+        "key": "form_link$fe9d4ffd-7969-4b45-adfd-6e62b2ff643a",
         "name": "form_link",
         "widget": {
           "__TYPE__": "SharedSliceContent",
@@ -1326,7 +1321,7 @@
         }
       },
       {
-        "key": "iubenda_document$65672f36-7702-46ab-b4f7-22f8bcb62e18",
+        "key": "iubenda_document$91cadd66-0f5b-40f0-b09e-0fc2a595092d",
         "name": "iubenda_document",
         "widget": {
           "__TYPE__": "SharedSliceContent",
@@ -1334,7 +1329,7 @@
           "primary": {
             "document_type": {
               "__TYPE__": "FieldContent",
-              "value": "Terms and Conditions",
+              "value": "Privacy Policy",
               "type": "Select"
             }
           },
@@ -1347,7 +1342,7 @@
         }
       },
       {
-        "key": "contact$4be17b2e-c8bc-4e04-a0f9-ffe9a2a38118",
+        "key": "contact$9643760c-8f55-4ba3-a0f8-40b81098e5e2",
         "name": "contact",
         "widget": {
           "__TYPE__": "SharedSliceContent",
@@ -1355,7 +1350,7 @@
           "primary": {
             "eyebrow_headline": {
               "__TYPE__": "FieldContent",
-              "value": "at",
+              "value": "gate",
               "type": "Text"
             },
             "headline": {
@@ -1364,7 +1359,7 @@
                 {
                   "type": "heading2",
                   "content": {
-                    "text": "Teeth"
+                    "text": "Exchange"
                   }
                 }
               ]
@@ -1375,32 +1370,32 @@
                 {
                   "type": "heading5",
                   "content": {
-                    "text": "Determine"
+                    "text": "Letter"
                   }
                 }
               ]
             },
             "button_label": {
               "__TYPE__": "FieldContent",
-              "value": "whale",
+              "value": "image",
               "type": "Text"
             },
             "button_style": {
               "__TYPE__": "FieldContent",
-              "value": "Contained Button",
+              "value": "Text Button",
               "type": "Select"
             },
             "image": {
               "__TYPE__": "ImageContent",
               "origin": {
                 "id": "main",
-                "url": "https://images.unsplash.com/photo-1547082299-de196ea013d6",
-                "width": 4272,
-                "height": 2848
+                "url": "https://images.unsplash.com/photo-1571126770897-2d612d1f7b89",
+                "width": 3456,
+                "height": 3456
               },
-              "url": "https://images.unsplash.com/photo-1547082299-de196ea013d6",
-              "width": 4272,
-              "height": 2848,
+              "url": "https://images.unsplash.com/photo-1571126770897-2d612d1f7b89",
+              "width": 3456,
+              "height": 3456,
               "edit": {
                 "zoom": 1,
                 "crop": {
@@ -1427,13 +1422,13 @@
                     "__TYPE__": "ImageContent",
                     "origin": {
                       "id": "main",
-                      "url": "https://images.unsplash.com/photo-1493119508027-2b584f234d6c",
-                      "width": 3424,
-                      "height": 3424
+                      "url": "https://images.unsplash.com/photo-1448932223592-d1fc686e76ea",
+                      "width": 3500,
+                      "height": 2338
                     },
-                    "url": "https://images.unsplash.com/photo-1493119508027-2b584f234d6c",
-                    "width": 3424,
-                    "height": 3424,
+                    "url": "https://images.unsplash.com/photo-1448932223592-d1fc686e76ea",
+                    "width": 3500,
+                    "height": 2338,
                     "edit": {
                       "zoom": 1,
                       "crop": {
@@ -1453,7 +1448,7 @@
                       {
                         "type": "heading4",
                         "content": {
-                          "text": "Excited"
+                          "text": "Today"
                         }
                       }
                     ]
@@ -1467,7 +1462,7 @@
                       {
                         "type": "paragraph",
                         "content": {
-                          "text": "Excepteur aliqua sit tempor adipisicing fugiat eiusmod commodo."
+                          "text": "Sint aliquip duis dolore cupidatat commodo aute culpa in magna culpa nulla nostrud aliqua enim."
                         }
                       }
                     ]
@@ -1489,7 +1484,7 @@
         }
       },
       {
-        "key": "horizontal_divider$bdfdfe78-4d54-492c-a978-1c5c69ed3b6d",
+        "key": "horizontal_divider$6d9534e1-925b-43a4-a483-8c0dbb55c175",
         "name": "horizontal_divider",
         "widget": {
           "__TYPE__": "SharedSliceContent",
@@ -1504,7 +1499,7 @@
         }
       },
       {
-        "key": "image_gallery$b59adf41-eb80-4406-af15-89040b1bae47",
+        "key": "image_gallery$c5bab4cd-0e8c-4056-9f4a-76a223af0782",
         "name": "image_gallery",
         "widget": {
           "__TYPE__": "SharedSliceContent",
@@ -1520,13 +1515,13 @@
                     "__TYPE__": "ImageContent",
                     "origin": {
                       "id": "main",
-                      "url": "https://images.unsplash.com/photo-1531771686035-25f47595c87a",
-                      "width": 3024,
-                      "height": 3778
+                      "url": "https://images.unsplash.com/photo-1593642532973-d31b6557fa68",
+                      "width": 8640,
+                      "height": 8640
                     },
-                    "url": "https://images.unsplash.com/photo-1531771686035-25f47595c87a",
-                    "width": 3024,
-                    "height": 3778,
+                    "url": "https://images.unsplash.com/photo-1593642532973-d31b6557fa68",
+                    "width": 8640,
+                    "height": 8640,
                     "edit": {
                       "zoom": 1,
                       "crop": {
@@ -1544,7 +1539,7 @@
         }
       },
       {
-        "key": "image_collage$31ae2027-4f73-48b3-997d-6de8f896a99b",
+        "key": "image_collage$9e2ca8d3-bd4c-4ea0-96d2-9fe2f99df114",
         "name": "image_collage",
         "widget": {
           "__TYPE__": "SharedSliceContent",
@@ -1552,12 +1547,12 @@
           "primary": {
             "headline": {
               "__TYPE__": "FieldContent",
-              "value": "member",
+              "value": "dirt",
               "type": "Text"
             },
             "subheadline": {
               "__TYPE__": "FieldContent",
-              "value": "noted",
+              "value": "death",
               "type": "Text"
             }
           },
@@ -1571,13 +1566,13 @@
                     "__TYPE__": "ImageContent",
                     "origin": {
                       "id": "main",
-                      "url": "https://images.unsplash.com/photo-1448932223592-d1fc686e76ea",
-                      "width": 3500,
-                      "height": 2338
+                      "url": "https://images.unsplash.com/photo-1589652717521-10c0d092dea9",
+                      "width": 4752,
+                      "height": 3168
                     },
-                    "url": "https://images.unsplash.com/photo-1448932223592-d1fc686e76ea",
-                    "width": 3500,
-                    "height": 2338,
+                    "url": "https://images.unsplash.com/photo-1589652717521-10c0d092dea9",
+                    "width": 4752,
+                    "height": 3168,
                     "edit": {
                       "zoom": 1,
                       "crop": {
@@ -1595,7 +1590,7 @@
         }
       },
       {
-        "key": "portfolio_company_overview$0ddac947-8ea5-4b10-9bd3-ec8c23a5ea1f",
+        "key": "portfolio_company_overview$125774eb-2df4-4dd7-a42d-19a3534cdeb9",
         "name": "portfolio_company_overview",
         "widget": {
           "__TYPE__": "SharedSliceContent",
@@ -1603,7 +1598,7 @@
           "primary": {
             "eyebrow_headline": {
               "__TYPE__": "FieldContent",
-              "value": "family",
+              "value": "solution",
               "type": "Text"
             },
             "headline": {
@@ -1612,7 +1607,7 @@
                 {
                   "type": "heading2",
                   "content": {
-                    "text": "Since"
+                    "text": "Replace"
                   }
                 }
               ]
@@ -1623,7 +1618,7 @@
                 {
                   "type": "heading5",
                   "content": {
-                    "text": "White"
+                    "text": "Seldom"
                   }
                 }
               ]
@@ -1645,7 +1640,7 @@
         }
       },
       {
-        "key": "portfolio_company_featured$a45ba5d4-7f02-4618-b21f-a068fae89562",
+        "key": "portfolio_company_featured$4a483b67-d938-453e-9f2d-32a8e2e37ec0",
         "name": "portfolio_company_featured",
         "widget": {
           "__TYPE__": "SharedSliceContent",
@@ -1671,7 +1666,7 @@
         }
       },
       {
-        "key": "news_post_overview$9e5baed0-3ef5-4839-9326-9888dbb06d79",
+        "key": "news_post_overview$b280ddf5-b5ea-43f6-bb13-a70ae11cd6f8",
         "name": "news_post_overview",
         "widget": {
           "__TYPE__": "SharedSliceContent",
@@ -1686,7 +1681,7 @@
         }
       },
       {
-        "key": "team_member_overview$c5cddb06-a8d1-49bf-89bf-a67cf4515273",
+        "key": "team_member_overview$54ebab02-cf0c-4205-9f53-9da409b32724",
         "name": "team_member_overview",
         "widget": {
           "__TYPE__": "SharedSliceContent",
@@ -1709,7 +1704,7 @@
         }
       },
       {
-        "key": "news_overview$3d1e9c3b-5954-4704-aa5b-deda9d7810b4",
+        "key": "news_overview$b9e4626c-9f74-4d7f-b5a3-69246a54f5df",
         "name": "news_overview",
         "widget": {
           "__TYPE__": "SharedSliceContent",
@@ -1725,13 +1720,13 @@
                     "__TYPE__": "ImageContent",
                     "origin": {
                       "id": "main",
-                      "url": "https://images.unsplash.com/photo-1587613865763-4b8b0d19e8ab",
-                      "width": 12288,
-                      "height": 16384
+                      "url": "https://images.unsplash.com/photo-1486312338219-ce68d2c6f44d",
+                      "width": 4076,
+                      "height": 2712
                     },
-                    "url": "https://images.unsplash.com/photo-1587613865763-4b8b0d19e8ab",
-                    "width": 12288,
-                    "height": 16384,
+                    "url": "https://images.unsplash.com/photo-1486312338219-ce68d2c6f44d",
+                    "width": 4076,
+                    "height": 2712,
                     "edit": {
                       "zoom": 1,
                       "crop": {
@@ -1758,7 +1753,7 @@
                   {
                     "__TYPE__": "FieldContent",
                     "type": "Date",
-                    "value": "2022-05-11"
+                    "value": "2018-11-11"
                   }
                 ],
                 [
@@ -1769,7 +1764,7 @@
                       {
                         "type": "paragraph",
                         "content": {
-                          "text": "Irure irure ea pariatur adipisicing. Occaecat id amet pariatur. Nulla ad pariatur nostrud ex laboris mollit voluptate."
+                          "text": "Dolore officia incididunt tempor culpa adipisicing eiusmod Lorem incididunt do nostrud id fugiat eu non quis. Proident cillum dolor nulla laborum do elit anim. Et tempor id amet in velit sit cillum in quis quis proident laborum exercitation."
                         }
                       }
                     ]
@@ -1782,31 +1777,45 @@
       }
     ]
   },
+  "nav_bar_color": {
+    "__TYPE__": "FieldContent",
+    "value": "Default",
+    "type": "Select"
+  },
+  "nav_bar_hide_buttons": {
+    "__TYPE__": "BooleanContent",
+    "value": false
+  },
+  "footer": {
+    "__TYPE__": "FieldContent",
+    "value": "Footer Simple",
+    "type": "Select"
+  },
   "uid": {
     "__TYPE__": "UIDContent",
-    "value": "chief"
+    "value": "lovely"
   },
   "meta_title": {
     "__TYPE__": "FieldContent",
-    "value": "dropped",
+    "value": "official",
     "type": "Text"
   },
   "meta_description": {
     "__TYPE__": "FieldContent",
-    "value": "team",
+    "value": "addition",
     "type": "Text"
   },
   "meta_image": {
     "__TYPE__": "ImageContent",
     "origin": {
       "id": "main",
-      "url": "https://images.unsplash.com/photo-1587614295999-6c1c13675117",
-      "width": 3810,
-      "height": 5715
+      "url": "https://images.unsplash.com/photo-1493119508027-2b584f234d6c",
+      "width": 3424,
+      "height": 3424
     },
-    "url": "https://images.unsplash.com/photo-1587614295999-6c1c13675117",
-    "width": 3810,
-    "height": 5715,
+    "url": "https://images.unsplash.com/photo-1493119508027-2b584f234d6c",
+    "width": 3424,
+    "height": 3424,
     "edit": {
       "zoom": 1,
       "crop": {

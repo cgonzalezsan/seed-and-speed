@@ -12,30 +12,7 @@ import {
   HyamPrismicHeadlines,
   HyamPrismicBadgeSelectRow,
 } from "hyam-prismic/components";
-
-type Defaults = {};
-type ConfigureProps = {
-  styles?: Partial<HyamPrismicSliceJobsOverviewStyles>;
-  stylesReplace?: Partial<HyamPrismicSliceJobsOverviewStyles>;
-  defaults?: Defaults;
-};
-const config = {
-  styles: moduleStyles,
-  defaults: {} as Defaults,
-};
-const configure = ({
-  styles = {},
-  stylesReplace = {},
-  defaults = {},
-}: ConfigureProps) => {
-  config.styles = mergeStyles(
-    moduleStyles,
-    styles,
-    stylesReplace,
-    "HyamPrismicSliceJobsOverview",
-  );
-  config.defaults = { ...config.defaults, ...defaults };
-};
+import { withConfigure } from "hyam-core/utils/withConfigure";
 
 export type HyamPrismicSliceJobsOverviewProps = {
   slice: JobsOverviewSlice;
@@ -61,7 +38,7 @@ const filterItems = (items: JobsOverviewSliceDefaultItem[], selected: string) =>
   return filtered;
 };
 
-export const HyamPrismicSliceJobsOverview = (
+export const _HyamPrismicSliceJobsOverview = (
   props: HyamPrismicSliceJobsOverviewProps,
 ) => {
   const {
@@ -70,13 +47,8 @@ export const HyamPrismicSliceJobsOverview = (
     stylesReplace: propsStylesReplace = {},
   } = props;
   const { primary, items } = slice;
-  const styles = mergeStyles(
-    config.styles,
-    propsStyles,
-    propsStylesReplace,
-    "HyamPrismicSliceJobsOverview",
-  );
 
+  const styles = props.styles as HyamPrismicSliceJobsOverviewStyles;
   // TODO get All from locale
   //      use some id instead of label (All) here?
   const [itemsFiltered, setItemsFiltered] = useState(items);
@@ -107,4 +79,11 @@ export const HyamPrismicSliceJobsOverview = (
   );
 };
 
-HyamPrismicSliceJobsOverview.configure = configure;
+export const HyamPrismicSliceJobsOverview = withConfigure<
+  HyamPrismicSliceJobsOverviewProps,
+  HyamPrismicSliceJobsOverviewStyles
+>({
+  componentName: "HyamPrismicSliceJobsOverview",
+  Component: _HyamPrismicSliceJobsOverview,
+  moduleStyles,
+});
