@@ -34,34 +34,34 @@ const _ClientPrismicSliceNewsOverview = (props: ClientPrismicSliceNewsOverviewPr
 
   return (
     <div className={styles.container}>
-      <div className="hidden sm:block">
+      <div className={styles.desktop_layout}>
         <HyamGridZigZag
           items={slice.items.map((news, index) => {
-            return <NewsCard news={news} key={index} />;
+            return <NewsCard news={news} styles={styles} key={index} />;
           })}
         />
       </div>
-      <div className="block sm:hidden">
+      <div className={styles.mobile_layout}>
         {slice.items.map((news, index) => {
-          return <NewsCard news={news} key={index} />;
+          return <NewsCard news={news} styles={styles} key={index} />;
         })}
       </div>
     </div>
   );
 };
 //Todo remove any
-const NewsCard = ({ news }: any) => {
+const NewsCard = ({ news, styles }: any) => {
   let date = new Date(news.date as string);
   let formatDate = date.toLocaleDateString("en", options as optionsType);
   return (
-    <div className="mb-10 sm:mb-0 sm:px-2">
-      <div className="mb-4 aspect-hyam-169 overflow-hidden">
+    <div className={styles.card_container}>
+      <div className={styles.image_container}>
         <HyamPrismicImage
           field={news.image}
           styles={{ image: "object-cover" }}
         ></HyamPrismicImage>
       </div>
-      <p className="hyam-text-caption mb-1 text-hyam-gray-400">{formatDate}</p>
+      <p className={styles.date}>{formatDate}</p>
       <HyamPrismicRichText motionDisabled field={news.headline}></HyamPrismicRichText>
     </div>
   );
