@@ -7,7 +7,7 @@ export const styles = {
     "md-less:hyam-layout-full-width",
     "mb-16 xl:mb-24",
   ),
-  prevnext: cn("flex", "gap-6"),
+  prevnext: cn("flex", "gap-6", "group"),
 
   prev_text_container_xl: cn(
     "flex flex-col",
@@ -24,18 +24,27 @@ export const styles = {
   prevnext_label_xl: cn(
     "hyam-text-h3",
     "hidden: xl:block",
+    "transition-all duration-300",
+    "underline underline-offset-8",
+    "decoration-transparent group-hover:decoration-hyam-primary-600",
   ),
 
   prev_label_lg: cn(
     "hyam-text-h3",
     "block xl:hidden",
     "md-less:ml-2",
+    "transition-all duration-300",
+    "underline underline-offset-8",
+    "decoration-transparent group-hover:decoration-hyam-primary-600",
   ),
   next_label_lg: cn(
     "hyam-text-h3",
     "block xl:hidden",
     "md-less:mr-2",
     "text-right",
+    "transition-all duration-300",
+    "underline underline-offset-8",
+    "decoration-transparent group-hover:decoration-hyam-primary-600",
   ),
 
   prevnext_company_name: "hyam-text-h5",
