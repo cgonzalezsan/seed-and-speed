@@ -19,31 +19,10 @@ import {
 import Plus from "hyam-core/svg/plus-16px.svg";
 import Minus from "hyam-core/svg/minus-16px.svg";
 import { useBreakpointIndex } from "hyam-core/hooks/useBreakpoint";
+import { withConfigure } from "hyam-core/utils/withConfigure";
 
 type Defaults = {
   headlinesStyles?: Partial<HyamPrismicHeadlinesStyles>;
-};
-type ConfigureProps = {
-  styles?: Partial<HyamPrismicSliceShowcaseStyles>;
-  stylesReplace?: Partial<HyamPrismicSliceShowcaseStyles>;
-  defaults?: Defaults;
-};
-const config = {
-  styles: moduleStyles,
-  defaults: {} as Defaults,
-};
-const configure = ({
-  styles = {},
-  stylesReplace = {},
-  defaults = {},
-}: ConfigureProps) => {
-  config.styles = mergeStyles(
-    moduleStyles,
-    styles,
-    stylesReplace,
-    "HyamPrismicSliceShowcase",
-  );
-  config.defaults = { ...config.defaults, ...defaults };
 };
 
 export type HyamPrismicSliceShowcaseProps = {
@@ -53,19 +32,14 @@ export type HyamPrismicSliceShowcaseProps = {
   headlinesStyles?: Partial<HyamPrismicHeadlinesStyles>;
 };
 
-export const HyamPrismicSliceShowcase = (props: HyamPrismicSliceShowcaseProps) => {
+export const _HyamPrismicSliceShowcase = (props: HyamPrismicSliceShowcaseProps) => {
   const {
     styles: propsStyles = {},
     slice,
     stylesReplace: propsStylesReplace = {},
-    headlinesStyles = config.defaults.headlinesStyles,
+    headlinesStyles,
   } = props;
-  const styles = mergeStyles(
-    config.styles,
-    propsStyles,
-    propsStylesReplace,
-    "HyamPrismicSliceShowcase",
-  );
+  const styles = props.styles as HyamPrismicSliceShowcaseStyles;
 
   const breakpoint = useBreakpointIndex();
   const { items } = slice;
@@ -146,4 +120,11 @@ export const HyamPrismicSliceShowcase = (props: HyamPrismicSliceShowcaseProps) =
   );
 };
 
-HyamPrismicSliceShowcase.configure = configure;
+export const HyamPrismicSliceShowcase = withConfigure<
+  HyamPrismicSliceShowcaseProps,
+  HyamPrismicSliceShowcaseStyles
+>({
+  componentName: "HyamPrismicSliceShowcase",
+  Component: _HyamPrismicSliceShowcase,
+  moduleStyles,
+});

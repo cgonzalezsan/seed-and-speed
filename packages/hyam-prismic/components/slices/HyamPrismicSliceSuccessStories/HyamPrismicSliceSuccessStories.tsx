@@ -11,30 +11,7 @@ import {
 } from "hyam-prismic/components";
 import { styles as moduleStyles, HyamPrismicSliceSuccessStoriesStyles } from "./styles";
 import { mergeStyles } from "hyam-core/utils";
-
-type Defaults = {};
-type ConfigureProps = {
-  styles?: Partial<HyamPrismicSliceSuccessStoriesStyles>;
-  stylesReplace?: Partial<HyamPrismicSliceSuccessStoriesStyles>;
-  defaults?: Defaults;
-};
-const config = {
-  styles: moduleStyles,
-  defaults: {} as Defaults,
-};
-const configure = ({
-  styles = {},
-  stylesReplace = {},
-  defaults = {},
-}: ConfigureProps) => {
-  config.styles = mergeStyles(
-    moduleStyles,
-    styles,
-    stylesReplace,
-    "HyamPrismicSliceSuccessStories",
-  );
-  config.defaults = { ...config.defaults, ...defaults };
-};
+import { withConfigure } from "hyam-core/utils/withConfigure";
 
 type ItemProps = {
   item: SuccessStoriesSliceDefaultItem;
@@ -64,21 +41,12 @@ export type HyamPrismicSliceSuccessStoriesProps = {
   stylesReplace?: Partial<HyamPrismicSliceSuccessStoriesStyles>;
 };
 
-export const HyamPrismicSliceSuccessStories = (
+export const _HyamPrismicSliceSuccessStories = (
   props: HyamPrismicSliceSuccessStoriesProps,
 ) => {
-  const {
-    styles: propsStyles = {},
-    slice,
-    stylesReplace: propsStylesReplace = {},
-  } = props;
+  const { slice, stylesReplace } = props;
   const { primary, items } = slice;
-  const styles = mergeStyles(
-    config.styles,
-    propsStyles,
-    propsStylesReplace,
-    "HyamPrismicSliceSuccessStories",
-  );
+  const styles = props.styles as HyamPrismicSliceSuccessStoriesStyles;
 
   return (
     <div className={styles.container}>
@@ -103,4 +71,11 @@ export const HyamPrismicSliceSuccessStories = (
   );
 };
 
-HyamPrismicSliceSuccessStories.configure = configure;
+export const HyamPrismicSliceSuccessStories = withConfigure<
+  HyamPrismicSliceSuccessStoriesProps,
+  HyamPrismicSliceSuccessStoriesStyles
+>({
+  componentName: "HyamPrismicSliceSuccessStories",
+  Component: _HyamPrismicSliceSuccessStories,
+  moduleStyles,
+});
