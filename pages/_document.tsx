@@ -1,17 +1,11 @@
+import { ScriptHTMLAttributes } from "react";
 import { Html, Head, Main, NextScript } from "next/document";
+import { DocumentProps } from "next/document";
 
-/* USERCENTRICS
-   Hyam url: https://admin.usercentrics.eu/#/v2/implementation/script-tag?settingsId=S0AozriP4GPS69
+export default function Document(props: DocumentProps) {
+  const locale = props?.locale || "en";
+  const shortLocale = locale.substr(0, 2);
 
-DRAFT
-<script id="usercentrics-cmp" src="https://app.usercentrics.eu/browser-ui/latest/loader.js" data-version="preview" data-settings-id="S0AozriP4GPS69" async></script>
-
-LIVE
-<script id="usercentrics-cmp" src="https://app.usercentrics.eu/browser-ui/latest/loader.js" data-settings-id="S0AozriP4GPS69" async></script>
-
-*/
-
-export default function Document() {
   return (
     <Html lang="en">
       <Head>
@@ -19,9 +13,10 @@ export default function Document() {
           id="usercentrics-cmp"
           src="https://app.usercentrics.eu/browser-ui/latest/loader.js"
           data-version="preview"
+          data-language={shortLocale}
           data-settings-id="S0AozriP4GPS69"
           async
-        ></script>
+        />
         {/*
         <script
           async
