@@ -515,17 +515,6 @@ export type FormDocument<Lang extends string = string> = prismicT.PrismicDocumen
 /** Content for Home Page documents */
 interface HomePageDocumentData {
     /**
-     * Test Field field in *Home Page*
-     *
-     * - **Field Type**: Text
-     * - **Placeholder**: *None*
-     * - **API ID Path**: home_page.test_field
-     * - **Tab**: Main
-     * - **Documentation**: https://prismic.io/docs/core-concepts/key-text
-     *
-     */
-    test_field: prismicT.KeyTextField;
-    /**
      * Slice Zone field in *Home Page*
      *
      * - **Field Type**: Slice Zone
@@ -536,6 +525,30 @@ interface HomePageDocumentData {
      *
      */
     slices: prismicT.SliceZone<HomePageDocumentDataSlicesSlice>;
+    /**
+     * Nav Bar Color field in *Home Page*
+     *
+     * - **Field Type**: Select
+     * - **Placeholder**: *None*
+     * - **Default Value**: Default
+     * - **API ID Path**: home_page.nav_bar_color
+     * - **Tab**: Layout
+     * - **Documentation**: https://prismic.io/docs/core-concepts/select
+     *
+     */
+    nav_bar_color: prismicT.SelectField<"Default" | "Primary", "filled">;
+    /**
+     * Nav Bar Hide Buttons field in *Home Page*
+     *
+     * - **Field Type**: Boolean
+     * - **Placeholder**: *None*
+     * - **Default Value**: false
+     * - **API ID Path**: home_page.nav_bar_hide_buttons
+     * - **Tab**: Layout
+     * - **Documentation**: https://prismic.io/docs/core-concepts/boolean
+     *
+     */
+    nav_bar_hide_buttons: prismicT.BooleanField;
     /**
      * Meta Title field in *Home Page*
      *
@@ -908,17 +921,6 @@ export type NavBarDocument<Lang extends string = string> = prismicT.PrismicDocum
 /** Content for Page documents */
 interface PageDocumentData {
     /**
-     * Footer field in *Page*
-     *
-     * - **Field Type**: Select
-     * - **Placeholder**: *None*
-     * - **API ID Path**: page.footer
-     * - **Tab**: Main
-     * - **Documentation**: https://prismic.io/docs/core-concepts/select
-     *
-     */
-    footer: prismicT.SelectField<"Footer Full" | "Footer Simple">;
-    /**
      * Slice Zone field in *Page*
      *
      * - **Field Type**: Slice Zone
@@ -929,6 +931,42 @@ interface PageDocumentData {
      *
      */
     slices: prismicT.SliceZone<PageDocumentDataSlicesSlice>;
+    /**
+     * Nav Bar Color field in *Page*
+     *
+     * - **Field Type**: Select
+     * - **Placeholder**: *None*
+     * - **Default Value**: Default
+     * - **API ID Path**: page.nav_bar_color
+     * - **Tab**: Layout
+     * - **Documentation**: https://prismic.io/docs/core-concepts/select
+     *
+     */
+    nav_bar_color: prismicT.SelectField<"Default" | "Primary", "filled">;
+    /**
+     * Nav Bar Hide Buttons field in *Page*
+     *
+     * - **Field Type**: Boolean
+     * - **Placeholder**: *None*
+     * - **Default Value**: false
+     * - **API ID Path**: page.nav_bar_hide_buttons
+     * - **Tab**: Layout
+     * - **Documentation**: https://prismic.io/docs/core-concepts/boolean
+     *
+     */
+    nav_bar_hide_buttons: prismicT.BooleanField;
+    /**
+     * Footer field in *Page*
+     *
+     * - **Field Type**: Select
+     * - **Placeholder**: *None*
+     * - **Default Value**: Footer Full
+     * - **API ID Path**: page.footer
+     * - **Tab**: Layout
+     * - **Documentation**: https://prismic.io/docs/core-concepts/select
+     *
+     */
+    footer: prismicT.SelectField<"Footer Full" | "Footer Simple", "filled">;
     /**
      * Meta Title field in *Page*
      *

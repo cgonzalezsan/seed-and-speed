@@ -5,17 +5,6 @@
   "status": true,
   "json": {
     "Main": {
-      "footer": {
-        "type": "Select",
-        "config": {
-          "label": "Footer",
-          "placeholder": "",
-          "options": [
-            "Footer Full",
-            "Footer Simple"
-          ]
-        }
-      },
       "slices": {
         "type": "Slices",
         "fieldset": "Slice Zone",
@@ -103,6 +92,41 @@
               "type": "SharedSlice"
             }
           }
+        }
+      }
+    },
+    "Layout": {
+      "nav_bar_color": {
+        "type": "Select",
+        "config": {
+          "label": "Nav Bar Color",
+          "placeholder": "",
+          "options": [
+            "Default",
+            "Primary"
+          ],
+          "default_value": "Default"
+        }
+      },
+      "nav_bar_hide_buttons": {
+        "type": "Boolean",
+        "config": {
+          "label": "Nav Bar Hide Buttons",
+          "placeholder_false": "false",
+          "placeholder_true": "true",
+          "default_value": false
+        }
+      },
+      "footer": {
+        "type": "Select",
+        "config": {
+          "label": "Footer",
+          "placeholder": "",
+          "options": [
+            "Footer Full",
+            "Footer Simple"
+          ],
+          "default_value": "Footer Full"
         }
       }
     },

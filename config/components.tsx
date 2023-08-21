@@ -201,14 +201,8 @@ export const componentsConfig: ComponentsConfig =
         hamburger_sm: "right-2",
 
         link: "text-hyam-black uppercase font-medium",
-        // TODO there's an issue with mergeStyles or twMerge. Classname
-        // "hidden" is removed for the following line:
-        // buttons_container: "grow-0",
-        container_home_page:
-          "!bg-hyam-primary-600",
         container_scroll_top:
           "bg-transparent xl:bg-hyam-beige",
-        button_home_page: "hidden",
       },
       langSwitchUi: "row",
       Hamburger: Hamburger,
