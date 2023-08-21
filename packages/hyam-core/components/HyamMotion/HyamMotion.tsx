@@ -4,19 +4,26 @@ import { animationProps } from "./styles";
 export type HyamMotionProps = {
   className?: string;
   children?: React.ReactNode;
+  motionDisabled?: boolean;
 };
 
 type TagNames = "h1" | "h2" | "h3" | "h4" | "h5" | "h6" | "p" | "ul" | "ol" | "div";
 
-const make = (tagName: TagNames) => {
-  const Motion = motion[tagName];
+const make = (Tag: TagNames) => {
+  const Motion = motion[Tag];
 
   // TODO create simpler withConfigure function that doesn't have styles and
   // stylesReplace
 
   return (props: HyamMotionProps) => {
+    const { motionDisabled = false } = props;
+
+    if (motionDisabled) {
+      return <Tag className={props.className}>{props.children}</Tag>;
+    }
+
     return (
-      <Motion className={props.className} {...animationProps[tagName]}>
+      <Motion className={props.className} {...animationProps[Tag]}>
         {props.children}
       </Motion>
     );

@@ -58,7 +58,7 @@ const _HyamPrismicDocumentFooter = (props: HyamPrismicDocumentFooterProps) => {
           <div className={styles.brand_container}>
             <PrismicNextImage className={styles.brand_logo} field={data.logo} />
             <HyamPrismicRichText
-              animation={false}
+              motionDisabled
               styles={{ all: styles.brand_description }}
               field={data.description}
             />
@@ -74,7 +74,7 @@ const _HyamPrismicDocumentFooter = (props: HyamPrismicDocumentFooterProps) => {
         <div className={styles.bottom_container}>
           {socialMediaLinksPosition === "bottom" && <SocialMediaLinks {...props} />}
           <HyamPrismicRichText
-            animation={false}
+            motionDisabled
             styles={{ all: styles.copyright_information }}
             field={data.copyright_information}
           />
