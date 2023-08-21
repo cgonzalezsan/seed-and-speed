@@ -62,7 +62,7 @@ const NewsCard = ({ news }: any) => {
         ></HyamPrismicImage>
       </div>
       <p className="hyam-text-caption mb-1 text-hyam-gray-400">{formatDate}</p>
-      <HyamPrismicRichText animation={false} field={news.headline}></HyamPrismicRichText>
+      <HyamPrismicRichText motionDisabled field={news.headline}></HyamPrismicRichText>
     </div>
   );
 };
