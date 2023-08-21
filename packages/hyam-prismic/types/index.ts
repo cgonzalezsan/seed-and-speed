@@ -7,8 +7,6 @@ export type AnyPageDocument = {
   lang: string;
   uid?: string;
   url: string;
-  nav_bar_color?: "Primary" | "Default";
-  nav_bar_hide_buttons?: boolean;
   alternate_languages: {
     lang: string;
     type: string;
