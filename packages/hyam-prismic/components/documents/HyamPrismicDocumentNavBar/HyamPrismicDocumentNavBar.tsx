@@ -48,6 +48,9 @@ const _HyamPrismicDocumentNavBar = (props: HyamPrismicDocumentNavBarProps) => {
   const nav_bar_color = page?.data?.nav_bar_color || "Default";
   const nav_bar_hide_buttons = page?.data?.nav_bar_hide_buttons || false;
 
+  console.log("___ nav_bar_color       ", nav_bar_color);
+  console.log("___ nav_bar_hide_buttons", nav_bar_hide_buttons);
+
   const [showBar, setShowBar] = useState(true);
   const { routeStatusAction } = useOnRouteChange();
   const { data } = document;
