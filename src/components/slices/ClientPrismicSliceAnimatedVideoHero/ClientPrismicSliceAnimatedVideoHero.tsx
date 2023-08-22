@@ -49,7 +49,7 @@ const _ClientPrismicSliceAnimatedVideoHero = (
 
   const debouncedWidth = useDebounce(windowSize, 500);
 
-  let animationInterval = stop ? null : durationTime === 0 ? 100 : 5000;
+  let animationInterval = stop ? null : durationTime === 0 ? 15 : 5000;
 
   useInterval(
     () => {
@@ -171,9 +171,10 @@ const _ClientPrismicSliceAnimatedVideoHero = (
                   <motion.svg
                     animate={{ rotateZ: 90 }}
                     transition={{
-                      duration: 1.5,
+                      duration: 1,
                       repeat: Infinity,
-                      repeatDelay: 3.5,
+                      delay: 1.5,
+                      repeatDelay: 4,
                       ease: "easeInOut",
                     }}
                     className="w-full origin-center"
@@ -201,9 +202,10 @@ const _ClientPrismicSliceAnimatedVideoHero = (
                   <motion.svg
                     animate={{ rotateZ: 90 }}
                     transition={{
-                      duration: 1.5,
+                      duration: 1,
                       repeat: Infinity,
-                      repeatDelay: 3.5,
+                      delay: 1.5,
+                      repeatDelay: 4,
                       ease: "easeInOut",
                     }}
                     className="w-full origin-center"
