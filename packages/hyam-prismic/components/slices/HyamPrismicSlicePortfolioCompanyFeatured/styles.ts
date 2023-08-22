@@ -34,11 +34,11 @@ export const styles = {
   carousel_container: " z-50 mt-8",
 
   carousel_left_button: cn(
-    "absolute -bottom-19 z-50 hidden rounded-full border-[1px] border-hyam-black bg-hyam-primary-600 p-2 transition md:block",
+    "button-carousel absolute -bottom-19 z-50 hidden rounded-full border-[1px] border-hyam-black bg-hyam-primary-600 p-2 transition md:block",
     " hover:bg-hyam-black hover:text-hyam-primary-600",
   ),
   carousel_right_button: cn(
-    "absolute -bottom-19 z-50 hidden -translate-x-full rounded-full border-[1px] border-hyam-black bg-hyam-primary-600 p-2 transition md:block",
+    "button-carousel absolute -bottom-19 z-50 hidden -translate-x-full rounded-full border-[1px] border-hyam-black bg-hyam-primary-600 p-2 transition md:block",
     " hover:bg-hyam-black hover:text-hyam-primary-600",
   ),
   carousel_company_container:

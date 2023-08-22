@@ -23,6 +23,7 @@ import Carousel from "nuka-carousel";
 import { PrismicNextImage } from "@prismicio/next";
 import { useWindowSize } from "usehooks-ts";
 import { MotionDiv, MotionH3, MotionP } from "hyam-core/components";
+import cn from "classnames";
 
 export type HyamPrismicSlicePortfolioCompanyFeaturedProps = {
   slice: PortfolioCompanyFeaturedSlice;
@@ -155,9 +156,10 @@ const CarouselPortfolioCompanyFeatured = ({
   const { width: windowWidth } = useWindowSize();
 
   let number_of_company = numberToDisplay(windowWidth);
-
+  const hideCarouselButtons =
+    portfolio_companies.length < 4 ? "[&_.button-carousel]:hidden" : null;
   return (
-    <div className={styles.carousel_container_slice}>
+    <div className={cn(styles.carousel_container_slice, hideCarouselButtons)}>
       <div className={styles.carousel_text_container}>
         <HyamPrismicRichText
           field={slice.primary.headline}
