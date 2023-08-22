@@ -69,8 +69,12 @@ const _HyamPrismicDocumentTeamMember = (props: HyamPrismicDocumentTeamMemberProp
         </div>
         <MotionH6 className={styles.tag_headline}>MY INVESTMENTS</MotionH6>
         <MotionDiv className={styles.company_name}>
-          {person.portfolio_companies.map(({ company_name }, index) => {
-            return <HyamPrismicBadge key={index} label={company_name}></HyamPrismicBadge>;
+          {person.portfolio_companies.map(({ company_name, company_link }, index) => {
+            return (
+              <HyamPrismicLink field={company_link}>
+                <HyamPrismicBadge key={index} label={company_name}></HyamPrismicBadge>
+              </HyamPrismicLink>
+            );
           })}
         </MotionDiv>
       </div>
