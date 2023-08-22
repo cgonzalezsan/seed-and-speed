@@ -5,7 +5,11 @@ import {
   // animationProps as moduleAnimationProps,
   ClientPrismicSliceNewsOverviewStyles,
 } from "./styles";
-import { HyamPrismicImage, HyamPrismicRichText } from "hyam-prismic/components";
+import {
+  HyamPrismicImage,
+  HyamPrismicLink,
+  HyamPrismicRichText,
+} from "hyam-prismic/components";
 import { HyamGridZigZag } from "hyam-core/components";
 
 export type ClientPrismicSliceNewsOverviewProps = {
@@ -54,7 +58,7 @@ const NewsCard = ({ news, styles }: any) => {
   let date = new Date(news.date as string);
   let formatDate = date.toLocaleDateString("en", options as optionsType);
   return (
-    <div className={styles.card_container}>
+    <HyamPrismicLink field={news.link} className={styles.card_container}>
       <div className={styles.image_container}>
         <HyamPrismicImage
           field={news.image}
@@ -63,7 +67,7 @@ const NewsCard = ({ news, styles }: any) => {
       </div>
       <p className={styles.date}>{formatDate}</p>
       <HyamPrismicRichText motionDisabled field={news.headline}></HyamPrismicRichText>
-    </div>
+    </HyamPrismicLink>
   );
 };
 export const ClientPrismicSliceNewsOverview = withConfigure<
