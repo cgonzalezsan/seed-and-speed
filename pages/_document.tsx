@@ -9,6 +9,7 @@ export default function Document(props: DocumentProps) {
   return (
     <Html lang="en">
       <Head>
+        {/* NOTE: usercentrics is now loaded with useUsercentrics()
         <script
           id="usercentrics-cmp"
           src="https://app.usercentrics.eu/browser-ui/latest/loader.js"
@@ -17,7 +18,6 @@ export default function Document(props: DocumentProps) {
           data-settings-id="S0AozriP4GPS69"
           async
         />
-        {/*
         <script
           async
           src="https://www.googletagmanager.com/gtag/js?id=G-VT99HFFH65"

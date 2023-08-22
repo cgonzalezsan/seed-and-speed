@@ -75,6 +75,7 @@ export const _HyamPrismicSliceHeroBackgroundMedia = (
       {variation === "fullscreen_image_background" ? (
         <div className={styles.fullscreen_image_container}>
           <HyamPrismicImage
+            loading="eager"
             fill
             field={slice.primary.image}
             styles={{
