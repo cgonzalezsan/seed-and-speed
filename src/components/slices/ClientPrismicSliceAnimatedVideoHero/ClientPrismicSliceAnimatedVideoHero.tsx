@@ -173,7 +173,7 @@ const _ClientPrismicSliceAnimatedVideoHero = (
                     transition={{
                       duration: 1,
                       repeat: Infinity,
-                      delay: 0.5,
+                      delay: 0.7,
                       repeatDelay: 4,
                       ease: "easeInOut",
                     }}
@@ -204,7 +204,7 @@ const _ClientPrismicSliceAnimatedVideoHero = (
                     transition={{
                       duration: 1,
                       repeat: Infinity,
-                      delay: 0.5,
+                      delay: 0.7,
                       repeatDelay: 4,
                       ease: "easeInOut",
                     }}
