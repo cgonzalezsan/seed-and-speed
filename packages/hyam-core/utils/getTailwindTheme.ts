@@ -6,7 +6,7 @@ import resolveConfig from "tailwindcss/resolveConfig";
 //      Think of alternative, maybe create json file in a npm script
 export const tailwindFullConfig = resolveConfig(tailwindConfig);
 
-const tailwindScreenSizesStrings = tailwindFullConfig?.theme?.screens as {
+export const tailwindScreenSizesStrings = tailwindFullConfig?.theme?.screens as {
   xs: string;
   sm: string;
   md: string;

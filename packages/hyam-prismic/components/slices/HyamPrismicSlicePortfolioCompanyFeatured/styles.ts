@@ -49,7 +49,8 @@ export const styles = {
     "absolute bottom-0 z-10 h-1/5 w-full bg-gradient-to-t from-hyam-black ",
   carousel_overlay:
     "absolute top-0 z-10 h-full w-full bg-black/20 ",
-  carousel_image_container: "h-full w-full",
+  carousel_image_container:
+    "h-full w-full overflow-hidden",
   carousel_image: "h-full w-full",
   carousel_badges_container:
     "absolute left-6 top-4 z-20 ",

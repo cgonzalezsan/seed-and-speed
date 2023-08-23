@@ -38,7 +38,15 @@ const Hero = (props: HyamPrismicDocumentPortfolioCompanyProps) => {
   return (
     <div className={styles.hero_container}>
       <div className={styles.hero_image_container}>
-        <HyamPrismicImage className={styles?.hero_image} field={data?.hero_image} />
+        <HyamPrismicImage
+          className={styles?.hero_image}
+          field={data?.hero_image}
+          sizesByBreakpoint={{
+            sm: 1,
+            lg: 1,
+            xl: 1,
+          }}
+        />
       </div>
       <div className={styles?.hero_content_container}>
         <PrismicNextImage

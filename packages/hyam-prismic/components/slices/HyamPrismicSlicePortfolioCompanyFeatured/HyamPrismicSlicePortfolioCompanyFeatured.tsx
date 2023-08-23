@@ -18,7 +18,6 @@ import {
   HyamPrismicSlicePortfolioCompanyFeaturedStyles,
   styles,
 } from "./styles";
-import { PrismicImage, PrismicRichText } from "@prismicio/react";
 import Carousel from "nuka-carousel";
 import { PrismicNextImage } from "@prismicio/next";
 import { useWindowSize } from "usehooks-ts";
@@ -115,7 +114,14 @@ const RowPortfolioCompanyFeatured = ({
         return (
           <MotionDiv key={itemKey} className={styles.content_container}>
             <div className={styles.image_container}>
-              <HyamPrismicImage field={company?.featured_image}></HyamPrismicImage>
+              <HyamPrismicImage
+                field={company?.featured_image}
+                sizesByBreakpoint={{
+                  sm: 1,
+                  lg: 0.75,
+                  xl: 0.33,
+                }}
+              ></HyamPrismicImage>
             </div>
             <div className={styles.text_container}>
               <MotionH3 className={styles.headline}>{company?.company_name}</MotionH3>
@@ -208,10 +214,15 @@ const CardCompany = ({
       <div className={styles.carousel_bottom_gradient}></div>
       <div className={styles.carousel_overlay}></div>
       <div className={styles.carousel_image_container}>
-        <PrismicNextImage
+        <HyamPrismicImage
           field={company?.featured_image}
           className={styles.carousel_image}
-        ></PrismicNextImage>
+          sizesByBreakpoint={{
+            sm: 0.75,
+            lg: 0.33,
+            xl: 0.25,
+          }}
+        ></HyamPrismicImage>
       </div>
       <div className={styles.carousel_badges_container}>
         <HyamPrismicBadge

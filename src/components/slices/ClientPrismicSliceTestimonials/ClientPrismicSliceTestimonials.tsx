@@ -6,10 +6,9 @@ import {
   ClientPrismicSliceTestimonialsStyles,
 } from "./styles";
 import { PrismicNextImage } from "@prismicio/next";
-import { HyamPrismicHeadlines, HyamPrismicRichText } from "hyam-prismic/components";
+import { HyamPrismicRichText } from "hyam-prismic/components";
 import { AnimatePresence, motion } from "framer-motion";
 import { useEffect, useState } from "react";
-import { set } from "lodash";
 
 export type ClientPrismicSliceTestimonialsProps = {
   slice: TestimonialsSlice;

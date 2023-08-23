@@ -49,6 +49,11 @@ const TeamCard = ({
         <HyamPrismicImage
           className={styles?.image}
           field={member?.profile_image}
+          sizesByBreakpoint={{
+            sm: 1,
+            lg: 1,
+            xl: 1,
+          }}
         ></HyamPrismicImage>
         <span className={styles.button}>
           <svg
