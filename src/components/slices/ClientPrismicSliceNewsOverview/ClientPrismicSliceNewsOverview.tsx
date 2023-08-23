@@ -64,9 +64,9 @@ const NewsCard = ({ news, styles }: any) => {
           field={news.image}
           styles={{ image: "object-cover" }}
           sizesByBreakpoint={{
-            sm: 1,
-            lg: 1,
-            xl: 1,
+            sm: 0.5,
+            lg: 0.5,
+            xl: 0.33,
           }}
         ></HyamPrismicImage>
       </div>
