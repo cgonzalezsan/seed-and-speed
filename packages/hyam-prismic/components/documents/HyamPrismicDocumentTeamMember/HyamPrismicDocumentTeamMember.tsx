@@ -5,7 +5,6 @@ import {
 import { withConfigure } from "hyam-core/utils/withConfigure";
 import Twitter from "hyam-core/svg/twitter-16px.svg";
 import Linkedin from "hyam-core/svg/linkedin-16px.svg";
-import Globe from "hyam-core/svg/globe-24px.svg";
 
 import {
   styles as moduleStyles,
@@ -20,8 +19,6 @@ import {
   HyamPrismicPageNavRowPage,
   HyamPrismicRichText,
 } from "hyam-prismic/components";
-import { RichText } from "root/slices";
-import { PrismicImage, PrismicRichText } from "@prismicio/react";
 import { MotionDiv, MotionH1, MotionH5, MotionH6 } from "hyam-core/components";
 
 export type HyamPrismicDocumentTeamMemberProps = {
@@ -42,7 +39,14 @@ const _HyamPrismicDocumentTeamMember = (props: HyamPrismicDocumentTeamMemberProp
   return (
     <div className={styles.container}>
       <MotionDiv className={styles.image_container}>
-        <HyamPrismicImage field={person?.profile_image} />
+        <HyamPrismicImage
+          field={person?.profile_image}
+          sizesByBreakpoint={{
+            sm: 1,
+            lg: 1,
+            xl: 1,
+          }}
+        />
       </MotionDiv>
       <div className={styles.text_container}>
         <MotionH1 className={styles.headline}>

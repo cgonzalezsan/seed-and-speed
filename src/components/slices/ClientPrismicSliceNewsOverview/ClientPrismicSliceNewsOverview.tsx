@@ -63,6 +63,11 @@ const NewsCard = ({ news, styles }: any) => {
         <HyamPrismicImage
           field={news.image}
           styles={{ image: "object-cover" }}
+          sizesByBreakpoint={{
+            sm: 1,
+            lg: 1,
+            xl: 1,
+          }}
         ></HyamPrismicImage>
       </div>
       <p className={styles.date}>{formatDate}</p>

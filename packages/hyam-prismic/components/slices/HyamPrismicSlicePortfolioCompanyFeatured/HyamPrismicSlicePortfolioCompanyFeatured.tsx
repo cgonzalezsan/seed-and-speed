@@ -18,7 +18,6 @@ import {
   HyamPrismicSlicePortfolioCompanyFeaturedStyles,
   styles,
 } from "./styles";
-import { PrismicImage, PrismicRichText } from "@prismicio/react";
 import Carousel from "nuka-carousel";
 import { PrismicNextImage } from "@prismicio/next";
 import { useWindowSize } from "usehooks-ts";
@@ -114,7 +113,14 @@ const RowPortfolioCompanyFeatured = ({
         return (
           <MotionDiv key={itemKey} className={styles.content_container}>
             <div className={styles.image_container}>
-              <HyamPrismicImage field={company?.featured_image}></HyamPrismicImage>
+              <HyamPrismicImage
+                field={company?.featured_image}
+                sizesByBreakpoint={{
+                  sm: 1,
+                  lg: 1,
+                  xl: 1,
+                }}
+              ></HyamPrismicImage>
             </div>
             <div className={styles.text_container}>
               <MotionH3 className={styles.headline}>{company?.company_name}</MotionH3>

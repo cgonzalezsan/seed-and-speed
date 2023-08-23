@@ -75,11 +75,16 @@ export const _HyamPrismicSliceHeroBackgroundMedia = (
       {variation === "fullscreen_image_background" ? (
         <div className={styles.fullscreen_image_container}>
           <HyamPrismicImage
-            loading="eager"
+            priority
             fill
             field={slice.primary.image}
             styles={{
               image: styles.image,
+            }}
+            sizesByBreakpoint={{
+              sm: 1,
+              lg: 1,
+              xl: 1,
             }}
             {...imageProps}
           />
