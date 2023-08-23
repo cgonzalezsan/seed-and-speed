@@ -6,7 +6,7 @@ import {
   ClientPrismicSliceTestimonialsStyles,
 } from "./styles";
 import { PrismicNextImage } from "@prismicio/next";
-import { HyamPrismicRichText } from "hyam-prismic/components";
+import { HyamPrismicRichText, getSizes } from "hyam-prismic/components";
 import { AnimatePresence, motion } from "framer-motion";
 import { useEffect, useState } from "react";
 
@@ -30,6 +30,13 @@ const _ClientPrismicSliceTestimonials = (props: ClientPrismicSliceTestimonialsPr
     return () => clearInterval(timer);
   }, []);
 
+  const sizesByBreakpoint = {
+    sm: 0.25,
+    lg: 0.25,
+    xl: 0.25,
+  };
+
+  const sizes = getSizes(sizesByBreakpoint);
   return (
     <div className={styles.container}>
       <AnimatePresence mode="wait">
@@ -55,7 +62,7 @@ const _ClientPrismicSliceTestimonials = (props: ClientPrismicSliceTestimonialsPr
                   </div>
                 </div>
                 <div className={styles.image_container}>
-                  <PrismicNextImage field={testimonial.avatar} />
+                  <PrismicNextImage field={testimonial.avatar} sizes={sizes} />
                 </div>
               </motion.div>
             );

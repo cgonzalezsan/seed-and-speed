@@ -38,7 +38,7 @@ const validateSizes = (sizes: SizesByBreakpoint) => {
   });
 };
 
-const getSizes = (sizes: SizesByBreakpoint) => {
+export const getSizes = (sizes: SizesByBreakpoint) => {
   validateSizes(sizes);
 
   const nextImageSizesArray = _.map(sizes, (size, breakpoint: "sm" | "lg" | "xl") => {
