@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import { useState } from "react";
-import { DetailedHTMLProps, VideoHTMLAttributes, useMemo } from "react";
+import { DetailedHTMLProps, VideoHTMLAttributes } from "react";
 import { withConfigure } from "hyam-core/utils/withConfigure";
 import {
   styles as moduleStyles,
@@ -72,33 +72,33 @@ const useDelayedLoadMobile = () => {
   }
 };
 
-const useLog = (vimeo: ResponsiveVideo | "ssg") => {
-  const v = vimeo as ResponsiveVideo;
-
-  useMemo(() => {
-    if (!v?.video?.rendition) return;
-
-    console.log(
-      "___ video:",
-      v?.video?.rendition,
-      "- image:",
-      v?.poster?.width,
-      "x",
-      v?.poster?.height,
-      "- format:",
-      v?.info?.format,
-      "\n",
-      v,
-    );
-  }, [v?.video?.rendition]);
-};
+// const useLog = (vimeo: ResponsiveVideo | "ssg") => {
+//   const v = vimeo as ResponsiveVideo;
+//
+//   useMemo(() => {
+//     if (!v?.video?.rendition) return;
+//
+//     console.log(
+//       "___ video:",
+//       v?.video?.rendition,
+//       "- image:",
+//       v?.poster?.width,
+//       "x",
+//       v?.poster?.height,
+//       "- format:",
+//       v?.info?.format,
+//       "\n",
+//       v,
+//     );
+//   }, [v?.video?.rendition]);
+// };
 
 const _HyamPrismicVimeoVideo = (props: HyamPrismicVimeoVideoProps) => {
   const styles = props.styles as HyamPrismicVimeoVideoStyles;
   const { videoProps, videoMobile, videoDesktop } = props;
 
   const vimeo = useVimeoVideo(videoDesktop, videoMobile);
-  useLog(vimeo);
+  // useLog(vimeo);
   const load = useDelayedLoadMobile();
 
   if (vimeo === "ssg" || !load)

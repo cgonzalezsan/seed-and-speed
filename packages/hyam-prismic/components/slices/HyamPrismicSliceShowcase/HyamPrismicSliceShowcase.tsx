@@ -10,7 +10,6 @@ import {
   constants,
   HyamPrismicSliceShowcaseStyles,
 } from "./styles";
-import { mergeStyles } from "hyam-core/utils";
 import {
   HyamPrismicHeadlines,
   HyamPrismicRichText,

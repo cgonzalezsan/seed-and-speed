@@ -5,7 +5,6 @@ import {
   // animationProps as moduleAnimationProps,
   HyamPrismicSliceImageGalleryStyles,
 } from "./styles";
-import { PrismicNextImage } from "@prismicio/next";
 import React from "react";
 import { HyamPrismicImage } from "hyam-prismic/components/elements";
 

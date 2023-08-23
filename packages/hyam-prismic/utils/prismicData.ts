@@ -3,7 +3,6 @@ import { createClient } from "root/prismicio";
 import globalData from "data/globalData.json";
 import { AllDocumentTypes } from ".slicemachine/prismicio";
 import { $PropertyType } from "utility-types";
-import * as prismicH from "@prismicio/helpers";
 
 const all_languages = globalData.all_languages;
 

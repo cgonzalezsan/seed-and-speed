@@ -4,7 +4,6 @@ import { withConfigure } from "hyam-core/utils/withConfigure";
 import { styles as moduleStyles, HyamPrismicBlogCardStyles } from "./styles";
 import { hasLongWord } from "hyam-prismic/utils/richText";
 
-import _ from "lodash";
 import { PrismicNextImage } from "@prismicio/next";
 import {
   BlogPostDocument,

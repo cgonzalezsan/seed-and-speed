@@ -6,7 +6,6 @@ const Vimeo = require("@vimeo/vimeo").Vimeo;
 
 const sleep = (delay: number) => new Promise((resolve) => setTimeout(resolve, delay));
 
-import { env } from "process";
 import {
   VimeoBody,
   ResponsiveVideos,

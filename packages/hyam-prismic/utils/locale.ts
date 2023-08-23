@@ -1,5 +1,4 @@
 import { useContext, useCallback } from "react";
-import _ from "lodash";
 import Cookie from "js-cookie";
 import { useRouter } from "next/router";
 import { HyamPrismicGlobalData } from "hyam-prismic/components";

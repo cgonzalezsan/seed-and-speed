@@ -1,4 +1,3 @@
-import _ from "lodash";
 import { useState, useEffect } from "react";
 import { useWindowSize } from "usehooks-ts";
 import { tailwindScreenSizesNumbers as screens } from "hyam-core/utils/getTailwindTheme";

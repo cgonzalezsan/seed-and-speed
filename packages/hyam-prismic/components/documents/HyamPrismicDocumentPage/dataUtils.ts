@@ -1,4 +1,3 @@
-import _ from "lodash";
 import { GetStaticProps, GetStaticPaths } from "next";
 import { createClient } from "root/prismicio";
 import { getAllMultiLang, getPathsMultiLang } from "hyam-prismic/utils/prismicData";

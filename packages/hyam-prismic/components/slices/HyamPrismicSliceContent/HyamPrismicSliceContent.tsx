@@ -6,7 +6,6 @@ import {
   ContentSliceCroppedImageBackground,
 } from ".slicemachine/prismicio";
 import { styles as moduleStyles, HyamPrismicSliceContentStyles } from "./styles";
-import { mergeStyles } from "hyam-core/utils";
 import { HyamPrismicButton, getSizes } from "hyam-prismic/components";
 import {
   HyamPrismicHeadlines,

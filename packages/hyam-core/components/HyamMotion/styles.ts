@@ -1,4 +1,3 @@
-import { animationVariants as av } from "hyam-core/animation/defaults";
 import {
   MotionProps,
   Variant,

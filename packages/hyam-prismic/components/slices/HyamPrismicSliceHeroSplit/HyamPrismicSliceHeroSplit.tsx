@@ -1,7 +1,6 @@
 import { PrismicNextImage } from "@prismicio/next";
 import { HeroSplitSlice } from ".slicemachine/prismicio";
 import { styles as moduleStyles, HyamPrismicSliceHeroSplitStyles } from "./styles";
-import { mergeStyles } from "hyam-core/utils";
 import { HyamPrismicButton } from "hyam-prismic/components";
 import { HyamPrismicRichText } from "hyam-prismic/components";
 import { withConfigure } from "hyam-core/utils/withConfigure";

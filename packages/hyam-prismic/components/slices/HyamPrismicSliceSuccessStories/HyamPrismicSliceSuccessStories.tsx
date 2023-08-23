@@ -10,7 +10,6 @@ import {
   HyamPrismicRichText,
 } from "hyam-prismic/components";
 import { styles as moduleStyles, HyamPrismicSliceSuccessStoriesStyles } from "./styles";
-import { mergeStyles } from "hyam-core/utils";
 import { withConfigure } from "hyam-core/utils/withConfigure";
 
 type ItemProps = {

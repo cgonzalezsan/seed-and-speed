@@ -21,7 +21,6 @@ import {
 } from "hyam-prismic/components";
 import { MotionDiv, MotionH1, MotionH5, MotionH6 } from "hyam-core/components";
 import { FormattedMessage } from "react-intl";
-import { Form } from "react-hook-form";
 
 export type HyamPrismicDocumentTeamMemberProps = {
   document: TeamMemberDocument;
@@ -79,8 +78,8 @@ const _HyamPrismicDocumentTeamMember = (props: HyamPrismicDocumentTeamMemberProp
         <MotionDiv className={styles.company_name}>
           {person.portfolio_companies.map(({ company_name, company_link }, index) => {
             return (
-              <HyamPrismicLink field={company_link}>
-                <HyamPrismicBadge key={index} label={company_name}></HyamPrismicBadge>
+              <HyamPrismicLink key={index} field={company_link}>
+                <HyamPrismicBadge label={company_name}></HyamPrismicBadge>
               </HyamPrismicLink>
             );
           })}

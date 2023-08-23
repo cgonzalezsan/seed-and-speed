@@ -26,8 +26,13 @@ const _HyamPrismicSliceTeamMemberOverview = (
   return (
     <div className={styles.container}>
       <HyamGridZigZag
-        items={team_members.map(({ team_member }) => (
-          <TeamCard team_member={team_member} member={team_member.data} styles={styles} />
+        items={team_members.map(({ team_member }, index) => (
+          <TeamCard
+            key={index}
+            team_member={team_member}
+            member={team_member.data}
+            styles={styles}
+          />
         ))}
       />
     </div>

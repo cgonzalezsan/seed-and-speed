@@ -3,10 +3,8 @@ import cn from "classnames";
 import _ from "lodash";
 import { FaqsSlice, FaqsSliceSplit, FaqsSliceWithImage } from ".slicemachine/prismicio";
 import { styles as moduleStyles, HyamPrismicSliceFaqsStyles } from "./styles";
-import { mergeStyles } from "hyam-core/utils";
 import { HyamPrismicHeadlines, HyamPrismicButton } from "hyam-prismic/components";
 import { PrismicNextImage } from "@prismicio/next";
-import ChevronDown from "hyam-core/svg/chevron-down-16px.svg";
 import { withConfigure } from "hyam-core/utils/withConfigure";
 
 export type HyamPrismicSliceFaqsProps = {

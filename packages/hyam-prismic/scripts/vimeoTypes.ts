@@ -1,4 +1,3 @@
-import { BreakpointName } from "hyam-core/hooks/useBreakpoint";
 
 export type VimeoFileRendition =
   | "240p"

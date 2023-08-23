@@ -1,4 +1,3 @@
-import _ from "lodash";
 import { useMemo } from "react";
 import { withConfigure } from "hyam-core/utils/withConfigure";
 import { UseFormRegisterReturn, FieldError } from "react-hook-form";

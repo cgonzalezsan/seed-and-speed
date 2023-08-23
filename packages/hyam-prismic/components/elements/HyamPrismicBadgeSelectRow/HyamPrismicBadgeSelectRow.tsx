@@ -1,5 +1,5 @@
 import _ from "lodash";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { mergeStyles } from "hyam-core/utils";
 import { styles as moduleStyles, HyamPrismicBadgeSelectRowStyles } from "./styles";
 import { HyamPrismicBadge } from "hyam-prismic/components";

@@ -19,7 +19,6 @@ import {
   styles,
 } from "./styles";
 import Carousel from "nuka-carousel";
-import { PrismicNextImage } from "@prismicio/next";
 import { useWindowSize } from "usehooks-ts";
 import { MotionDiv, MotionH3, MotionP } from "hyam-core/components";
 import cn from "classnames";

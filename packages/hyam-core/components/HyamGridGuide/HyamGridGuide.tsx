@@ -1,5 +1,4 @@
 import { useEffect, useState } from "react";
-import _ from "lodash";
 import { useWindowSize } from "usehooks-ts";
 import { useBreakpoint, useBreakpointIndex } from "hyam-core/hooks/useBreakpoint";
 

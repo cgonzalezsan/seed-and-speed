@@ -1,4 +1,3 @@
-import _ from "lodash";
 import { AnimationProps, Variant } from "framer-motion";
 import _config from "root/config/animation";
 

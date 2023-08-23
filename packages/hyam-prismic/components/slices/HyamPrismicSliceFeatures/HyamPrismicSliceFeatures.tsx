@@ -6,7 +6,6 @@ import {
   constants,
   HyamPrismicSliceFeaturesStyles,
 } from "./styles";
-import { mergeStyles } from "hyam-core/utils";
 import { HyamPrismicHeadlines, HyamPrismicButton } from "hyam-prismic/components";
 import { withConfigure } from "hyam-core/utils/withConfigure";
 

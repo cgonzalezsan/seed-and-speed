@@ -2,7 +2,6 @@ import cn from "classnames";
 import { HeroSimpleSlice } from ".slicemachine/prismicio";
 import { HyamPrismicRichText, HyamPrismicButton } from "hyam-prismic/components";
 import { styles as moduleStyles, HyamPrismicSliceHeroSimpleStyles } from "./styles";
-import { mergeStyles } from "hyam-core/utils";
 import { hasLongWord } from "hyam-prismic/utils/richText";
 import { withConfigure } from "hyam-core/utils/withConfigure";
 

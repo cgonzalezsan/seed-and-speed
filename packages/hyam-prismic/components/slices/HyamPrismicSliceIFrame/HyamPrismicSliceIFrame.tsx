@@ -1,7 +1,7 @@
 import { IFrameSlice } from ".slicemachine/prismicio";
 import { withConfigure } from "hyam-core/utils/withConfigure";
 import { styles as moduleStyles, HyamPrismicSliceIFrameStyles } from "./styles";
-import { HyamPrismicButton, HyamPrismicLink } from "hyam-prismic/components/elements";
+import { HyamPrismicLink } from "hyam-prismic/components/elements";
 
 export type HyamPrismicSliceIFrameProps = {
   slice: IFrameSlice;

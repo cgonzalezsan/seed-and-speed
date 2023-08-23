@@ -1,7 +1,6 @@
 import { ComponentType } from "react";
 import { useCallback, useState } from "react";
 import { PrismicNextImage } from "@prismicio/next";
-import _ from "lodash";
 import { TestimonialsSlice } from ".slicemachine/prismicio";
 import {
   constants,

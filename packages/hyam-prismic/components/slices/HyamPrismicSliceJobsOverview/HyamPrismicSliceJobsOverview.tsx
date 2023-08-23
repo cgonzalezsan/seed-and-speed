@@ -6,7 +6,6 @@ import {
   JobsOverviewSliceDefaultItem,
 } from ".slicemachine/prismicio";
 import { styles as moduleStyles, HyamPrismicSliceJobsOverviewStyles } from "./styles";
-import { mergeStyles } from "hyam-core/utils";
 import {
   HyamPrismicJobCard,
   HyamPrismicHeadlines,
