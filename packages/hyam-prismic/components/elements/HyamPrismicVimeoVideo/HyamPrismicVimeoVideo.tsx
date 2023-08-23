@@ -1,3 +1,5 @@
+import { motion } from "framer-motion";
+import { useState } from "react";
 import { DetailedHTMLProps, VideoHTMLAttributes, useMemo } from "react";
 import { withConfigure } from "hyam-core/utils/withConfigure";
 import {
@@ -9,6 +11,7 @@ import { useBreakpoint } from "hyam-core/hooks/useBreakpoint";
 import { ResponsiveVideos, ResponsiveVideo } from "hyam-prismic/scripts/vimeoTypes";
 import _ from "lodash";
 import cn from "classnames";
+import { useTimeout } from "usehooks-ts";
 
 export type HyamPrismicVimeoVideoProps = {
   styles?: Partial<HyamPrismicVimeoVideoStyles>;
@@ -41,6 +44,34 @@ const useVimeoVideo = (
   return video as ResponsiveVideo;
 };
 
+let __useDelayedLoadMobileFirstTime = true;
+const useDelayedLoadMobile = () => {
+  const breakpoint = useBreakpoint();
+
+  const isMobile = _.includes(["md", "sm", "xs"], breakpoint);
+  const isDesktop = !isMobile && breakpoint !== "ssg";
+
+  const [load, setLoad] = useState(false);
+
+  // (1) wait to load on mobile since videos decrease mobile performance scores
+  useTimeout(() => {
+    __useDelayedLoadMobileFirstTime = false;
+    setLoad(true);
+  }, 5100);
+
+  // (2) load right away on desktop
+  if (isDesktop && !load) {
+    setLoad(true);
+  }
+
+  // (3) only delay loading the first time the app loads
+  if (__useDelayedLoadMobileFirstTime) {
+    return load;
+  } else {
+    return true;
+  }
+};
+
 const useLog = (vimeo: ResponsiveVideo | "ssg") => {
   const v = vimeo as ResponsiveVideo;
 
@@ -68,8 +99,9 @@ const _HyamPrismicVimeoVideo = (props: HyamPrismicVimeoVideoProps) => {
 
   const vimeo = useVimeoVideo(videoDesktop, videoMobile);
   useLog(vimeo);
+  const load = useDelayedLoadMobile();
 
-  if (vimeo === "ssg")
+  if (vimeo === "ssg" || !load)
     return <div className={cn(styles.container, styles.container_ssg)} />;
 
   if (!vimeo?.video) return <div>HyamPrismicVimeoVideo: Missing data</div>;
@@ -77,12 +109,19 @@ const _HyamPrismicVimeoVideo = (props: HyamPrismicVimeoVideoProps) => {
   const { video, poster } = vimeo;
 
   return (
-    <video
+    <motion.video
+      initial={{ opacity: 0 }}
+      animate={{
+        opacity: 1,
+        transition: {
+          duration: 3,
+        },
+      }}
       className={styles.container}
-      {...videoProps}
+      {...(videoProps as any)}
       poster={poster.link}
       src={video?.link}
-    ></video>
+    ></motion.video>
   );
 };
 
