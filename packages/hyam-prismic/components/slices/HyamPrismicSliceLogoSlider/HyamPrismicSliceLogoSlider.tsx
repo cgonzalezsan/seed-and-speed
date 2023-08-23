@@ -86,8 +86,8 @@ const LogosContainerSliding = ({
   const animationDuration = numItems * 2;
 
   const sizesByBreakpoint = {
-    sm: 0.25,
-    lg: 0.333,
+    sm: 0.1,
+    lg: 0.1,
     xl: 0.1,
   };
 
