@@ -17,6 +17,7 @@ import {
 import { PrismicImage } from "@prismicio/react";
 import { MotionDiv, MotionP } from "hyam-core/components";
 import React from "react";
+import { FormattedMessage } from "react-intl";
 
 export type HyamPrismicSlicePortfolioCompanyOverviewProps = {
   slice: PortfolioCompanyOverviewSlice;
@@ -74,7 +75,9 @@ const _HyamPrismicSlicePortfolioCompanyOverview = (
                 </MotionDiv>
               </div>
               <MotionDiv className={styles.button_container}>
-                <HyamPrismicButton href={portfolio_company.url}>More</HyamPrismicButton>
+                <HyamPrismicButton href={portfolio_company.url}>
+                  <FormattedMessage id="button_more"></FormattedMessage>
+                </HyamPrismicButton>
               </MotionDiv>
             </MotionDiv>
           </React.Fragment>

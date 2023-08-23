@@ -24,6 +24,7 @@ import { PrismicNextImage } from "@prismicio/next";
 import { useWindowSize } from "usehooks-ts";
 import { MotionDiv, MotionH3, MotionP } from "hyam-core/components";
 import cn from "classnames";
+import { FormattedMessage } from "react-intl";
 
 export type HyamPrismicSlicePortfolioCompanyFeaturedProps = {
   slice: PortfolioCompanyFeaturedSlice;
@@ -138,7 +139,9 @@ const RowPortfolioCompanyFeatured = ({
                 />
               </MotionDiv>
               <MotionDiv className={styles.button_container}>
-                <HyamPrismicButton href={portfolio_company.url}>More</HyamPrismicButton>
+                <HyamPrismicButton href={portfolio_company.url}>
+                  <FormattedMessage id="button_more"></FormattedMessage>
+                </HyamPrismicButton>
               </MotionDiv>
             </div>
           </MotionDiv>
@@ -230,7 +233,9 @@ const CardCompany = ({
         />
       </div>
       <div className={styles.carousel_company_button}>
-        <HyamPrismicButton href={portfolio_company.url}>More</HyamPrismicButton>
+        <HyamPrismicButton href={portfolio_company.url}>
+          <FormattedMessage id="button_more"></FormattedMessage>
+        </HyamPrismicButton>
       </div>
     </div>
   );
