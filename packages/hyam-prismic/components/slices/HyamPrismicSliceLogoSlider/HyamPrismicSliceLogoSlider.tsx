@@ -10,6 +10,7 @@ import {
   HyamPrismicHeadlines,
   HyamPrismicHeadlinesStyles,
   HyamPrismicButton,
+  getSizes,
 } from "hyam-prismic/components";
 import { withConfigure } from "hyam-core/utils/withConfigure";
 
@@ -84,6 +85,13 @@ const LogosContainerSliding = ({
 
   const animationDuration = numItems * 2;
 
+  const sizesByBreakpoint = {
+    sm: 0.25,
+    lg: 0.333,
+    xl: 0.1,
+  };
+
+  const sizes = getSizes(sizesByBreakpoint);
   return (
     <motion.div
       className={cn(styles.logos_container_sliding)}
@@ -105,7 +113,11 @@ const LogosContainerSliding = ({
             ref={i === 0 ? itemRef : undefined}
           >
             <HyamPrismicLink className={styles.logo_link_sliding} field={item.logo_link}>
-              <PrismicNextImage className={styles.logo_image} field={item.logo} />
+              <PrismicNextImage
+                className={styles.logo_image}
+                field={item.logo}
+                sizes={sizes}
+              />
             </HyamPrismicLink>
             {logoSeparator && logoSeparator}
           </div>
