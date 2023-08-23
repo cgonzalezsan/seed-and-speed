@@ -7,7 +7,7 @@ import {
 } from ".slicemachine/prismicio";
 import { styles as moduleStyles, HyamPrismicSliceContentStyles } from "./styles";
 import { mergeStyles } from "hyam-core/utils";
-import { HyamPrismicButton } from "hyam-prismic/components";
+import { HyamPrismicButton, getSizes } from "hyam-prismic/components";
 import {
   HyamPrismicHeadlines,
   HyamPrismicHeadlinesStyles,
@@ -50,6 +50,14 @@ const ContentSplitImage = (props: ContentSplitImageProps) => {
     Right: styles.info_right,
   }[layout];
 
+  const sizesByBreakpoint = {
+    sm: 1,
+    lg: 0.5,
+    xl: 0.25,
+  };
+
+  const sizes = getSizes(sizesByBreakpoint);
+
   return (
     <div className={styles.container}>
       <MotionDiv className={styles_info}>
@@ -69,7 +77,11 @@ const ContentSplitImage = (props: ContentSplitImageProps) => {
           {slice.primary.button_label}
         </HyamPrismicButton>
       </MotionDiv>
-      <PrismicNextImage className={styles_image} field={slice.primary.image} />
+      <PrismicNextImage
+        className={styles_image}
+        field={slice.primary.image}
+        sizes={sizes}
+      />
     </div>
   );
   //Todo Find a way to make the animation work for this image
