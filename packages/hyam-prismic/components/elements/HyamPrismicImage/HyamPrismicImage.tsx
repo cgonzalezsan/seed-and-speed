@@ -84,6 +84,8 @@ const _HyamPrismicImage = (props: HyamPrismicImageProps) => {
       style={{ scaleX: scale, scaleY: scale }}
     >
       <PrismicNextImage
+        // NOTE: we can set imgix dpr for retina 2x resolution:
+        //       https://docs.imgix.com/apis/rendering/pixel-density/dpr
         fill
         className={styles.image}
         {...nextImageProps}
