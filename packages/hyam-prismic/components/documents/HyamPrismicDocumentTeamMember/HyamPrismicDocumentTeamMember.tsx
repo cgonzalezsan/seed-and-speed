@@ -20,6 +20,8 @@ import {
   HyamPrismicRichText,
 } from "hyam-prismic/components";
 import { MotionDiv, MotionH1, MotionH5, MotionH6 } from "hyam-core/components";
+import { FormattedMessage } from "react-intl";
+import { Form } from "react-hook-form";
 
 export type HyamPrismicDocumentTeamMemberProps = {
   document: TeamMemberDocument;
@@ -71,7 +73,9 @@ const _HyamPrismicDocumentTeamMember = (props: HyamPrismicDocumentTeamMemberProp
             }}
           />
         </div>
-        <MotionH6 className={styles.tag_headline}>MY INVESTMENTS</MotionH6>
+        <MotionH6 className={styles.tag_headline}>
+          <FormattedMessage id="team_member_portfolio_companies"></FormattedMessage>
+        </MotionH6>
         <MotionDiv className={styles.company_name}>
           {person.portfolio_companies.map(({ company_name, company_link }, index) => {
             return (
@@ -83,7 +87,9 @@ const _HyamPrismicDocumentTeamMember = (props: HyamPrismicDocumentTeamMemberProp
         </MotionDiv>
       </div>
       <div className={styles.information_container}>
-        <MotionH6 className={styles.tag_headline}>FOLLOW ME ON</MotionH6>
+        <MotionH6 className={styles.tag_headline}>
+          <FormattedMessage id="team_member_social_media_links"></FormattedMessage>
+        </MotionH6>
         <MotionDiv className={styles.social_container}>
           {person.social_media_links.map(
             ({ social_media_link, social_media_type }, index) => {
@@ -100,7 +106,9 @@ const _HyamPrismicDocumentTeamMember = (props: HyamPrismicDocumentTeamMemberProp
             },
           )}
         </MotionDiv>
-        <MotionH6 className={styles.tag_headline}>LIKES TO TALK ABOUT</MotionH6>
+        <MotionH6 className={styles.tag_headline}>
+          <FormattedMessage id="team_member_additional_information"></FormattedMessage>
+        </MotionH6>
         <MotionDiv className={styles.passions_container}>
           <HyamPrismicRichText
             field={person?.additional_information}

@@ -21,7 +21,8 @@ export const styles = {
     "xl:col-span-6 xl:col-start-2",
   description_container: "mb-16  xl:mb-12",
   description: "hyam-text-h5 font-light",
-  tag_headline: "hyam-text-body mb-4 font-bold",
+  tag_headline:
+    "hyam-text-body mb-4 font-bold uppercase",
   company_name:
     "xl:hyam-w-cols-5 mb-6 flex flex-wrap gap-2 xl:mb-32",
   information_container:

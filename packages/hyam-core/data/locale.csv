@@ -13,8 +13,9 @@ portfolio_company_phase,Phase,
 portfolio_company_sector,Sector,
 portfolio_company_co_investors,Co-Investors,
 portfolio_company_founders,Founders,
-team_member_additional_information,Additional Information,
+team_member_additional_information,Likes to talk about,
 team_member_social_media_links,Follow Me On,
 team_member_portfolio_companies,My Investments,
 page_404_error_message,Sorry we can’t find that page! Don’t worry though everything is STILL AWESOME!,DE Sorry we can’t find that page! Don’t worry though everything is STILL AWESOME!
 page_404_button_label,Go Back,DE Go Back
+button_more,More,
