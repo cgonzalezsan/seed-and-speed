@@ -7,6 +7,7 @@ import {
 } from "./styles";
 import { PrismicNextImage } from "@prismicio/next";
 import React from "react";
+import { HyamPrismicImage } from "hyam-prismic/components/elements";
 
 export type HyamPrismicSliceImageGalleryProps = {
   slice: ImageGallerySlice;
@@ -25,7 +26,15 @@ const _HyamPrismicSliceImageGallery = (props: HyamPrismicSliceImageGalleryProps)
           return (
             <React.Fragment key={index}>
               <div className={styles.image_container}>
-                <PrismicNextImage field={image} className={styles.image} />
+                <HyamPrismicImage
+                  field={image}
+                  className={styles.image}
+                  sizesByBreakpoint={{
+                    sm: 0.5,
+                    lg: 0.3,
+                    xl: 0.3,
+                  }}
+                />
               </div>
             </React.Fragment>
           );

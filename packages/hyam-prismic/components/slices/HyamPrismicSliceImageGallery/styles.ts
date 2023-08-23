@@ -8,7 +8,7 @@ export const styles = {
     "xl:hyam-cols xl:relative  xl:ml-0 xl:w-full xl:-translate-x-1/2",
   ),
   image_container: cn(
-    "relative aspect-hyam-169 shrink-0  xl:col-span-4 xl:ml-0 ",
+    "relative aspect-hyam-34 shrink-0  overflow-hidden xl:col-span-4 xl:ml-0",
     "w-2/3 max-w-sm lg:w-full lg:max-w-full lg:shrink ",
   ),
   image: "w-full",
