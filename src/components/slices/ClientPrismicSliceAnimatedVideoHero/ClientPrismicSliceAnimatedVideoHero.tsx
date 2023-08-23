@@ -10,7 +10,6 @@ import { ResponsiveVideos } from "hyam-prismic/scripts/vimeoTypes";
 import { motion } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 import { useDebounce, useInterval, useWindowSize } from "usehooks-ts";
-import cn from "classnames";
 
 export type ClientPrismicSliceAnimatedVideoHeroProps = {
   slice: AnimatedVideoHeroSlice;
