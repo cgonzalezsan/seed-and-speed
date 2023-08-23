@@ -37,6 +37,35 @@ export type HyamPrismicDocumentNavBarProps = {
   Hamburger?: ComponentType;
 };
 
+type UseScrollViewportHeightProps = {
+  isBelowViewportHeight: () => void;
+  isAboveViewportHeight: () => void;
+};
+
+const useScrollViewportHeight = (props: UseScrollViewportHeightProps) => {
+  const isBelow = useRef(false);
+
+  useEventListener(
+    {
+      name: "on_scroll_window",
+      cb: ({ detail }: { detail: EventOnScrollWindowDetail }) => {
+        const isBelowNew = detail.scrollTop > window.innerHeight;
+
+        if (isBelowNew === isBelow.current) return;
+
+        if (isBelowNew) {
+          props.isBelowViewportHeight();
+        } else {
+          props.isAboveViewportHeight();
+        }
+
+        isBelow.current = isBelowNew;
+      },
+    },
+    [],
+  );
+};
+
 const _HyamPrismicDocumentNavBar = (props: HyamPrismicDocumentNavBarProps) => {
   const { document, langSwitchUi = "dropdown", Hamburger = HamburgerOpen } = props;
 
@@ -62,6 +91,11 @@ const _HyamPrismicDocumentNavBar = (props: HyamPrismicDocumentNavBarProps) => {
     if (newIsScrollTop === isScrollTopRef.current) return;
 
     setIsScrollTop(newIsScrollTop);
+  });
+
+  useScrollViewportHeight({
+    isAboveViewportHeight: () => console.log("___ isAboveViewportHeight"),
+    isBelowViewportHeight: () => console.log("___ isBelowViewportHeight"),
   });
 
   // show/hide bar
