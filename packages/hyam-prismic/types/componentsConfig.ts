@@ -24,6 +24,7 @@ import {
   HyamPrismicSliceJobsOverviewProps,
   HyamPrismicSliceShowcaseProps,
   HyamPrismicSliceSuccessStoriesProps,
+  HyamPrismicSlicePortfolioCompanyFeaturedProps,
 } from "hyam-prismic/components";
 
 import { HyamLayoutProps, HyamPage404Props } from "hyam-core/components";
@@ -53,6 +54,7 @@ export type ComponentsConfig = {
   HyamPrismicSliceJobsOverview?: Partial<HyamPrismicSliceJobsOverviewProps>;
   HyamPrismicSliceShowcase?: Partial<HyamPrismicSliceShowcaseProps>;
   HyamPrismicSliceSuccessStories?: Partial<HyamPrismicSliceSuccessStoriesProps>;
+  HyamPrismicSlicePortfolioCompanyFeatured?: Partial<HyamPrismicSlicePortfolioCompanyFeaturedProps>;
   // hyam-prismic/elements
   HyamPrismicButton?: Partial<HyamPrismicButtonProps>;
   HyamPrismicBadge?: Partial<HyamPrismicBadgeProps>;
