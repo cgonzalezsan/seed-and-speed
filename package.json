@@ -5,10 +5,7 @@
   "scripts": {
     "fetch-global-data": "node packages/hyam-prismic/scripts/fetchGlobalData.js && node packages/hyam-core/scripts/generateRedirects.js",
     "formspree-deploy": "formspree deploy",
-    "rsync-packages": "node packages/hyam-core/scripts/rsyncPackages.js",
-    "rsync-packages:watch": "onchange '../hyam-boilerplate/packages' -- npm run rsync-packages",
-    "dev:next": "npm run fetch-global-data && next dev",
-    "dev": "npm run rsync-packages && npm-run-all --parallel rsync-packages:watch dev:next",
+    "dev": "npm run fetch-global-data && next dev",
     "build": "npm run fetch-global-data && next build",
     "start": "npm run fetch-global-data && next start",
     "lint": "tsc --noEmit && next lint",
