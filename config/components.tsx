@@ -457,7 +457,7 @@ export const componentsConfig: ComponentsConfig =
         //Translating by the heigth of the Navbar so the text is centered
         //Adding padding top on landscape otherwise the navbar will cover the text
         content_full: cn(
-          "-translate-y-[10px] overflow-visible px-0 md:px-8 xl:-translate-y-[80px]",
+          "-translate-y-[5px] overflow-visible px-0 md:px-8 xl:-translate-y-[80px]",
           "landscape:pt-20 lg:landscape:pt-0",
         ),
         subheadline_full: cn(
