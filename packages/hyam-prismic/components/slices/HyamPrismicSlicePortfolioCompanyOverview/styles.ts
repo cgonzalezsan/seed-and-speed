@@ -2,7 +2,7 @@ import cn from "classnames";
 
 export const styles = {
   container:
-    "hyam-slice-container hyam-cols gap-6",
+    "hyam-slice-container hyam-cols gap-6 mb-14 md:mb-20",
   company_container: cn(
     "flex flex-col rounded-xl bg-hyam-white p-6",
     "col-span-2 sm:col-span-1 md:col-span-3 xl:col-span-4",
