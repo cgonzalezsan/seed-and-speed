@@ -16,7 +16,7 @@ export const styles = {
   subheadline: "hyam-text-h5 mb-12 xl:mb-19",
   quote_container: "mb-16",
   quote:
-    " font-light text-[1.375rem] leading-[2.25rem] italic border-l-hyam-primary-600 border-l-8 -translate-x-2 md:translate-x-0 pl-5",
+    " font-light text-[1.375rem] leading-[2.25rem] italic border-l-hyam-primary-600 border-l-8 !-translate-x-2 md:!translate-x-0 pl-5",
   content_container:
     "xl:col-span-6 xl:col-start-2",
   description_container: "mb-16  xl:mb-12",
