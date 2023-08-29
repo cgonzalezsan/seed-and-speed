@@ -143,7 +143,7 @@ const selectIcon = (
 
     default:
       //TODO: Add default Icon
-      return <p>Icon</p>;
+      return <p>Missing Icon Type in Primsic</p>;
   }
 };
 export const HyamPrismicDocumentTeamMember = withConfigure<
