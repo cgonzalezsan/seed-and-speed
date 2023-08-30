@@ -48,7 +48,9 @@ const _ClientPrismicSliceTestimonials = (props: ClientPrismicSliceTestimonialsPr
           if (card?.offsetHeight > maxHeight) maxHeight = card?.offsetHeight;
         }
       });
-      (currentTestimonial as HTMLDivElement).style.minHeight = `${maxHeight}px`;
+      if ((currentTestimonial as HTMLDivElement)?.style) {
+        (currentTestimonial as HTMLDivElement).style.minHeight = `${maxHeight}px`;
+      }
       //(currentTestimonial as HTMLDivElement).style.backgroundColor = "red";
       //console.log("___ MaxHeight", maxHeight);
     }
