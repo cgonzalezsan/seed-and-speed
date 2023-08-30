@@ -8,7 +8,7 @@ import {
 import { PrismicNextImage } from "@prismicio/next";
 import { HyamPrismicRichText, getSizes } from "hyam-prismic/components";
 import { AnimatePresence, motion } from "framer-motion";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 export type ClientPrismicSliceTestimonialsProps = {
   slice: TestimonialsSlice;
@@ -20,7 +20,7 @@ const _ClientPrismicSliceTestimonials = (props: ClientPrismicSliceTestimonialsPr
   const { slice } = props;
   const styles = props.styles as ClientPrismicSliceTestimonialsStyles;
   const [state, setState] = useState(0);
-
+  const ref = useRef<any>();
   const changeTestimonial = () => {
     setState((s) => (s + 1) % slice.items.length);
   };
@@ -38,7 +38,7 @@ const _ClientPrismicSliceTestimonials = (props: ClientPrismicSliceTestimonialsPr
 
   const sizes = getSizes(sizesByBreakpoint);
   return (
-    <div className={styles.container}>
+    <div className={styles.container} id={"testimonialContainer"}>
       <AnimatePresence mode="wait">
         {slice.items.map((testimonial, i) => {
           if (i === state) {

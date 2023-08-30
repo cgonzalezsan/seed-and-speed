@@ -1,9 +1,8 @@
 export const styles = {
-  //The content inside is with position abosulute so I have to specify the height
   container:
-    "hyam-slice-container relative h-[36rem] md:h-[38rem] lg:h-[44rem] xl:h-[38rem] 2xl:h-[42rem] ",
+    "hyam-slice-container relative min-h-[560px] md:min-h-[580px] lg:min-h-[700px] xl:min-h-[630px] 2xl:min-h-[670px]",
   content:
-    " px-4 xl:hyam-cols xl:px-0 xl:items-center absolute",
+    " px-4 xl:hyam-cols xl:px-0 xl:items-center",
   text_container:
     "xl:col-span-5 xl:col-start-2",
   quote:
