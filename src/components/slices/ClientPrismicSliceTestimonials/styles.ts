@@ -1,6 +1,6 @@
 export const styles = {
-  container:
-    "hyam-slice-container relative min-h-[560px] md:min-h-[580px] lg:min-h-[700px] xl:min-h-[630px] 2xl:min-h-[670px]",
+  // min-h-[560px] md:min-h-[580px] lg:min-h-[700px] xl:min-h-[630px] 2xl:min-h-[670px]
+  container: "hyam-slice-container relative",
   content:
     " px-4 xl:hyam-cols xl:px-0 xl:items-center",
   text_container:
@@ -13,6 +13,9 @@ export const styles = {
   image_container:
     "relative aspect-hyam-169 w-1/3 xl:col-start-8 xl:col-span-4 xl:w-full",
   avatar: "",
+
+  hiddenTestimonial:
+    "absolute px-4 xl:hyam-cols xl:px-0 xl:items-center invisible",
 };
 
 export type ClientPrismicSliceTestimonialsStyles =
