@@ -35,8 +35,7 @@ export const styles = {
   passions:
     "hyam-text-body mb-1 text-hyam-gray-700",
   navigation: "col-span-full",
-  navigation_image:
-    "!aspect-hyam-34 lg:!w-40 w-32",
+  navigation_image: "!aspect-hyam-34",
   icon: "h-4 w-4",
 };
 
