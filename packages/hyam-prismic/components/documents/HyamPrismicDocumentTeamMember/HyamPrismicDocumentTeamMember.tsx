@@ -32,7 +32,7 @@ export type HyamPrismicDocumentTeamMemberProps = {
 
 const _HyamPrismicDocumentTeamMember = (props: HyamPrismicDocumentTeamMemberProps) => {
   const styles = props.styles as HyamPrismicDocumentTeamMemberStyles;
-
+  //console.log("___ page", props.nextPage);
   if (!props?.document?.data) {
     return <p>Missing data: Team Member</p>;
   }

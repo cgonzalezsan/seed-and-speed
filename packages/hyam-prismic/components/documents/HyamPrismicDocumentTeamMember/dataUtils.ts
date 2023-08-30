@@ -60,6 +60,7 @@ export const hyamPrismicDocumentTeamMemberGetStaticProps: GetStaticProps<
       lang: member.lang || "",
       link_type: (member as any).link_type,
       title: title || "",
+      role: member.data.role || "",
     };
   });
 

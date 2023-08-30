@@ -20,6 +20,7 @@ export type HyamPrismicPageNavRowPage = {
   lang: string;
   link_type: string;
   title: string;
+  role: string;
 };
 
 export type HyamPrismicPageNavRowProps = {
@@ -45,13 +46,19 @@ const _HyamPrismicPageNavRow = (props: HyamPrismicPageNavRowProps) => {
             field={prevPage?.image}
             height={constants.navImageHeight}
           />
-          <span className={styles.prev_company_name_lg}>{prevPage?.title}</span>
+          <span>
+            <span className={styles.prev_company_name_lg}>{prevPage?.title}</span>
+            <span className={styles.role_lg}>{prevPage?.role}</span>
+          </span>
         </div>
         <div className={styles.prev_text_container_xl}>
           <span className={styles.prevnext_label_xl}>
             <FormattedMessage id="button_previous_label" />
           </span>
-          <span className={styles.prevnext_company_name}>{prevPage?.title}</span>
+          <span>
+            <span className={styles.prevnext_company_name}>{prevPage?.title}</span>
+            <span className={styles.role}>{prevPage?.role}</span>
+          </span>
         </div>
       </HyamPrismicLink>
       <HyamPrismicLink className={styles.prevnext} field={nextPage}>
@@ -59,7 +66,10 @@ const _HyamPrismicPageNavRow = (props: HyamPrismicPageNavRowProps) => {
           <span className={styles.prevnext_label_xl}>
             <FormattedMessage id="button_next_label" />
           </span>
-          <span className={styles.prevnext_company_name}>{nextPage?.title}</span>
+          <span>
+            <span className={styles.prevnext_company_name}>{nextPage?.title}</span>
+            <span className={styles.role}>{prevPage?.role}</span>
+          </span>
         </div>
         <div className={styles.next_image_container}>
           <span className={styles.next_label_lg}>
@@ -70,7 +80,10 @@ const _HyamPrismicPageNavRow = (props: HyamPrismicPageNavRowProps) => {
             field={nextPage?.image}
             height={constants.navImageHeight}
           />
-          <span className={styles.next_company_name_lg}>{nextPage?.title}</span>
+          <span>
+            <span className={styles.next_company_name_lg}>{nextPage?.title}</span>
+            <span className={styles.role_lg}>{prevPage?.role}</span>
+          </span>
         </div>
       </HyamPrismicLink>
     </div>

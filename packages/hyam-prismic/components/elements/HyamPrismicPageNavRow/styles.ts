@@ -11,18 +11,18 @@ export const styles = {
 
   prev_text_container_xl: cn(
     "flex flex-col",
-    "justify-between",
+    "justify-center gap-6",
     "xl-less:hidden",
   ),
   next_text_container_xl: cn(
     "flex flex-col",
-    "justify-between",
+    "justify-center gap-6",
     "text-right",
     "xl-less:hidden",
   ),
 
   prevnext_label_xl: cn(
-    "hyam-text-h3",
+    "hyam-text-h5 font-medium",
     "hidden: xl:block",
     "transition-all duration-300",
     "underline underline-offset-8",
@@ -30,7 +30,7 @@ export const styles = {
   ),
 
   prev_label_lg: cn(
-    "hyam-text-h3",
+    "hyam-text-h5 font-medium",
     "block xl:hidden",
     "md-less:ml-2",
     "transition-all duration-300",
@@ -38,7 +38,7 @@ export const styles = {
     "decoration-transparent group-hover:decoration-hyam-primary-600",
   ),
   next_label_lg: cn(
-    "hyam-text-h3",
+    "hyam-text-h5 font-medium",
     "block xl:hidden",
     "md-less:mr-2",
     "text-right",
@@ -47,18 +47,24 @@ export const styles = {
     "decoration-transparent group-hover:decoration-hyam-primary-600",
   ),
 
-  prevnext_company_name: "hyam-text-h5",
+  prevnext_company_name: "hyam-text-body",
+  role: "hyam-text-disclaimer block",
 
   prev_company_name_lg: cn(
-    "hyam-text-h5 font-medium",
+    "hyam-text-body block",
     "md-less:ml-2",
     "xl:hidden",
   ),
   next_company_name_lg: cn(
-    "hyam-text-h5 font-medium",
+    "hyam-text-body block",
     "text-right",
     "md-less:mr-2",
     "xl:hidden",
+  ),
+
+  role_lg: cn(
+    "hyam-text-disclaimer mt-1 block xl:hidden",
+    "md-less:mx-2",
   ),
 
   prev_image_container: cn(
@@ -75,7 +81,7 @@ export const styles = {
   image: cn(
     "aspect-square",
     "object-cover",
-    "md:hyam-w-cols-2 w-[33vw]",
+    "!w-24 md:!w-32",
   ),
 };
 

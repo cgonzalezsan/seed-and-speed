@@ -71,6 +71,7 @@ export const hyamPrismicDocumentPortfolioCompanyGetStaticProps: GetStaticProps<
         lang: company.lang || "",
         link_type: (company as any).link_type,
         title: company.data.company_name || "",
+        role: "",
       };
     },
   );
