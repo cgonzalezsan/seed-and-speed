@@ -53,8 +53,14 @@ const _ClientPrismicSliceNewsOverview = (props: ClientPrismicSliceNewsOverviewPr
     </div>
   );
 };
-//Todo remove any
-const NewsCard = ({ news, styles }: any) => {
+
+const NewsCard = ({
+  news,
+  styles,
+}: {
+  news: ClientPrismicSliceNewsOverviewProps["slice"]["items"][number];
+  styles: Partial<ClientPrismicSliceNewsOverviewStyles>;
+}) => {
   let date = new Date(news.date as string);
   let formatDate = date.toLocaleDateString("en", options as optionsType);
   return (
