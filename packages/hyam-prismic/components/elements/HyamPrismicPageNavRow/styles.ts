@@ -68,11 +68,11 @@ export const styles = {
   ),
 
   prev_image_container: cn(
-    "flex flex-col",
+    "flex w-44 flex-col md:w-auto",
     "gap-5",
   ),
   next_image_container: cn(
-    "flex flex-col",
+    "flex w-44 flex-col md:w-auto",
     "items-end",
     "text-right",
     "gap-5",
