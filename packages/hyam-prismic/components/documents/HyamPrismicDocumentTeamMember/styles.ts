@@ -31,6 +31,7 @@ export const styles = {
     "mb-6 flex flex-wrap gap-2 ",
   social_link:
     "h-fit w-fit rounded-full border-[1px] border-hyam-black bg-hyam-primary-600 fill-current p-2 transition hover:bg-hyam-black hover:text-hyam-primary-600",
+  focuses_container: "mb-6",
   passions_container: "mb-16",
   passions:
     "hyam-text-body mb-1 text-hyam-gray-700",

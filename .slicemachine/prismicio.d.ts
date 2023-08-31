@@ -1513,6 +1513,17 @@ interface TeamMemberDocumentData {
      */
     description: prismicT.RichTextField;
     /**
+     * Focuses field in *Team Member*
+     *
+     * - **Field Type**: Rich Text
+     * - **Placeholder**: *None*
+     * - **API ID Path**: team_member.focuses
+     * - **Tab**: Main
+     * - **Documentation**: https://prismic.io/docs/core-concepts/rich-text-title
+     *
+     */
+    focuses: prismicT.RichTextField;
+    /**
      * Additional Information field in *Team Member*
      *
      * - **Field Type**: Rich Text

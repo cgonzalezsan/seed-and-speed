@@ -86,6 +86,19 @@ const _HyamPrismicDocumentTeamMember = (props: HyamPrismicDocumentTeamMemberProp
         </MotionDiv>
       </div>
       <div className={styles.information_container}>
+        {/* Focuses */}
+        <MotionH6 className={styles.tag_headline}>
+          <FormattedMessage id="team_member_focuses"></FormattedMessage>
+        </MotionH6>
+        <MotionDiv className={styles.focuses_container}>
+          <HyamPrismicRichText
+            field={person?.focuses}
+            styles={{
+              paragraph: styles.passions,
+            }}
+          />
+        </MotionDiv>
+        {/* Social Media */}
         <MotionH6 className={styles.tag_headline}>
           <FormattedMessage id="team_member_social_media_links"></FormattedMessage>
         </MotionH6>
@@ -105,6 +118,7 @@ const _HyamPrismicDocumentTeamMember = (props: HyamPrismicDocumentTeamMemberProp
             },
           )}
         </MotionDiv>
+        {/* Additional Information */}
         <MotionH6 className={styles.tag_headline}>
           <FormattedMessage id="team_member_additional_information"></FormattedMessage>
         </MotionH6>
@@ -117,6 +131,7 @@ const _HyamPrismicDocumentTeamMember = (props: HyamPrismicDocumentTeamMemberProp
           />
         </MotionDiv>
       </div>
+      {/* Navigation */}
       <MotionDiv className={styles.navigation}>
         <HyamPrismicPageNavRow
           prevPage={props.prevPage}
