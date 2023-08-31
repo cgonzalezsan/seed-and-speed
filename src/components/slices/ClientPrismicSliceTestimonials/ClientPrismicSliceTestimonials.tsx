@@ -29,7 +29,10 @@ const _ClientPrismicSliceTestimonials = (props: ClientPrismicSliceTestimonialsPr
     const timer = setInterval(changeTestimonial, 9000); // Change testimonial every 9 seconds
     setTimeout(maxHeight, 200);
     window.addEventListener("resize", maxHeight);
-    return () => clearInterval(timer);
+    return () => {
+      clearInterval(timer);
+      window.removeEventListener("resize", maxHeight);
+    };
   }, []);
 
   const sizesByBreakpoint = {
