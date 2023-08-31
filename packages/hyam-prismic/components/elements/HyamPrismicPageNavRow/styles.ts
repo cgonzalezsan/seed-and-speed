@@ -69,13 +69,13 @@ export const styles = {
 
   prev_image_container: cn(
     "flex w-44 flex-col md:w-auto",
-    "gap-5",
+    "gap-5 xl:gap-0",
   ),
   next_image_container: cn(
     "flex w-44 flex-col md:w-auto",
     "items-end",
     "text-right",
-    "gap-5",
+    "gap-5 xl:gap-0",
   ),
 
   image: cn(
