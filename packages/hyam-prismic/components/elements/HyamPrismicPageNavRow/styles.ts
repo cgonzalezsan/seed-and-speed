@@ -48,7 +48,7 @@ export const styles = {
   ),
 
   prevnext_company_name: "hyam-text-body",
-  role: "hyam-text-caption block",
+  role: "hyam-text-caption font-light block",
 
   prev_company_name_lg: cn(
     "hyam-text-body block",
@@ -63,7 +63,7 @@ export const styles = {
   ),
 
   role_lg: cn(
-    "hyam-text-caption mt-1 block xl:hidden",
+    "hyam-text-caption mt-1 block font-light xl:hidden",
     "md-less:mx-2",
   ),
 
