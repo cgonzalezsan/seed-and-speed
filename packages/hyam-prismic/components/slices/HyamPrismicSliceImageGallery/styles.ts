@@ -1,7 +1,8 @@
 import cn from "classnames";
 
 export const styles = {
-  container: "hyam-slice-container",
+  container:
+    "hyam-slice-container pb-16 lg:pb-24",
   gallery: cn(
     "px-2 xl:px-0",
     "hyam-layout-full-width flex gap-2 overflow-auto scrollbar-hide",
