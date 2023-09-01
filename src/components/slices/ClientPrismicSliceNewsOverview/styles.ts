@@ -1,5 +1,6 @@
 export const styles = {
-  container: "hyam-slice-container",
+  container:
+    "hyam-slice-container pb-6 md:pb-4",
   desktop_layout: "hidden sm:block",
   mobile_layout: "block sm:hidden",
   card_container: "mb-10 sm:mb-0 sm:px-2 block",

@@ -1,6 +1,6 @@
 export const styles = {
   container:
-    "hyam-slice-container pb-[4rem] xl:pb-[3rem]",
+    "hyam-slice-container pb-10 md:pb-4",
 
   image_container:
     "relative mb-4 aspect-hyam-34 group overflow-hidden",
