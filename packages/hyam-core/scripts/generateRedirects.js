@@ -13,12 +13,17 @@ const generateRedirects = async () => {
     console.log("WARNING: check that ./redirects.csv exists and is valid");
   }
 
-  const redirectsJson = _.map(redirectsCsv, (rule) => {
-    return {
+  let redirectsJson = [];
+
+  _.each(redirectsCsv, (rule) => {
+    // do some cleanup as the csv might be messy
+    if (rule[0] === rule[1]) return;
+
+    redirectsJson.push({
       source: rule[0],
       destination: rule[1],
       permanent: true,
-    };
+    });
   });
 
   // Save globalData to JSON file
