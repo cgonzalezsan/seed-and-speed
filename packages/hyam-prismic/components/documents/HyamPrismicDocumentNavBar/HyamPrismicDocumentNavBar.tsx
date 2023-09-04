@@ -76,14 +76,8 @@ const _HyamPrismicDocumentNavBar = (props: HyamPrismicDocumentNavBarProps) => {
 
   const isHomeOrPitchdeckPage = asPath === "/" || asPath.match(/pitchdeck/)?.length === 1;
 
-  console.log("\n___ asPath               ", asPath);
-  console.log("___ isTeamOrPortfolioPage", isTeamOrPortfolioPage);
-  console.log("___ isHomeOrPitchdeckPage", isHomeOrPitchdeckPage);
-  console.log("___ isIntersecting       ", isIntersecting);
-
   const styles = props.styles as HyamPrismicDocumentNavBarStyle;
 
-  const nav_bar_color = page?.data?.nav_bar_color || "Default";
   const nav_bar_hide_buttons = page?.data?.nav_bar_hide_buttons || false;
 
   // show/hide bar
