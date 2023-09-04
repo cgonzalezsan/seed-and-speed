@@ -1,5 +1,6 @@
 const csv = require("csvtojson");
 const fs = require("fs");
+const { sortBy } = require("lodash");
 const _ = require("lodash");
 
 const generateRedirects = async () => {
@@ -16,12 +17,19 @@ const generateRedirects = async () => {
   let redirectsJson = [];
 
   _.each(redirectsCsv, (rule) => {
-    // do some cleanup as the csv might be messy
+    // ignore if source is the same as destination
     if (rule[0] === rule[1]) return;
 
+    // remove trailing "/" example: "/some-slug/" => "/some-slug"
+    const source = rule[0].replace(/\/$/, "");
+    const destination = rule[1].replace(/\/$/, "");
+
+    // ignore empty sources or destinations
+    if (source.length < 1 || destination.length < 1) return;
+
     redirectsJson.push({
-      source: rule[0],
-      destination: rule[1],
+      source,
+      destination,
       permanent: true,
     });
   });
