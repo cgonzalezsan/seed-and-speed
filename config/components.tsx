@@ -452,7 +452,7 @@ export const componentsConfig: ComponentsConfig =
           "flex items-center overflow-hidden",
           "pb-0 pt-0",
           "!h-auto !min-h-[70vh]  md:h-fit lg:!h-screen  landscape:min-h-fit ",
-          "mt-4 sm:m-0",
+          "pt-4 sm:m-0",
         ),
         //Translating by the heigth of the Navbar so the text is centered
         //Adding padding top on landscape otherwise the navbar will cover the text
@@ -480,7 +480,7 @@ export const componentsConfig: ComponentsConfig =
           "hyam-layout-full-height",
           "!h-auto !min-h-[70vh]  md:h-fit lg:!h-screen  landscape:min-h-fit ",
           "pb-0 pt-0",
-          "mt-4 sm:m-0",
+          "pt-4 sm:m-0",
         ),
       },
     },
