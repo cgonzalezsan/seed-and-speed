@@ -1,6 +1,5 @@
-import { useContext, useEffect, useState, useRef, ComponentType } from "react";
+import { useContext, useEffect, useState, ComponentType } from "react";
 import { motion } from "framer-motion";
-import { useScrollPosition } from "@n8tb1t/use-scroll-position";
 import _ from "lodash";
 import { NavBarDocument } from ".slicemachine/prismicio";
 import {
@@ -37,66 +36,55 @@ export type HyamPrismicDocumentNavBarProps = {
   Hamburger?: ComponentType;
 };
 
-type UseScrollViewportHeightProps = {
-  isBelowViewportHeight: () => void;
-  isAboveViewportHeight: () => void;
-};
+const useIntersect = () => {
+  const [isIntersecting, setIsIntersecting] = useState(false);
 
-const useScrollViewportHeight = (props: UseScrollViewportHeightProps) => {
-  const isBelow = useRef(false);
+  useEffect(() => {
+    if (typeof window === "undefined") return;
 
-  useEventListener(
-    {
-      name: "on_scroll_window",
-      cb: ({ detail }: { detail: EventOnScrollWindowDetail }) => {
-        const isBelowNew = detail.scrollTop > window.innerHeight;
+    const observer = new IntersectionObserver((entry) => {
+      const newIsIntersecting = entry?.[0]?.isIntersecting;
 
-        if (isBelowNew === isBelow.current) return;
+      if (isIntersecting === newIsIntersecting) return;
 
-        if (isBelowNew) {
-          props.isBelowViewportHeight();
-        } else {
-          props.isAboveViewportHeight();
-        }
+      setIsIntersecting(newIsIntersecting);
+    });
 
-        isBelow.current = isBelowNew;
-      },
-    },
-    [],
-  );
+    const navBarTarget = document.querySelector(".navbar-target");
+    if (!navBarTarget) return;
+
+    observer.observe(navBarTarget);
+
+    return () => observer.disconnect();
+  }, [isIntersecting]);
+
+  return isIntersecting;
 };
 
 const _HyamPrismicDocumentNavBar = (props: HyamPrismicDocumentNavBarProps) => {
   const { document, langSwitchUi = "dropdown", Hamburger = HamburgerOpen } = props;
 
-  if (!document?.data) return <div>HyamPrismicDocumentNavBar: Missing data</div>;
+  const isIntersecting = useIntersect();
+  const [showBar, setShowBar] = useState(true);
+  const { routeStatusAction } = useOnRouteChange();
+  const { page } = useContext(HyamPrismicGlobalData);
+  const { asPath } = useRouter();
+
+  const isTeamOrPortfolioPage =
+    asPath.match(/^\/team\//)?.length === 1 ||
+    asPath.match(/^\/portfolio\//)?.length === 1;
+
+  const isHomeOrPitchdeckPage = asPath === "/" || asPath.match(/pitchdeck/)?.length === 1;
+
+  console.log("\n___ asPath               ", asPath);
+  console.log("___ isTeamOrPortfolioPage", isTeamOrPortfolioPage);
+  console.log("___ isHomeOrPitchdeckPage", isHomeOrPitchdeckPage);
+  console.log("___ isIntersecting       ", isIntersecting);
 
   const styles = props.styles as HyamPrismicDocumentNavBarStyle;
-  const { page } = useContext(HyamPrismicGlobalData);
 
   const nav_bar_color = page?.data?.nav_bar_color || "Default";
   const nav_bar_hide_buttons = page?.data?.nav_bar_hide_buttons || false;
-
-  const [showBar, setShowBar] = useState(true);
-  const { routeStatusAction } = useOnRouteChange();
-  const { data } = document;
-  const [isScrollTop, setIsScrollTop] = useState(true);
-  const isScrollTopRef = useRef(isScrollTop);
-  isScrollTopRef.current = isScrollTop;
-
-  useScrollPosition(({ currPos }) => {
-    const newIsScrollTop = currPos.y > constants.scrollTopThreshold;
-
-    // no need to apply, value didn't change
-    if (newIsScrollTop === isScrollTopRef.current) return;
-
-    setIsScrollTop(newIsScrollTop);
-  });
-
-  useScrollViewportHeight({
-    isAboveViewportHeight: () => console.log("___ isAboveViewportHeight"),
-    isBelowViewportHeight: () => console.log("___ isBelowViewportHeight"),
-  });
 
   // show/hide bar
   useEventListener(
@@ -122,7 +110,6 @@ const _HyamPrismicDocumentNavBar = (props: HyamPrismicDocumentNavBarProps) => {
     [showBar],
   );
 
-  const { asPath } = useRouter();
   const animations = moduleAnimationProps[routeStatusAction];
   const [animationsContainer, setAnimationsContainer] = useState(animations.container);
 
@@ -134,9 +121,12 @@ const _HyamPrismicDocumentNavBar = (props: HyamPrismicDocumentNavBarProps) => {
   }, [routeStatusAction, showBar]);
 
   const styles_container = cn(styles.container, {
-    [styles.container_scroll_top]: isScrollTop,
-    [styles.container_color_primary]: nav_bar_color === "Primary",
+    [styles.container_scroll_top]: isIntersecting,
+    [styles.container_color_primary]: isHomeOrPitchdeckPage && isIntersecting,
   });
+
+  if (!document?.data) return <div>HyamPrismicDocumentNavBar: Missing data</div>;
+  const { data } = document;
 
   return (
     <>
