@@ -8,7 +8,8 @@ export const styles = {
   heading5: "hyam-text-h5",
   heading6: "hyam-text-h6",
   listItem: "",
-  hyperlink: "text-hyam-primary-600 underline",
+  hyperlink:
+    "text-hyam-black decoration-hyam-primary-600 underline-offset-2 underline",
   image: "w-full",
   oList: "list-decimal list-inside",
   oListItem: "",
