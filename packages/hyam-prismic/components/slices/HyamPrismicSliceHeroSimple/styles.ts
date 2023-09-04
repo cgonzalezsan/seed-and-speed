@@ -12,6 +12,7 @@ export const styles = {
   ),
   container_full_colored: cn(
     "hyam-slice-container hyam-layout-full-width hyam-layout-full-height  ml-0 -translate-x-1/2",
+    "navbar-target",
   ),
 
   content_flex_left: cn(
