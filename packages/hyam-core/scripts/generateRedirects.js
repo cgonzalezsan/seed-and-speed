@@ -1,6 +1,5 @@
 const csv = require("csvtojson");
 const fs = require("fs");
-const { sortBy } = require("lodash");
 const _ = require("lodash");
 
 const generateRedirects = async () => {
