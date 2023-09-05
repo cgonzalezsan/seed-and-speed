@@ -1,17 +1,24 @@
-const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID;
+import { getUsercentricsServices } from "./useUsercentrics";
 
+const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID;
+let __usercentricsEventsInitialized = false;
 let __gtmLoaded = false;
 
 declare global {
   interface Window {
     dataLayer: Record<string, any>[];
-    gtag: (...arguments: any[]) => void;
+    gtag: (...args: any[]) => void;
+    UC_UI: any;
   }
 }
 
+const isAllowedUsercentrics = () => {
+  const servies = getUsercentricsServices();
+  return !!servies?.["Google Tag Manager"];
+};
+
 const loadGtm = function () {
   if (__gtmLoaded) return;
-  if (typeof window === "undefined") return;
 
   var scriptTag = document.createElement("script");
   scriptTag.src = `https://www.googletagmanager.com/gtag/js?id=${GTM_ID}`;
@@ -21,6 +28,8 @@ const loadGtm = function () {
 
   window.dataLayer = window.dataLayer || [];
   window.gtag = (...args) => {
+    // TODO check that gtag function works
+    console.log("___ gtag", args);
     window.dataLayer.push(args);
   };
   window.gtag("js", new Date());
@@ -31,6 +40,22 @@ const loadGtm = function () {
 };
 
 export const useGtm = () => {
-  // quietly ignore if GTM_ID env var is not defined
-  if (!GTM_ID) return;
+  if (!GTM_ID || typeof window === "undefined" || __usercentricsEventsInitialized) return;
+
+  const handler = () => {
+    if (isAllowedUsercentrics()) {
+      console.log("___ useGtm - load");
+      loadGtm();
+    } else if (__gtmLoaded) {
+      console.log("___ useGtm - removed, reload");
+      window.location.reload();
+    } else {
+      console.log("___ useGtm - don't load");
+    }
+  };
+
+  window.addEventListener("UC_UI_INITIALIZED", handler);
+  window.addEventListener("UC_UI_CMP_EVENT", handler);
+
+  __usercentricsEventsInitialized = true;
 };

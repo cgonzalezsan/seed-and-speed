@@ -58,6 +58,7 @@ export function HyamPrismicNextJsApp({
   useOnScrollWindow();
   useOnRouteChange();
   useUsercentrics();
+  useGtm();
 
   const { locale = "en" } = useRouter();
   const [shortLocale] = locale.split("-");
