@@ -54,15 +54,19 @@ const Hero = (props: HyamPrismicDocumentPortfolioCompanyProps) => {
           field={data?.company_logo}
         />
         <MotionDiv className={styles?.hero_content_founders}>
-          <MotionP className={styles?.hero_content_founders_label}>
-            <FormattedMessage id="portfolio_company_founders" />
-          </MotionP>
-          <HyamPrismicRichText
-            field={data?.founders}
-            styles={{
-              paragraph: styles.hero_content_founders_paragraph,
-            }}
-          />
+          {data?.founders.length >= 1 && (data as any)?.founders[0]?.text != "" ? (
+            <>
+              <MotionP className={styles?.hero_content_founders_label}>
+                <FormattedMessage id="portfolio_company_founders" />
+              </MotionP>
+              <HyamPrismicRichText
+                field={data?.founders}
+                styles={{
+                  paragraph: styles.hero_content_founders_paragraph,
+                }}
+              />
+            </>
+          ) : null}
         </MotionDiv>
       </div>
     </div>
