@@ -114,7 +114,7 @@ const Body = (props: HyamPrismicDocumentPortfolioCompanyProps) => {
   const {
     document: { data },
   } = props;
-
+  //console.log("___data", data.industry_sector_tags);
   return (
     <div className={styles.body_container}>
       <div className={styles.body_description_container}>
@@ -127,39 +127,52 @@ const Body = (props: HyamPrismicDocumentPortfolioCompanyProps) => {
         />
       </div>
       <MotionDiv className={styles.body_metadata_container}>
-        <MetadataItem
-          styles={styles}
-          titleId="portfolio_company_website"
-          link={{
-            field: data?.website,
-            label: data?.website_button_label || "MISSING DATA",
-          }}
-        />
-        <MetadataItem
-          styles={styles}
-          titleId="portfolio_company_year_founded"
-          badges={[data?.year_founded]}
-        />
-        <MetadataItem
-          styles={styles}
-          titleId="portfolio_company_invested_in"
-          badges={[data?.invested_in]}
-        />
-        <MetadataItem
-          styles={styles}
-          titleId="portfolio_company_phase"
-          badges={getPortfolioCompanyPhaseBadges(data?.phase_tags)}
-        />
-        <MetadataItem
-          styles={styles}
-          titleId="portfolio_company_sector"
-          badges={getPortfolioCompanyIndustrySectorBadges(data?.industry_sector_tags)}
-        />
-        <MetadataItem
-          styles={styles}
-          titleId="portfolio_company_co_investors"
-          richTextField={data?.co_investor}
-        />
+        {data?.website && data?.website_button_label && (
+          <MetadataItem
+            styles={styles}
+            titleId="portfolio_company_website"
+            link={{
+              field: data?.website,
+              label: data?.website_button_label || "MISSING DATA",
+            }}
+          />
+        )}
+        {data?.year_founded != null && (
+          <MetadataItem
+            styles={styles}
+            titleId="portfolio_company_year_founded"
+            badges={[data?.year_founded]}
+          />
+        )}
+        {data?.invested_in != null && (
+          <MetadataItem
+            styles={styles}
+            titleId="portfolio_company_invested_in"
+            badges={[data?.invested_in]}
+          />
+        )}
+        {data?.phase_tags?.length >= 1 && (
+          <MetadataItem
+            styles={styles}
+            titleId="portfolio_company_phase"
+            badges={getPortfolioCompanyPhaseBadges(data?.phase_tags)}
+          />
+        )}
+        {data?.industry_sector_tags?.length >= 1 && (
+          <MetadataItem
+            styles={styles}
+            titleId="portfolio_company_sector"
+            badges={getPortfolioCompanyIndustrySectorBadges(data?.industry_sector_tags)}
+          />
+        )}
+        {/* https://community.prismic.io/t/how-to-tell-if-a-richtextblock-field-is-empty/2711/2 */}
+        {data?.co_investor.length >= 1 && (data as any)?.co_investor[0]?.text != "" ? (
+          <MetadataItem
+            styles={styles}
+            titleId="portfolio_company_co_investors"
+            richTextField={data?.co_investor}
+          />
+        ) : null}
       </MotionDiv>
     </div>
   );

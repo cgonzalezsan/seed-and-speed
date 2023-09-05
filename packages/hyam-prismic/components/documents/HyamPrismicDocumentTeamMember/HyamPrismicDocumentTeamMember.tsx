@@ -1,5 +1,4 @@
 import {
-  RichTextSlice,
   TeamMemberDocument,
   TeamMemberDocumentDataSocialMediaLinksItem,
 } from ".slicemachine/prismicio";
@@ -39,7 +38,7 @@ const _HyamPrismicDocumentTeamMember = (props: HyamPrismicDocumentTeamMemberProp
     return <p>Missing data: Team Member</p>;
   }
   const { data: person } = props?.document;
-  console.log("___data", (person as any)?.focuses[0]?.text);
+  // console.log("___data", (person as any)?.focuses[0]?.text);
   return (
     <div className={styles.container}>
       <MotionDiv className={styles.image_container}>
