@@ -1,4 +1,5 @@
 import {
+  RichTextSlice,
   TeamMemberDocument,
   TeamMemberDocumentDataSocialMediaLinksItem,
 } from ".slicemachine/prismicio";
@@ -21,6 +22,7 @@ import {
 } from "hyam-prismic/components";
 import { MotionDiv, MotionH1, MotionH5, MotionH6 } from "hyam-core/components";
 import { FormattedMessage } from "react-intl";
+import { RichTextField } from "@prismicio/types";
 
 export type HyamPrismicDocumentTeamMemberProps = {
   document: TeamMemberDocument;
@@ -37,6 +39,7 @@ const _HyamPrismicDocumentTeamMember = (props: HyamPrismicDocumentTeamMemberProp
     return <p>Missing data: Team Member</p>;
   }
   const { data: person } = props?.document;
+  console.log("___data", (person as any)?.focuses[0]?.text);
   return (
     <div className={styles.container}>
       <MotionDiv className={styles.image_container}>
@@ -72,64 +75,86 @@ const _HyamPrismicDocumentTeamMember = (props: HyamPrismicDocumentTeamMemberProp
             }}
           />
         </div>
-        <MotionH6 className={styles.tag_headline}>
-          <FormattedMessage id="team_member_portfolio_companies"></FormattedMessage>
-        </MotionH6>
-        <MotionDiv className={styles.company_name}>
-          {person.portfolio_companies.map(({ company_name, company_link }, index) => {
-            return (
-              <HyamPrismicLink key={index} field={company_link}>
-                <HyamPrismicBadge label={company_name}></HyamPrismicBadge>
-              </HyamPrismicLink>
-            );
-          })}
-        </MotionDiv>
+        {/* Portfolio companies */}
+        {person?.portfolio_companies && person.portfolio_companies?.length > 0 ? (
+          <>
+            <MotionH6 className={styles.tag_headline}>
+              <FormattedMessage id="team_member_portfolio_companies"></FormattedMessage>
+            </MotionH6>
+            <MotionDiv className={styles.company_name}>
+              {person.portfolio_companies.map(({ company_name, company_link }, index) => {
+                return (
+                  <HyamPrismicLink key={index} field={company_link}>
+                    <HyamPrismicBadge label={company_name}></HyamPrismicBadge>
+                  </HyamPrismicLink>
+                );
+              })}
+            </MotionDiv>
+          </>
+        ) : null}
       </div>
       <div className={styles.information_container}>
         {/* Focuses */}
-        <MotionH6 className={styles.tag_headline}>
-          <FormattedMessage id="team_member_focuses"></FormattedMessage>
-        </MotionH6>
-        <MotionDiv className={styles.focuses_container}>
-          <HyamPrismicRichText
-            field={person?.focuses}
-            styles={{
-              paragraph: styles.passions,
-            }}
-          />
-        </MotionDiv>
+        {/* https://community.prismic.io/t/how-to-tell-if-a-richtextblock-field-is-empty/2711/2 */}
+        {person?.focuses?.length >= 1 && (person as any)?.focuses[0].text != "" ? (
+          <>
+            <MotionH6 className={styles.tag_headline}>
+              <FormattedMessage id="team_member_focuses"></FormattedMessage>
+            </MotionH6>
+            <MotionDiv className={styles.focuses_container}>
+              <HyamPrismicRichText
+                field={person?.focuses}
+                styles={{
+                  paragraph: styles.passions,
+                }}
+              />
+            </MotionDiv>
+          </>
+        ) : null}
+
         {/* Social Media */}
-        <MotionH6 className={styles.tag_headline}>
-          <FormattedMessage id="team_member_social_media_links"></FormattedMessage>
-        </MotionH6>
-        <MotionDiv className={styles.social_container}>
-          {person.social_media_links.map(
-            ({ social_media_link, social_media_type }, index) => {
-              let icon = selectIcon(social_media_type, styles);
-              return (
-                <HyamPrismicLink
-                  key={index}
-                  field={social_media_link}
-                  className={styles.social_link}
-                >
-                  {icon}
-                </HyamPrismicLink>
-              );
-            },
-          )}
-        </MotionDiv>
+        {person?.social_media_links && person.social_media_links?.length > 0 ? (
+          <>
+            <MotionH6 className={styles.tag_headline}>
+              <FormattedMessage id="team_member_social_media_links"></FormattedMessage>
+            </MotionH6>
+            <MotionDiv className={styles.social_container}>
+              {person?.social_media_links.map(
+                ({ social_media_link, social_media_type }, index) => {
+                  let icon = selectIcon(social_media_type, styles);
+                  return (
+                    <HyamPrismicLink
+                      key={index}
+                      field={social_media_link}
+                      className={styles.social_link}
+                    >
+                      {icon}
+                    </HyamPrismicLink>
+                  );
+                },
+              )}
+            </MotionDiv>
+          </>
+        ) : null}
+
         {/* Additional Information */}
-        <MotionH6 className={styles.tag_headline}>
-          <FormattedMessage id="team_member_additional_information"></FormattedMessage>
-        </MotionH6>
-        <MotionDiv className={styles.passions_container}>
-          <HyamPrismicRichText
-            field={person?.additional_information}
-            styles={{
-              paragraph: styles.passions,
-            }}
-          />
-        </MotionDiv>
+
+        {person?.additional_information?.length >= 1 &&
+        (person as any)?.additional_information[0].text != "" ? (
+          <>
+            <MotionH6 className={styles.tag_headline}>
+              <FormattedMessage id="team_member_additional_information"></FormattedMessage>
+            </MotionH6>
+            <MotionDiv className={styles.passions_container}>
+              <HyamPrismicRichText
+                field={person?.additional_information}
+                styles={{
+                  paragraph: styles.passions,
+                }}
+              />
+            </MotionDiv>
+          </>
+        ) : null}
       </div>
       {/* Navigation */}
       <MotionDiv className={styles.navigation}>
