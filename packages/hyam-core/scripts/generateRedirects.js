@@ -13,12 +13,24 @@ const generateRedirects = async () => {
     console.log("WARNING: check that ./redirects.csv exists and is valid");
   }
 
-  const redirectsJson = _.map(redirectsCsv, (rule) => {
-    return {
-      source: rule[0],
-      destination: rule[1],
+  let redirectsJson = [];
+
+  _.each(redirectsCsv, (rule) => {
+    // ignore if source is the same as destination
+    if (rule[0] === rule[1]) return;
+
+    // remove trailing "/" example: "/some-slug/" => "/some-slug"
+    const source = rule[0].replace(/\/$/, "");
+    const destination = rule[1].replace(/\/$/, "");
+
+    // ignore empty sources or destinations
+    if (source.length < 1 || destination.length < 1) return;
+
+    redirectsJson.push({
+      source,
+      destination,
       permanent: true,
-    };
+    });
   });
 
   // Save globalData to JSON file

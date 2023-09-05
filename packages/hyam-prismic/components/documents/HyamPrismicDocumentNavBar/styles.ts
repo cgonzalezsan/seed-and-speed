@@ -4,25 +4,28 @@ import { yTopFull } from "hyam-core/animation/defaults";
 
 export const styles = {
   container: cn(
-    "hyam-layout",
-    "fixed top-0 z-20",
     "flex",
+    "w-full",
+    "px-2 xl:px-6",
+    "fixed top-0 z-30",
     "items-center",
-    "bg-hyam-white",
+    "justify-between",
+    "drop-shadow-none xl:drop-shadow-xl",
+    "bg-hyam-beige",
     "transition-colors duration-1000",
   ),
   container_color_primary: cn(
     "bg-hyam-primary-600 xl:bg-hyam-primary-600",
   ),
-  container_scroll_top: "",
+  container_scroll_top:
+    "bg-transparent xl:bg-hyam-beige",
 
   logo_container: cn(
-    // NOTE: setting the height of the whole nav bar on the logo container
     "h-hyam-navbar-h-sm xl:h-hyam-navbar-h-xl",
-    "flex items-center",
-    "flex-none",
+    "mr-auto flex flex-1",
+    "items-center",
   ),
-  logo: "mr-20 xl:h-6 h-4 w-auto",
+  logo: cn("h-[29px] w-[152px]"),
 
   links_container: cn(
     "flex-none",
@@ -31,10 +34,10 @@ export const styles = {
   ),
 
   buttons_container: cn(
-    "hidden xl:flex",
-    "flex grow justify-end",
-    "gap-8 md:gap-4 xl:gap-6",
-    "items-center",
+    "ml-auto",
+    "hidden flex-1",
+    "flex-row-reverse items-center justify-start",
+    "gap-9 md:gap-4 xl:flex xl:gap-6",
   ),
 
   hamburger_md: cn(
@@ -43,16 +46,15 @@ export const styles = {
   ),
   hamburger_sm: cn(
     "block md:hidden",
-    "absolute right-4",
+    "absolute right-2",
     "cursor-pointer",
   ),
 
   link: cn(
     "hyam-text-caption",
-    "font-bold",
-    "text-hyam-primary-600",
     "hover:text-hyam-primary-800",
     "hover:underline",
+    "font-medium uppercase text-hyam-black",
   ),
 
   link_active: "underline",

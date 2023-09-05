@@ -1,0 +1,41 @@
+Nav Bar
+
+|             |             |             |
+              Desktop       Mobile
+
+Home Page     primary       primary
+
+
+
+GENERAL RULES
+--------------------------------------------------------------
+desktop always has a shadow
+mobile never has a shadow
+
+
+RULE #1 - Primary and Beige - Home and Pitch Deck
+--------------------------------------------------------------
+mobile home             - scroll top    -> primary
+mobile home             - scroll hero   -> beige
+--
+desktop home            - scroll top    -> primary
+desktop home            - scroll hero   -> beige
+
+mobile pitch deck       - scroll top    -> primary
+mobile pitch deck       - scroll hero   -> beige
+--
+desktop pitch deck      - scroll top    -> primary
+desktop pitch deck      - scroll hero   -> beige
+
+
+RULE #2 - Team Detail
+--------------------------------------------------------------
+mobile team detail      - scroll top    -> transparent
+mobile team detail      - scroll hero?  -> beige
+
+mobile portfolio detail - scroll top    -> transparent
+mobile portfolio detail - scroll hero?  -> beige
+
+desktop                 - always beige
+
+

@@ -53,6 +53,7 @@ export const styles = {
     "xl-less:hyam-layout-full-width",
     "col-span-2 md:col-span-6 xl:col-span-5",
     "aspect-square overflow-hidden",
+    "navbar-target",
   ),
 
   hero_content_container: cn(

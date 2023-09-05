@@ -1,10 +1,14 @@
 const _ = require("lodash");
 const getNextConfigFromPrismic = require("./config/getNextConfigFromPrismic");
+const redirects = require("./data/redirects.json");
 
 module.exports = async () => {
   const nextConfigFromPrismic = await getNextConfigFromPrismic();
 
   const nextConfig = _.merge(nextConfigFromPrismic, {
+    async redirects() {
+      return redirects;
+    },
     reactStrictMode: true,
     i18n: {
       localeDetection: true,

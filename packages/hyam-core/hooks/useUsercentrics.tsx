@@ -7,6 +7,7 @@ let __usercentricsLoaded = false;
 
 const loadUsercentrics = function (locale: string) {
   if (__usercentricsLoaded) return;
+  if (typeof window === "undefined") return;
 
   var scriptTag = document.createElement("script");
   scriptTag.id = "usercentrics-cmp";

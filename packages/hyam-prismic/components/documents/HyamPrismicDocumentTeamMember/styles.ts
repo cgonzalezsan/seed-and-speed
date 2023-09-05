@@ -1,14 +1,16 @@
 import cn from "classnames";
 
 export const styles = {
-  container:
-    "  xl:pt-hyam-navbar-h-xl xl:hyam-cols",
+  container: cn(
+    "xl:hyam-cols xl:pt-hyam-navbar-h-xl",
+  ),
   image_container: cn(
     "aspect-hyam-34 -translate-y-1 overflow-hidden",
     "xl:mt-10",
     "mb-10 xl:mb-24",
     "xl:col-span-5 xl:w-full",
     "hyam-layout-full-width xl:left-0 xl:ml-0 xl:-translate-x-0",
+    "navbar-target",
   ),
   text_container:
     "xl:col-span-5 xl:col-start-7 xl:pt-10",

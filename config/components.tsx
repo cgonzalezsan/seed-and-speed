@@ -174,36 +174,6 @@ export const componentsConfig: ComponentsConfig =
     },
 
     HyamPrismicDocumentNavBar: {
-      stylesReplace: {
-        container: cn(
-          "flex",
-          "w-full",
-          "px-2 xl:px-6",
-          "fixed top-0 z-30",
-          "items-center",
-          "justify-between",
-          "drop-shadow-none xl:drop-shadow-xl",
-          "bg-hyam-beige",
-          "transition-colors duration-1000",
-        ),
-        logo: cn("h-[29px] w-[152px]"),
-      },
-      styles: {
-        logo_container: "flex flex-1 mr-auto",
-        buttons_container: cn(
-          "hidden xl:flex",
-          "flex-1",
-          "ml-auto",
-          "flex-row-reverse",
-          "justify-start",
-          "!gap-9",
-        ),
-        hamburger_sm: "right-2",
-
-        link: "text-hyam-black uppercase font-medium",
-        container_scroll_top:
-          "bg-transparent xl:bg-hyam-beige",
-      },
       langSwitchUi: "row",
       Hamburger: Hamburger,
     },
