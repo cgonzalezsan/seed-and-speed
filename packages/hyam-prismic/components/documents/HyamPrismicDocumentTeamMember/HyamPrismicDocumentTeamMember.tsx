@@ -21,7 +21,6 @@ import {
 } from "hyam-prismic/components";
 import { MotionDiv, MotionH1, MotionH5, MotionH6 } from "hyam-core/components";
 import { FormattedMessage } from "react-intl";
-import { RichTextField } from "@prismicio/types";
 
 export type HyamPrismicDocumentTeamMemberProps = {
   document: TeamMemberDocument;

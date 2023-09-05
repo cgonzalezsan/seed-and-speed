@@ -54,7 +54,7 @@ const Hero = (props: HyamPrismicDocumentPortfolioCompanyProps) => {
           field={data?.company_logo}
         />
         <MotionDiv className={styles?.hero_content_founders}>
-          {data?.founders.length >= 1 && (data as any)?.founders[0]?.text != "" ? (
+          {data?.founders?.length >= 1 && (data as any)?.founders[0]?.text != "" ? (
             <>
               <MotionP className={styles?.hero_content_founders_label}>
                 <FormattedMessage id="portfolio_company_founders" />
@@ -170,7 +170,7 @@ const Body = (props: HyamPrismicDocumentPortfolioCompanyProps) => {
           />
         )}
         {/* https://community.prismic.io/t/how-to-tell-if-a-richtextblock-field-is-empty/2711/2 */}
-        {data?.co_investor.length >= 1 && (data as any)?.co_investor[0]?.text != "" ? (
+        {data?.co_investor?.length >= 1 && (data as any)?.co_investor[0]?.text != "" ? (
           <MetadataItem
             styles={styles}
             titleId="portfolio_company_co_investors"
