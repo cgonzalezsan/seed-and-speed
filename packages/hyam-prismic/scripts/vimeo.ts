@@ -215,7 +215,8 @@ export const parseVimeoVideos = async (obj: any) => {
       await sleep(RETRY_WAIT);
     } else {
       console.log("vimeo.js : parseVimeoVideos() no wait:", i);
-      return await _parseVimeoVideos(obj);
+      const returnVoid = await _parseVimeoVideos(obj);
+      return returnVoid;
     }
   }
 };
