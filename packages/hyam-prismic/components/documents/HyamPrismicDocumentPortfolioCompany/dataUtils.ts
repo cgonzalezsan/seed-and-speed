@@ -64,12 +64,12 @@ export const hyamPrismicDocumentPortfolioCompanyGetStaticProps: GetStaticProps<
       return {
         url: company.url || "",
         uid: company.uid || "",
-        image: company.data.hero_image,
+        image: company.data.hero_image || null,
         id: company.id || "",
         type: company.type || "",
         tags: company.tags || [],
         lang: company.lang || "",
-        link_type: (company as any).link_type,
+        link_type: (company as any).link_type || null,
         title: company.data.company_name || "",
         role: "",
       };

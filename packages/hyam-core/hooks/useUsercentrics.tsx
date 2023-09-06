@@ -39,8 +39,16 @@ export const useUsercentrics = () => {
   setTimeout(() => loadUsercentrics(shortLocale), 5000);
 };
 
+declare global {
+  interface Window {
+    UC_UI: any;
+  }
+}
+
 export const getUsercentricsServices = () => {
   let services: Record<string, any> = {};
+  if (typeof window === "undefined" || !window?.UC_UI?.getServicesBaseInfo)
+    return services;
 
   const info = window.UC_UI.getServicesBaseInfo();
 

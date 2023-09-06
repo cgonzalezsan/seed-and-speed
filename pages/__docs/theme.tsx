@@ -140,7 +140,6 @@ const gradient = gradients.map(([name, colors]) => {
 });
 
 const Theme = () => {
-  console.log("__ Tailwind", tailwindFullConfig);
   return (
     <>
       <h1 className="hyam-text-h1 mt-48 mb-40 underline decoration-hyam-primary-600">

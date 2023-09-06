@@ -7,14 +7,6 @@ const __loaded = {
   usercentrics: false,
 };
 
-declare global {
-  interface Window {
-    dataLayer: Record<string, any>[];
-    gtag: (...args: any[]) => void;
-    UC_UI: any;
-  }
-}
-
 const isAllowedUsercentrics = () => {
   const servies = getUsercentricsServices();
   return !!servies?.["Google Tag Manager"];
@@ -26,18 +18,20 @@ const loadGtm = function () {
   var scriptTag = document.createElement("script");
   scriptTag.src = `https://www.googletagmanager.com/gtag/js?id=${GTM_ID}`;
   scriptTag.async = true;
-
   document.getElementsByTagName("head")[0].appendChild(scriptTag);
 
-  window.dataLayer = window.dataLayer || [];
-  window.gtag = (...args) => {
-    // TODO check that gtag function works
-    console.log("___ gtag", args);
-    window.dataLayer.push(args);
-  };
-  window.gtag("js", new Date());
+  const dataLayerTag = document.createElement("script");
+  dataLayerTag.innerHTML = `
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){
+      console.log('___ gtag', arguments);
+      dataLayer.push(arguments);
+    }
+    gtag('js', new Date());
 
-  window.gtag("config", "UA-143329571-9");
+    gtag('config', '${GTM_ID}');
+  `;
+  document.getElementsByTagName("head")[0].appendChild(dataLayerTag);
 
   __loaded.gtm = true;
 };
