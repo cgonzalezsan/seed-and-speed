@@ -218,9 +218,9 @@ const CardCompany = ({
           field={company?.featured_image}
           className={styles.carousel_image}
           sizesByBreakpoint={{
-            sm: 0.75,
-            lg: 0.33,
-            xl: 0.25,
+            sm: 1,
+            lg: 1,
+            xl: 0.5,
           }}
         ></HyamPrismicImage>
       </div>
