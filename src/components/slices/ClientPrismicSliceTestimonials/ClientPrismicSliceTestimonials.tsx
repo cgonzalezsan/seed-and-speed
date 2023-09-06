@@ -36,9 +36,9 @@ const _ClientPrismicSliceTestimonials = (props: ClientPrismicSliceTestimonialsPr
   }, []);
 
   const sizesByBreakpoint = {
-    sm: 0.25,
-    lg: 0.25,
-    xl: 0.25,
+    sm: 0.4,
+    lg: 0.4,
+    xl: 1,
   };
 
   function maxHeight() {
@@ -87,7 +87,11 @@ const _ClientPrismicSliceTestimonials = (props: ClientPrismicSliceTestimonialsPr
                   </div>
                 </div>
                 <div className={styles.image_container}>
-                  <PrismicNextImage field={testimonial.avatar} sizes={sizes} />
+                  <PrismicNextImage
+                    className="aspect-hyam-34 object-cover"
+                    field={testimonial.avatar}
+                    sizes={sizes}
+                  />
                 </div>
               </motion.div>
             );
@@ -113,7 +117,11 @@ const _ClientPrismicSliceTestimonials = (props: ClientPrismicSliceTestimonialsPr
               </div>
             </div>
             <div className={styles.image_container}>
-              <PrismicNextImage field={testimonial.avatar} sizes={sizes} />
+              <PrismicNextImage
+                className="aspect-hyam-34 object-cover"
+                field={testimonial.avatar}
+                sizes={sizes}
+              />
             </div>
           </div>
         );
