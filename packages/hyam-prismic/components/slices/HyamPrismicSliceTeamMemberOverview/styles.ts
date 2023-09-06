@@ -4,7 +4,7 @@ export const styles = {
 
   image_container:
     "relative mb-4 aspect-hyam-34 group overflow-hidden",
-  image: "h-full w-full",
+  image: "h-full w-full object-cover",
   name: "hyam-text-h5 mb-1",
   role: "hyam-text-body font-light",
   button:
