@@ -206,12 +206,15 @@ export const parseVimeoVideos = async (obj: any) => {
   const RETRY_WAIT = 2000;
 
   for (let i = 0; i < RETRY_TIMES; i++) {
+    console.log("vimeo.js : parseVimeoVideos() before isBusy", i);
     const isBusy = await lockfile.check(CACHE_PATH);
+    console.log("vimeo.js : parseVimeoVideos() after isBusy", i, isBusy);
 
     if (isBusy) {
       console.log("vimeo.js : parseVimeoVideos() wait:", i);
       await sleep(RETRY_WAIT);
     } else {
+      console.log("vimeo.js : parseVimeoVideos() no wait:", i);
       return _parseVimeoVideos(obj);
     }
   }
