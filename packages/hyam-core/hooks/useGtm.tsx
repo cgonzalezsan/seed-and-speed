@@ -1,8 +1,11 @@
 import { getUsercentricsServices } from "./useUsercentrics";
 
 const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID;
-let __usercentricsEventsInitialized = false;
-let __gtmLoaded = false;
+
+const __loaded = {
+  gtm: false,
+  usercentrics: false,
+};
 
 declare global {
   interface Window {
@@ -18,7 +21,7 @@ const isAllowedUsercentrics = () => {
 };
 
 const loadGtm = function () {
-  if (__gtmLoaded) return;
+  if (__loaded.gtm) return;
 
   var scriptTag = document.createElement("script");
   scriptTag.src = `https://www.googletagmanager.com/gtag/js?id=${GTM_ID}`;
@@ -36,17 +39,18 @@ const loadGtm = function () {
 
   window.gtag("config", "UA-143329571-9");
 
-  __gtmLoaded = true;
+  __loaded.gtm = true;
 };
 
 export const useGtm = () => {
-  if (!GTM_ID || typeof window === "undefined" || __usercentricsEventsInitialized) return;
+  console.log("___ useGtm", GTM_ID, __loaded);
+  if (!GTM_ID || typeof window === "undefined" || __loaded.usercentrics) return;
 
   const handler = () => {
     if (isAllowedUsercentrics()) {
       console.log("___ useGtm - load");
       loadGtm();
-    } else if (__gtmLoaded) {
+    } else if (__loaded.gtm) {
       console.log("___ useGtm - removed, reload");
       window.location.reload();
     } else {
@@ -57,5 +61,5 @@ export const useGtm = () => {
   window.addEventListener("UC_UI_INITIALIZED", handler);
   window.addEventListener("UC_UI_CMP_EVENT", handler);
 
-  __usercentricsEventsInitialized = true;
+  __loaded.usercentrics = true;
 };
