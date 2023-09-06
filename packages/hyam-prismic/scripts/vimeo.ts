@@ -43,10 +43,6 @@ const writeCache = (obj: any) => {
   fs.writeFileSync(CACHE_PATH, JSON.stringify(obj, null, 2), "utf8");
 };
 
-// Just to check what the actual renditions are because 1440p for example is
-// not listed in Vimeo's docs but we're getting this value when fetching
-const __logRenditions: Record<string, boolean> = {};
-
 const getResponsiveVideos = (
   body: VimeoBody,
   format: "mobile" | "desktop",
@@ -55,7 +51,6 @@ const getResponsiveVideos = (
 
   _.each(body.files, (file: VimeoFile) => {
     files[file.rendition] = file;
-    __logRenditions[file.rendition] = true;
   });
 
   // some rendition can be missing, add fallbacks here
@@ -132,7 +127,9 @@ const fetchVimeo = async (
  */
 const _parseVimeoVideos = async (obj: any) => {
   // use a lock so only one process can access the cache at any given time
+  console.log("vimeo.js : lockfile.lock before");
   await lockfile.lock(CACHE_PATH);
+  console.log("vimeo.js : lockfile.lock after");
 
   // NOTE: We can add an await sleep(time) function here if we're exceeding
   // Vimeo's API request limits
@@ -189,12 +186,10 @@ const _parseVimeoVideos = async (obj: any) => {
   console.log(""); // empty line break
   writeCache(cache);
 
-  if (!_.isEmpty(__logRenditions)) {
-    console.log("Vimeo renditions", __logRenditions);
-  }
-
   // unlock to let other processes access the the cache
+  console.log("vimeo.js : lockfile.unlock before");
   await lockfile.unlock(CACHE_PATH);
+  console.log("vimeo.js : lockfile.unlock after");
 };
 
 export const parseVimeoVideos = async (obj: any) => {
