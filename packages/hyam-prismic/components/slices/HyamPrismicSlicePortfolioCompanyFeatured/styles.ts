@@ -11,6 +11,8 @@ export const styles = {
     "lg:col-start-1 xl:col-start-2",
     "md:ml-0  md:w-full md:translate-x-0",
   ),
+  featured_image:
+    "w-full h-full object-cover !relative",
   text_container:
     "lg:col-span-3 lg:col-start-4 xl:col-span-5 xl:col-start-7",
   headline: "hyam-text-h3 mb-4",
@@ -51,7 +53,7 @@ export const styles = {
     "hidden absolute top-0 z-10 h-full w-full bg-black/20 ",
   carousel_image_container:
     "h-full w-full overflow-hidden",
-  carousel_image: "h-full w-full",
+  carousel_image: "h-full w-full object-cover",
   carousel_badges_container:
     "absolute left-6 top-4 z-20 ",
   carousel_badges:

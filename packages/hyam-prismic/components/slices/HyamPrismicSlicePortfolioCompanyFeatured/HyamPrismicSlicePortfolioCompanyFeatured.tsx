@@ -114,6 +114,7 @@ const RowPortfolioCompanyFeatured = ({
           <MotionDiv key={itemKey} className={styles.content_container}>
             <div className={styles.image_container}>
               <HyamPrismicImage
+                className={styles.featured_image}
                 field={company?.featured_image}
                 sizesByBreakpoint={{
                   sm: 1,
