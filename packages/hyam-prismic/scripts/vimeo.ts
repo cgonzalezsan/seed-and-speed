@@ -129,7 +129,6 @@ const _parseVimeoVideos = async (obj: any) => {
   // use a lock so only one process can access the cache at any given time
   console.log("vimeo.js : lockfile.lock before");
   await lockfile.lock(CACHE_PATH);
-  console.log("vimeo.js : lockfile.lock after");
 
   // NOTE: We can add an await sleep(time) function here if we're exceeding
   // Vimeo's API request limits
@@ -187,7 +186,6 @@ const _parseVimeoVideos = async (obj: any) => {
   writeCache(cache);
 
   // unlock to let other processes access the the cache
-  console.log("vimeo.js : lockfile.unlock before");
   await lockfile.unlock(CACHE_PATH);
   console.log("vimeo.js : lockfile.unlock after");
 };
@@ -201,15 +199,14 @@ export const parseVimeoVideos = async (obj: any) => {
   const RETRY_WAIT = 2000;
 
   for (let i = 0; i < RETRY_TIMES; i++) {
-    console.log("vimeo.js : parseVimeoVideos() before isBusy", i);
     const isBusy = await lockfile.check(CACHE_PATH);
-    console.log("vimeo.js : parseVimeoVideos() after isBusy", isBusy, i);
+    console.log("vimeo.js : parseVimeoVideos() isBusy", isBusy, i);
 
     if (isBusy) {
       console.log("vimeo.js : parseVimeoVideos() wait:", i);
       await sleep(RETRY_WAIT);
     } else {
-      console.log("vimeo.js : parseVimeoVideos() no wait:", i);
+      console.log("vimeo.js : parseVimeoVideos() proceed:", i);
       const returnVoid = await _parseVimeoVideos(obj);
       return returnVoid;
     }
