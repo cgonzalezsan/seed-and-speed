@@ -29,9 +29,9 @@ const _HyamPrismicSliceImageGallery = (props: HyamPrismicSliceImageGalleryProps)
                   field={image}
                   className={styles.image}
                   sizesByBreakpoint={{
-                    sm: 0.5,
-                    lg: 0.3,
-                    xl: 0.3,
+                    sm: 0.7,
+                    lg: 0.8,
+                    xl: 1,
                   }}
                 />
               </div>

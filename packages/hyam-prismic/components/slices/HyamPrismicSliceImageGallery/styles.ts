@@ -12,7 +12,7 @@ export const styles = {
     "relative aspect-hyam-34 shrink-0  overflow-hidden xl:col-span-4 xl:ml-0",
     "w-2/3 max-w-sm lg:w-full lg:max-w-full lg:shrink ",
   ),
-  image: "w-full",
+  image: "w-full object-cover",
 };
 
 export type HyamPrismicSliceImageGalleryStyles =
