@@ -12,7 +12,7 @@ export const styles = {
   info_container: "mb-6",
   subheadline: "text-hyam-grey mb-4",
   badges: "mr-2 mt-2",
-  image: "h-full",
+  image: "h-full w-1/2 object-contain",
 };
 
 export type HyamPrismicSlicePortfolioCompanyOverviewStyles =
