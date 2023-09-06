@@ -44,7 +44,7 @@ const Hero = (props: HyamPrismicDocumentPortfolioCompanyProps) => {
           sizesByBreakpoint={{
             sm: 1,
             lg: 1,
-            xl: 0.25,
+            xl: 1,
           }}
         />
       </div>
