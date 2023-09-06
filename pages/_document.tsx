@@ -1,30 +1,9 @@
-import { ScriptHTMLAttributes } from "react";
 import { Html, Head, Main, NextScript } from "next/document";
-import { DocumentProps } from "next/document";
 
-export default function Document(props: DocumentProps) {
-  const locale = props?.locale || "en";
-  const shortLocale = locale.substr(0, 2);
-
+export default function Document() {
   return (
     <Html lang="en">
       <Head>
-        {/*
-        <script
-          async
-          src="https://www.googletagmanager.com/gtag/js?id=G-VT99HFFH65"
-        ></script>
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `
-            window.dataLayer = window.dataLayer || [];
-            function gtag(){dataLayer.push(arguments);}
-            gtag('js', new Date());
-            gtag('config', 'G-VT99HFFH65');
-        `,
-          }}
-        ></script>
-        */}
         <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
         <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
         <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />

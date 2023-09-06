@@ -31,6 +31,7 @@ import {
 } from "hyam-prismic/components";
 import { HyamLocaleProvider } from "hyam-core/components";
 import { useUsercentrics } from "hyam-core/hooks/useUsercentrics";
+import { useGtm } from "hyam-core/hooks/useGtm";
 
 type FooterSelect = "Footer Simple" | "Footer Full";
 
@@ -57,6 +58,7 @@ export function HyamPrismicNextJsApp({
   useOnScrollWindow();
   useOnRouteChange();
   useUsercentrics();
+  useGtm();
 
   const { locale = "en" } = useRouter();
   const [shortLocale] = locale.split("-");

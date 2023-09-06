@@ -1,4 +1,5 @@
 import { useRouter } from "next/router";
+import _ from "lodash";
 
 const USERCENTRICS_ID = process.env.NEXT_PUBLIC_USERCENTRICS_ID;
 const VERCEL_ENV = process.env.NEXT_PUBLIC_VERCEL_ENV;
@@ -36,4 +37,16 @@ export const useUsercentrics = () => {
   // Load usercentrics script tag with a delay to improve pagespeed
   // performance scores
   setTimeout(() => loadUsercentrics(shortLocale), 5000);
+};
+
+export const getUsercentricsServices = () => {
+  let services: Record<string, any> = {};
+
+  const info = window.UC_UI.getServicesBaseInfo();
+
+  _.each(info, (item) => {
+    services[item.name] = item.consent.status;
+  });
+
+  return services;
 };

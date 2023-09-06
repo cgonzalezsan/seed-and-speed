@@ -61,7 +61,12 @@ export const _HyamPrismicSliceTestimonials = (
         />
       )}
       <div className={styles.content_container}>
-        <HyamPrismicHeadlines slice={slice} />
+        <HyamPrismicHeadlines
+          slice={slice}
+          styles={{
+            headline_container: "flex",
+          }}
+        />
         <HyamPrismicRichText field={item.quote} styles={{ all: styles.quote }} />
         <div className={styles.item_container}>
           <PrismicNextImage
