@@ -57,7 +57,7 @@ const TeamCard = ({
           sizesByBreakpoint={{
             sm: 0.5,
             lg: 0.5,
-            xl: 0.3,
+            xl: 0.7,
           }}
         ></HyamPrismicImage>
         <span className={styles.button}>

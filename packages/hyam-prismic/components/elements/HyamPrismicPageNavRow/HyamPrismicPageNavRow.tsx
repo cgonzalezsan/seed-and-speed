@@ -68,7 +68,7 @@ const _HyamPrismicPageNavRow = (props: HyamPrismicPageNavRowProps) => {
           </span>
           <span>
             <span className={styles.prevnext_company_name}>{nextPage?.title}</span>
-            <span className={styles.role}>{prevPage?.role}</span>
+            <span className={styles.role}>{nextPage?.role}</span>
           </span>
         </div>
         <div className={styles.next_image_container}>
@@ -82,7 +82,7 @@ const _HyamPrismicPageNavRow = (props: HyamPrismicPageNavRowProps) => {
           />
           <span>
             <span className={styles.next_company_name_lg}>{nextPage?.title}</span>
-            <span className={styles.role_lg}>{prevPage?.role}</span>
+            <span className={styles.role_lg}>{nextPage?.role}</span>
           </span>
         </div>
       </HyamPrismicLink>
