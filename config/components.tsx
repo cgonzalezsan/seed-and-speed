@@ -408,13 +408,16 @@ export const componentsConfig: ComponentsConfig =
           "hidden lg:block border-hyam-light-grey my-8 md:my-9 lg:my-10 lg:col-start-1 col-span-6 xl:col-start-2 xl:col-span-10 ",
       },
     },
+
     HyamPrismicSliceHeroSimple: {
       styles: {
+        //[&>span]:whitespace-nowrap
         headline:
-          "[&>span]:whitespace-nowrap [&>span]:decoration-hyam-primary-600 [&>span]:underline-offset-[10px] md:[&>span]:underline-offset-[15px]",
+          " [&>span]:decoration-hyam-primary-600 [&>span]:underline-offset-[10px] md:[&>span]:underline-offset-[15px]",
         content_flex_center: "pt-8 xl:pt-20",
+        //[&>span]:whitespace-nowrap
         headline_full:
-          "[&>span]:whitespace-nowrap [&>span]:decoration-hyam-primary-600 [&>span]:underline-offset-[10px] md:[&>span]:underline-offset-[15px]",
+          " [&>span]:decoration-hyam-primary-600 [&>span]:underline-offset-[10px] md:[&>span]:underline-offset-[15px]",
 
         //On mobile need to be around 70vh and on desktop full screen
         //Use Important to ovvide the hyam-layout-full-height
@@ -434,8 +437,9 @@ export const componentsConfig: ComponentsConfig =
           "mx-8 max-w-2xl text-left ",
           "mt-8 sm:mt-14 md:mt-32",
         ),
+        //[&>span]:whitespace-nowrap
         headline_full_colored:
-          "[&>span]:whitespace-nowrap [&>span]:decoration-hyam-primary-600 [&>span]:underline-offset-[10px] md:[&>span]:underline-offset-[15px]",
+          " [&>span]:decoration-hyam-primary-600 [&>span]:underline-offset-[10px] md:[&>span]:underline-offset-[15px]",
         content_full_colored: cn(
           "-translate-y-[10px] px-0 md:px-8 xl:-translate-y-[80px]",
           "landscape:pt-20 lg:landscape:pt-0",
