@@ -55,7 +55,7 @@ const _ClientPrismicSliceImageCollage = (props: ClientPrismicSliceImageCollagePr
 
   return (
     <div ref={ref} className={styles.container}>
-      <MotionDiv className="relative z-20 mx-auto flex h-full max-w-lg flex-col justify-center text-center">
+      <MotionDiv className="relative z-20 mx-auto flex h-full max-w-[34rem] flex-col justify-center text-center">
         <MotionH1 className="hyam-text-h4 mb-6">{slice.primary.headline}</MotionH1>
         <MotionP className="hyam-text-h5">{slice.primary.subheadline}</MotionP>
       </MotionDiv>
@@ -96,7 +96,7 @@ const _ClientPrismicSliceImageCollage = (props: ClientPrismicSliceImageCollagePr
           <PrismicNextImage field={slice.items[1].image} sizes={sizes} />
         </motion.div>
         <motion.div
-          className="absolute top-0 right-4  aspect-hyam-34 max-w-[15rem] xl:max-w-xs"
+          className="absolute top-0 right-4  aspect-hyam-34 max-w-[15rem] xl:max-w-[15rem]"
           style={{ translateY: y3 }}
         >
           <PrismicNextImage field={slice.items[2].image} sizes={sizes} />
