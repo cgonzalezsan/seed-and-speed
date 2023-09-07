@@ -6,17 +6,17 @@ pagination_page,Page,Seite
 pagination_of,of,von
 button_next_label,Next,Nächste
 button_previous_label,Previous,Vorherige
-portfolio_company_website,Website,
-portfolio_company_year_founded,Year Founded,
-portfolio_company_invested_in,Invested In,
-portfolio_company_phase,Phase,
-portfolio_company_sector,Sector,
-portfolio_company_co_investors,Co-Investors,
-portfolio_company_founders,Founders,
-team_member_focuses,Focuses,
-team_member_additional_information,Likes to talk about,
-team_member_social_media_links,Follow Me On,
-team_member_portfolio_companies,My Investments,
+portfolio_company_website,Website,Website
+portfolio_company_year_founded,Year Founded,Gründungsjahr
+portfolio_company_invested_in,Invested In,Investitionsjahr
+portfolio_company_phase,Phase,Phase
+portfolio_company_sector,Sector,Bereich
+portfolio_company_co_investors,Co-Investors,Mitinvestoren
+portfolio_company_founders,Founders,Gründer/innen
+team_member_focuses,Focuses,Schwerpunkte
+team_member_additional_information,Likes to talk about,Interessen
+team_member_social_media_links,Follow Me On,Social Media
+team_member_portfolio_companies,My Investments,Meine Investitionen
 page_404_error_message,Sorry we can’t find that page! Don’t worry though everything is STILL AWESOME!,DE Sorry we can’t find that page! Don’t worry though everything is STILL AWESOME!
 page_404_button_label,Go Back,DE Go Back
-button_more,More,
+button_more,More,Mehr
