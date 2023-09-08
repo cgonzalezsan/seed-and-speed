@@ -11,7 +11,7 @@ module.exports = async () => {
     },
     reactStrictMode: true,
     i18n: {
-      localeDetection: true,
+      localeDetection: false,
     },
     webpack: (config) => {
       config.module.rules.push({
