@@ -49,18 +49,18 @@ const _HyamPrismicSlicePortfolioCompanyOverview = (
             <MotionDiv className={styles.company_container}>
               <MotionDiv className={styles.image_container}>
                 <PrismicImage
-                  field={company.company_logo}
+                  field={company?.company_logo}
                   className={styles.image}
                 ></PrismicImage>
               </MotionDiv>
               <div className={styles.info_container}>
                 <MotionP className={styles.subheadline}>
-                  {company.company_one_liner}
+                  {company?.company_one_liner}
                 </MotionP>
                 <MotionDiv>
                   <HyamPrismicBadge
                     styles={{ container_primary: styles.badges }}
-                    label={company.invested_in}
+                    label={company?.invested_in}
                   />
                   <HyamPrismicPortfolioCompanyTags
                     document={portfolio_company}
@@ -75,7 +75,7 @@ const _HyamPrismicSlicePortfolioCompanyOverview = (
                 </MotionDiv>
               </div>
               <MotionDiv className={styles.button_container}>
-                <HyamPrismicButton href={portfolio_company.url}>
+                <HyamPrismicButton href={portfolio_company?.url}>
                   <FormattedMessage id="button_more"></FormattedMessage>
                 </HyamPrismicButton>
               </MotionDiv>
