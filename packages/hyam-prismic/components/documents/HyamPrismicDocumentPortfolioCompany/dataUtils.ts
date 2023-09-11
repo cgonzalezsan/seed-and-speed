@@ -64,7 +64,7 @@ export const hyamPrismicDocumentPortfolioCompanyGetStaticProps: GetStaticProps<
       return {
         url: company.url || "",
         uid: company.uid || "",
-        image: company.data.hero_image || null,
+        image: company?.data?.hero_image || null,
         id: company.id || "",
         type: company.type || "",
         tags: company.tags || [],
