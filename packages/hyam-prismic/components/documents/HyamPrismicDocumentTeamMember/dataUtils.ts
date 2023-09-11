@@ -51,16 +51,16 @@ export const hyamPrismicDocumentTeamMemberGetStaticProps: GetStaticProps<
     const title = member.data.first_name + " " + member.data.last_name;
 
     return {
-      url: member.url || "",
-      uid: member.uid || "",
-      image: member.data.profile_image,
-      id: member.id || "",
-      type: member.type || "",
-      tags: member.tags || [],
-      lang: member.lang || "",
-      link_type: (member as any).link_type,
+      url: member?.url || "",
+      uid: member?.uid || "",
+      image: member?.data?.profile_image,
+      id: member?.id || "",
+      type: member?.type || "",
+      tags: member?.tags || [],
+      lang: member?.lang || "",
+      link_type: (member as any)?.link_type,
       title: title || "",
-      role: member.data.role || "",
+      role: member?.data?.role || "",
     };
   });
 
