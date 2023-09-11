@@ -62,15 +62,15 @@ export const hyamPrismicDocumentPortfolioCompanyGetStaticProps: GetStaticProps<
       const company = (c as any)?.portfolio_company as PortfolioCompanyDocument;
 
       return {
-        url: company.url || "",
-        uid: company.uid || "",
+        url: company?.url || "",
+        uid: company?.uid || "",
         image: company?.data?.hero_image || null,
-        id: company.id || "",
-        type: company.type || "",
-        tags: company.tags || [],
-        lang: company.lang || "",
+        id: company?.id || "",
+        type: company?.type || "",
+        tags: company?.tags || [],
+        lang: company?.lang || "",
         link_type: (company as any).link_type || null,
-        title: company.data.company_name || "",
+        title: company?.data?.company_name || "",
         role: "",
       };
     },
