@@ -48,7 +48,7 @@ export const hyamPrismicDocumentTeamMemberGetStaticProps: GetStaticProps<
   const sortedMembers = _.map(team_member_sorting.data.team_members, (c) => {
     const member = (c as any)?.team_member as TeamMemberDocument;
 
-    const title = member.data.first_name + " " + member.data.last_name;
+    const title = member?.data?.first_name + " " + member?.data?.last_name;
 
     return {
       url: member?.url || "",
