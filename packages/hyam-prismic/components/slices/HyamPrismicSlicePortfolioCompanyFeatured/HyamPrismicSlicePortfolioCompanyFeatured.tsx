@@ -23,6 +23,7 @@ import { useWindowSize } from "usehooks-ts";
 import { MotionDiv, MotionH3, MotionP } from "hyam-core/components";
 import cn from "classnames";
 import { FormattedMessage } from "react-intl";
+import { PrismicNextImage } from "@prismicio/next";
 
 export type HyamPrismicSlicePortfolioCompanyFeaturedProps = {
   slice: PortfolioCompanyFeaturedSlice;
@@ -113,15 +114,10 @@ const RowPortfolioCompanyFeatured = ({
         return (
           <MotionDiv key={itemKey} className={styles.content_container}>
             <div className={styles.image_container}>
-              <HyamPrismicImage
+              <PrismicNextImage
                 className={styles.featured_image}
                 field={company?.featured_image}
-                sizesByBreakpoint={{
-                  sm: 1,
-                  lg: 0.75,
-                  xl: 0.33,
-                }}
-              ></HyamPrismicImage>
+              ></PrismicNextImage>
             </div>
             <div className={styles.text_container}>
               <MotionH3 className={styles.headline}>{company?.company_name}</MotionH3>
