@@ -167,7 +167,7 @@ const CarouselPortfolioCompanyFeatured = ({
     <div className={cn(styles.carousel_container_slice, hideCarouselButtons)}>
       <div className={styles.carousel_text_container}>
         <HyamPrismicRichText
-          field={slice.primary.headline}
+          field={slice?.primary?.headline}
           styles={{ heading2: styles.carousel_heading }}
         />
         <HyamPrismicRichText
@@ -177,7 +177,7 @@ const CarouselPortfolioCompanyFeatured = ({
       </div>
       <div className={styles.carousel_cta_desktop}>
         <HyamPrismicButton field={slice?.primary.button_link}>
-          {slice?.primary.button_label}
+          {slice?.primary?.button_label}
         </HyamPrismicButton>
       </div>
       {/* Carousel */}
@@ -189,8 +189,8 @@ const CarouselPortfolioCompanyFeatured = ({
         </Carousel>
       </div>
       <div className={styles.carousel_cta_mobile}>
-        <HyamPrismicButton field={slice?.primary.button_link}>
-          {slice?.primary.button_label}
+        <HyamPrismicButton field={slice?.primary?.button_link}>
+          {slice?.primary?.button_label}
         </HyamPrismicButton>
       </div>
     </div>
@@ -240,7 +240,7 @@ const CardCompany = ({
         />
       </div>
       <div className={styles.carousel_company_button}>
-        <HyamPrismicButton href={portfolio_company.url}>
+        <HyamPrismicButton href={portfolio_company?.url}>
           <FormattedMessage id="button_more"></FormattedMessage>
         </HyamPrismicButton>
       </div>
