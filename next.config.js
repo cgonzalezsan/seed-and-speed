@@ -1,17 +1,22 @@
-const _ = require("lodash");
-const getNextConfigFromPrismic = require("./config/getNextConfigFromPrismic");
 const redirects = require("./data/redirects.json");
 
 module.exports = async () => {
-  const nextConfigFromPrismic = await getNextConfigFromPrismic();
-
-  const nextConfig = _.merge(nextConfigFromPrismic, {
+  const nextConfig = {
     async redirects() {
       return redirects;
     },
     reactStrictMode: true,
     i18n: {
       localeDetection: false,
+    },
+    i18n: {
+      locales: ["de", "en-gb"],
+      defaultLocale: "en-gb",
+      localeDetection: false,
+    },
+    images: {
+      loader: "imgix",
+      path: "",
     },
     webpack: (config) => {
       config.module.rules.push({
@@ -26,7 +31,7 @@ module.exports = async () => {
 
       return config;
     },
-  });
+  };
 
   console.log("next.config.js:", nextConfig);
   return nextConfig;
