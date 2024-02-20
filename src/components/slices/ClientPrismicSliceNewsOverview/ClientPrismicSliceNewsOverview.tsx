@@ -1,4 +1,4 @@
-import { NewsOverviewSlice, NewsOverviewSliceDefaultItem } from ".slicemachine/prismicio";
+import { NewsOverviewSlice } from ".slicemachine/prismicio";
 import { withConfigure } from "hyam-core/utils/withConfigure";
 import {
   styles as moduleStyles,
@@ -10,7 +10,6 @@ import {
   HyamPrismicLink,
   HyamPrismicRichText,
 } from "hyam-prismic/components";
-import { HyamGridZigZag } from "hyam-core/components";
 
 export type ClientPrismicSliceNewsOverviewProps = {
   slice: NewsOverviewSlice;
@@ -38,14 +37,7 @@ const _ClientPrismicSliceNewsOverview = (props: ClientPrismicSliceNewsOverviewPr
 
   return (
     <div className={styles.container}>
-      <div className={styles.desktop_layout}>
-        <HyamGridZigZag
-          items={slice.items.map((news, index) => {
-            return <NewsCard news={news} styles={styles} key={index} />;
-          })}
-        />
-      </div>
-      <div className={styles.mobile_layout}>
+      <div className={styles.content_container}>
         {slice.items.map((news, index) => {
           return <NewsCard news={news} styles={styles} key={index} />;
         })}
