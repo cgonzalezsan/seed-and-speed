@@ -1,0 +1,17 @@
+{
+  "id": "news_tag",
+  "label": "News Tag",
+  "repeatable": true,
+  "status": true,
+  "json": {
+    "Main": {
+      "tag_label": {
+        "type": "Text",
+        "config": {
+          "label": "Tag Label",
+          "placeholder": ""
+        }
+      }
+    }
+  }
+}
