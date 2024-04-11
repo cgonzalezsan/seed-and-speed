@@ -4136,6 +4136,16 @@ export interface NewsOverviewSliceDefaultItem {
      *
      */
     headline: prismicT.RichTextField;
+    /**
+     * News Tag field in *NewsOverview → Items*
+     *
+     * - **Field Type**: Content Relationship
+     * - **Placeholder**: *None*
+     * - **API ID Path**: news_overview.items[].news_tag
+     * - **Documentation**: https://prismic.io/docs/core-concepts/link-content-relationship
+     *
+     */
+    news_tag: prismicT.RelationField<"news_tag">;
 }
 /**
  * Default variation for NewsOverview Slice

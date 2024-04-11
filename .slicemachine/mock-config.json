@@ -237,7 +237,8 @@
     },
     "NewsOverview": {
       "default": {
-        "primary": {}
+        "primary": {},
+        "items": {}
       }
     }
   },
