@@ -1,4 +1,8 @@
-import { NewsOverviewSlice } from ".slicemachine/prismicio";
+import {
+  NewsOverviewSlice,
+  NewsTagDocument,
+  NewsTagDocumentData,
+} from ".slicemachine/prismicio";
 import { withConfigure } from "hyam-core/utils/withConfigure";
 import {
   styles as moduleStyles,
@@ -6,6 +10,7 @@ import {
   ClientPrismicSliceNewsOverviewStyles,
 } from "./styles";
 import {
+  HyamPrismicButton,
   HyamPrismicImage,
   HyamPrismicLink,
   HyamPrismicRichText,
@@ -55,6 +60,8 @@ const NewsCard = ({
 }) => {
   let date = new Date(news.date as string);
   let formatDate = date.toLocaleDateString("en", options as optionsType);
+  const newsTag = (news?.news_tag as any)?.data?.tag_label;
+
   return (
     <HyamPrismicLink field={news.link} className={styles.card_container}>
       <div className={styles.image_container}>
@@ -67,6 +74,16 @@ const NewsCard = ({
             xl: 0.33,
           }}
         ></HyamPrismicImage>
+        {newsTag && (
+          <HyamPrismicButton
+            styles={{
+              container_contained: "absolute bottom-0 m-1 whitespace-nowrap",
+              right_icon_container: "hidden",
+            }}
+          >
+            {newsTag}
+          </HyamPrismicButton>
+        )}
       </div>
       <p className={styles.date}>{formatDate}</p>
       <HyamPrismicRichText motionDisabled field={news.headline}></HyamPrismicRichText>
