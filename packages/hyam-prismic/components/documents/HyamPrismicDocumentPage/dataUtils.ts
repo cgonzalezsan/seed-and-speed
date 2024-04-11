@@ -8,6 +8,7 @@ import {
   blog_post_overview,
   jobs_overview,
   team_member_overview,
+  news_overview_tag,
 } from "hyam-prismic/utils/graphQueriesSlices";
 import { parseVimeoVideos } from "hyam-prismic/scripts/vimeo";
 
@@ -46,6 +47,7 @@ export const hyamPrismicDocumentPageGetStaticProps: GetStaticProps = async ({
           ${blog_post_overview}
           ${jobs_overview}
           ${team_member_overview}
+          ${news_overview_tag}
         }
       }
     }
