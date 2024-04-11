@@ -46,9 +46,10 @@ export const news_overview_tag = `...on news_overview {
   variation {
     ...on default {
       items {
+        ...itemsFields
         news_tag {
           ...on news_tag {
-            ...primaryFields
+            ...news_tagFields
           }
         }
       }
