@@ -10,6 +10,7 @@ import {
 } from ".slicemachine/prismicio";
 import { HyamPrismicBadge, HyamPrismicBadgeProps } from "hyam-prismic/components";
 import { styles as moduleStyles, HyamPrismicPortfolioCompanyTagsStyles } from "./styles";
+import { Simplify } from "@prismicio/types/dist/value/types";
 
 export type HyamPrismicPortfolioCompanyTagsProps = {
   styles?: Partial<HyamPrismicPortfolioCompanyTagsStyles>;
@@ -65,6 +66,11 @@ const getBadges = (props: HyamPrismicPortfolioCompanyTagsProps) => {
   }
 };
 
+export const checkExitLabel = (company: Simplify<PortfolioCompanyDocument["data"]>) => {
+  return company?.phase_tags?.find(
+    (tag) => (tag?.phase_tag as any)?.data?.tag_label == "Exit",
+  );
+};
 const _HyamPrismicPortfolioCompanyTags = (
   props: HyamPrismicPortfolioCompanyTagsProps,
 ) => {

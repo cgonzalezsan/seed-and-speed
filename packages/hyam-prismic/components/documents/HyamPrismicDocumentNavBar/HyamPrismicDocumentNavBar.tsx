@@ -141,9 +141,7 @@ const _HyamPrismicDocumentNavBar = (props: HyamPrismicDocumentNavBarProps) => {
         <div className={styles.links_container}>
           {_.map(data.nav_links, ({ link_label, link }, i) => {
             const isActive =
-              link?.link_type === "Any"
-                ? false
-                : asPath.indexOf((link as any)?.uid || "") > -1;
+              link?.link_type === "Any" ? false : asPath.indexOf((link as any)?.uid) > -1;
 
             return (
               <HyamPrismicLink

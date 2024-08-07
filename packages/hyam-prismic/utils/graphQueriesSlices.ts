@@ -42,6 +42,21 @@ export const team_member_overview = `...on team_member_overview {
   }
 }`;
 
+export const news_overview_tag = `...on news_overview {
+  variation {
+    ...on default {
+      items {
+        ...itemsFields
+        news_tag {
+          ...on news_tag {
+            ...news_tagFields
+          }
+        }
+      }
+    }
+  }
+}`;
+
 export const portfolio_company_featured = `...on portfolio_company_featured {
   variation {
     ...on rows {

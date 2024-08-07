@@ -14,6 +14,8 @@ import {
   HyamPrismicPortfolioCompanyTags,
   HyamPrismicBadge,
 } from "hyam-prismic/components";
+import { checkExitLabel } from "hyam-prismic/components/elements/HyamPrismicPortfolioCompanyTags";
+
 import { PrismicImage } from "@prismicio/react";
 import { MotionDiv, MotionP } from "hyam-core/components";
 import React from "react";
@@ -44,6 +46,8 @@ const _HyamPrismicSlicePortfolioCompanyOverview = (
         const { data: company } = portfolio_company;
         //React.Fragment is used because it is not possible to add a key
         //props using this syntax <></>
+        let Exited = checkExitLabel(company);
+
         return (
           <React.Fragment key={index}>
             <MotionDiv className={styles.company_container}>
@@ -79,6 +83,7 @@ const _HyamPrismicSlicePortfolioCompanyOverview = (
                   <FormattedMessage id="button_more"></FormattedMessage>
                 </HyamPrismicButton>
               </MotionDiv>
+              {Exited && <div className={styles.exit}>EXIT</div>}
             </MotionDiv>
           </React.Fragment>
         );
