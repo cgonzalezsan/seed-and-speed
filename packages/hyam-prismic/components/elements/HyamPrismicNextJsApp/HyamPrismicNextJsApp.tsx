@@ -19,6 +19,7 @@ import {
   FooterSimpleDocument,
 } from ".slicemachine/prismicio";
 import { useRouter } from "next/router";
+import { HyamGTM } from "hyam-core/components/HyamGTM";
 
 import { useLayoutCssVariables } from "hyam-core/hooks/useLayoutCssVariables";
 import { useOnScrollWindow } from "hyam-core/hooks/useOnScroll";
@@ -30,8 +31,6 @@ import {
   HyamPrismicGlobalData,
 } from "hyam-prismic/components";
 import { HyamLocaleProvider } from "hyam-core/components";
-import { useUsercentrics } from "hyam-core/hooks/useUsercentrics";
-import { useGtm } from "hyam-core/hooks/useGtm";
 
 type FooterSelect = "Footer Simple" | "Footer Full";
 
@@ -57,8 +56,6 @@ export function HyamPrismicNextJsApp({
   useLayoutCssVariables();
   useOnScrollWindow();
   useOnRouteChange();
-  useUsercentrics();
-  useGtm();
 
   const { locale = "en" } = useRouter();
   const [shortLocale] = locale.split("-");
@@ -86,6 +83,7 @@ export function HyamPrismicNextJsApp({
         );
       }}
     >
+      <HyamGTM id="GTM-NTMVCL7D" />
       <PrismicPreview repositoryName={repositoryName}>
         <HyamLocaleProvider>
           <GoogleReCaptchaProvider
