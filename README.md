@@ -1,81 +1,36 @@
-## Customize Styling
+# SEED AND SPEED
 
-- Use Tailwind global CSS: `styles/global.css`
-- Globally customize slices: `config/slices/`
-- Customize slices for specific cases: `<HyamPrismicSliceZone/>` with `<HyamPrismicSliceZone slicesConfig={customSlicesConfig}/>`. Example:
+- Production site: https://www.seedandspeed.com
+- CMS: https://seedandspeed.prismic.io
+- Deployments: https://vercel.com/info-seedandspeed-s-team/app-seed-and-speed
 
-  ```
-  import styles from "./styles";
+## Tech Stack
 
-  ...
+React, Next.js, Prismic, Tailwind, Framer Motion
 
-  <HyamPrismicSliceZone
-    slices={page.data.slices}
-    slicesConfig={{
-      logo_slider: {
-        styles: { container: styles.logoSliderContainer },
-      },
-    }}
-  />
-  ```
-- Form more advanced customizations just create a new component and replace the slices config
+## Setup
 
+1. Use `nvm` to select a version of Node.js that works for this project: `nvm use 20`
+1. Install dependencies: `npm install`
+1. Run: `npm run dev`
 
-## Styling Conventions
+## Styling (IMPORTANT)
 
-### Variants
-For styling variations based on variants use a map mapping the Prismic variant name to the style name.
-  ```
-  const layout = primary.layout || "Left";
-
-  const styles_content = {
-    Right: styles.content_right,
-    Left: styles.content_left,
-    Center: styles.content_center,
-  }[layout];
-
-  <div className={styles_content}>
-
-  ```
-
-### Re-using common styles in styles.ts
-  ```
-  const logo_container = cn(
-    "bg-hyam-gray-100",
-    "cursor-pointer",
-    "hover:bg-hyam-gray-200"
-  );
-
-  ...
-
-  export const styles = {
-    logo_container_full_grid: cn(
-      logo_container,
-      "md:col-span-2",
-      "flex",
-      "justify-center",
-      "items-center",
-      "aspect-hyam-169",
-      "bg-hyam-gray-100"
-    ),
-    ...
-  }
-  ```
-
-
-## Prismic + Next.js localization
-- https://prismic.io/docs/define-paths-nextjs
-- https://prismic.io/docs/multilingual-templating-nextjs
-- https://nextjs.org/docs/advanced-features/i18n-routing
-
+- The app uses Tailwind for styling.
+- Custom Tailwind classes are defined inside`styles/` folder. Familiarize yourself with the CSS files inside that folder.
+- In addition to individual components styles.ts files, components are globally styled via `config/components.tsx` file. Make sure to familiarize yourself with this file.
+- All components have a custom-built mechanism for merging and overriding styles. Check `withConfigure()` function and make sure to learn how it is being used in the code base.
 
 ## Code Generator
 
+This app uses `hygen` for scaffolding new components. This ensures consistent naming conventions and it saves development time. There are three generators:
+
 ### Create new slice:
+Scaffold a new slice using `withConfigure` functionality
 `hygen prismic-slice new`
 ### Create new document:
+Scaffold a new document using `withConfigure` functionality
 `hygen prismic-document new`
 ### Create new element:
+Scaffold a new element using `withConfigure` functionality
 `hygen prismic-element new`
-
-
