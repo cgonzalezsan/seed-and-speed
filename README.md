@@ -6,7 +6,7 @@
 
 ## Tech Stack
 
-React, Next.js, Prismic, Tailwind, Framer Motion
+React, Next.js, Prismic, Tailwind, Framer Motion, Google Analytics
 
 ## Setup
 
